@@ -1,0 +1,33 @@
+
+import type { MetadataRoute } from "next";
+
+const articles = [
+  "technology-changing-our-lives",
+  "importance-of-continuous-learning",
+  "understanding-the-digital-economy",
+  "ideas-shaping-tomorrow",
+];
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const baseUrl = "https://theknowledge.com";
+
+  const staticPages = [
+    "",
+    "/blog",
+    "/about",
+    "/contact",
+    "/privacy",
+  ];
+
+  return [
+    ...staticPages.map((page) => ({
+      url: `${baseUrl}${page}`,
+      lastModified: new Date(),
+    })),
+
+    ...articles.map((slug) => ({
+      url: `${baseUrl}/blog/${slug}`,
+      lastModified: new Date(),
+    })),
+  ];
+}
