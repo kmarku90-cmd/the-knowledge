@@ -1,105 +1,295 @@
+
 import Link from "next/link";
 import { Space_Grotesk } from "next/font/google";
 
-const font = Space_Grotesk({ subsets: ["latin"] });
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space",
+});
 
 const articles = [
   {
-    slug: "technology-changing-our-lives",
-    category: "Technology",
-    title: "How Technology Is Changing the Way We Live",
+    category: "JETË DHE STIL",
+    date: "21 Dhjetor 2026",
+    title: "Rëndësia e të mësuarit gjatë gjithë jetës",
     description:
-      "Discover the innovations and digital developments shaping our everyday world.",
-  },
-  {
+      "Pse zhvillimi i vazhdueshëm i njohurive dhe aftësive është thelbësor në një botë që ndryshon vazhdimisht.",
+    read: "5 min lexim",
     slug: "importance-of-continuous-learning",
-    category: "Lifestyle",
-    title: "The Importance of Continuous Learning",
-    description:
-      "Why curiosity, knowledge and lifelong learning remain essential in a changing world.",
+    image:
+      "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=85",
   },
   {
-    slug: "understanding-the-digital-economy",
-    category: "Business",
-    title: "Understanding the Digital Economy",
+    category: "EKONOMI",
+    date: "21 Dhjetor 2026",
+    title: "Ekonomia dixhitale dhe e ardhmja e biznesit",
     description:
-      "Explore the opportunities, challenges and ideas transforming modern business.",
+      "Si teknologjia, inovacioni dhe platformat dixhitale po transformojnë mënyrën se si funksionojnë bizneset.",
+    read: "6 min lexim",
+    slug: "understanding-the-digital-economy",
+    image:
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=85",
   },
+  {
+    category: "SHKENCË",
+    date: "21 Dhjetor 2026",
+    title: "Idetë që po formësojnë të ardhmen",
+    description:
+      "Zbuloni zhvillimet shkencore dhe idetë inovative që mund të ndryshojnë shoqërinë tonë.",
+    read: "4 min lexim",
+    slug: "ideas-shaping-tomorrow",
+    image:
+      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=85",
+  },
+];
+
+const navigation = [
+  { label: "Kryefaqja", href: "/" },
+  { label: "Shqipëri", href: "/blog" },
+  { label: "Politikë", href: "/blog" },
+  { label: "Ekonomi", href: "/blog" },
+  { label: "Teknologji", href: "/blog" },
+  { label: "Shkencë", href: "/blog" },
+  { label: "Botë", href: "/blog" },
+  { label: "Kulturë", href: "/blog" },
 ];
 
 export default function Home() {
   return (
-    <main className={`${font.className} min-h-screen bg-[#0e1015] text-[#f4f5f7]`}>
-      <div className="mx-auto max-w-6xl px-6 pb-20">
-        <section className="py-24 md:py-32">
-          <p className="text-sm text-[#c6f432]">
-            Ideas · Insights · Perspectives
-          </p>
+    <main
+      className={`${spaceGrotesk.variable} min-h-screen bg-white text-[#171717]`}
+      style={{ fontFamily: "var(--font-space), sans-serif" }}
+    >
+      {/* HEADER */}
+      <header className="mx-auto max-w-[1400px] px-6 pt-7 md:px-10">
+        <div className="flex flex-col items-center justify-between gap-5 border-b border-black/10 pb-6 md:flex-row">
+          <Link href="/" className="text-3xl font-bold tracking-tight md:text-4xl">
+            The Knowledge<span className="text-lime-500">.</span>
+          </Link>
 
-          <h1 className="mt-7 max-w-4xl text-5xl font-bold leading-[1.05] tracking-tight md:text-8xl">
-            Knowledge shapes the way we see.
+          <div className="text-xs font-medium uppercase tracking-[0.18em] text-gray-500">
+            Informacion. Perspektivë. Njohuri.
+          </div>
+
+          <div className="text-xs font-semibold uppercase tracking-wider">
+            E Hënë, 21 Dhjetor 2026
+          </div>
+        </div>
+
+        {/* NAVIGATION */}
+        <nav className="flex flex-wrap items-center justify-center gap-x-7 gap-y-3 border-b border-black/10 py-5 text-sm font-semibold">
+          {navigation.map((item) => (
+            <Link
+              key={item.label}
+              href={item.href}
+              className="transition-colors hover:text-lime-600"
+            >
+              {item.label}
+            </Link>
+          ))}
+
+          <Link
+            href="/contact"
+            className="transition-colors hover:text-lime-600"
+          >
+            Kontakt
+          </Link>
+        </nav>
+      </header>
+
+      {/* LATEST NEWS STRIP */}
+      <section className="mx-auto max-w-[1400px] px-6 pt-7 md:px-10">
+        <div className="flex flex-wrap items-center gap-3 border-b border-black/10 pb-5">
+          <span className="bg-[#c8f169] px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider">
+            LAJMET E FUNDIT
+          </span>
+          <p className="text-sm text-gray-600">
+            Zhvillimet më të fundit nga Shqipëria dhe bota.
+          </p>
+        </div>
+      </section>
+
+      {/* FEATURED STORY */}
+      <section className="mx-auto grid max-w-[1400px] gap-10 px-6 py-10 md:grid-cols-2 md:px-10 md:py-14">
+        <div className="flex flex-col justify-center">
+          <div className="mb-5 flex items-center gap-3">
+            <span className="bg-[#c8f169] px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider">
+              TEKNOLOGJI
+            </span>
+            <span className="text-xs text-gray-500">
+              21 Dhjetor 2026 · 5 min lexim
+            </span>
+          </div>
+
+          <h1 className="max-w-xl text-4xl font-bold leading-[1.12] tracking-tight md:text-5xl lg:text-6xl">
+            Si po ndryshon teknologjia mënyrën tonë të jetesës
           </h1>
 
-          <p className="mt-8 max-w-xl text-xl leading-relaxed text-[#b4b9c6]">
-            An independent space for discovering ideas, understanding the world
-            and exploring the subjects that shape our future.
+          <p className="mt-6 max-w-lg text-base leading-7 text-gray-600 md:text-lg">
+            Nga inteligjenca artificiale te inovacionet dixhitale, zbuloni
+            zhvillimet që po transformojnë jetën tonë të përditshme dhe të
+            ardhmen e shoqërisë.
           </p>
 
-          <div className="mt-10 flex flex-wrap items-center gap-7">
-            <Link
-              href="/blog"
-              className="rounded-full bg-[#c6f432] px-7 py-4 font-bold text-[#0e1015] transition hover:bg-white"
-            >
-              Explore Articles →
-            </Link>
-            <Link href="/about" className="underline-offset-4 hover:underline">
-              Discover our story
-            </Link>
-          </div>
-        </section>
+          <Link
+            href="/blog/technology-changing-our-lives"
+            className="mt-8 inline-flex w-fit items-center gap-3 border-b-2 border-[#c8f169] pb-2 text-sm font-bold transition-all hover:gap-5"
+          >
+            LEXO ARTIKULLIN <span>→</span>
+          </Link>
+        </div>
 
-        <section>
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 className="text-3xl font-bold md:text-4xl">Latest Articles</h2>
-            <Link href="/blog" className="underline-offset-4 hover:underline">
-              View all articles →
-            </Link>
+        <Link
+          href="/blog/technology-changing-our-lives"
+          className="group relative min-h-[320px] overflow-hidden bg-gray-100 md:min-h-[440px]"
+        >
+          <div
+            className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+            style={{
+              backgroundImage:
+                "url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=90')",
+            }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
+        </Link>
+      </section>
+
+      {/* LATEST ARTICLES */}
+      <section className="mx-auto max-w-[1400px] px-6 py-12 md:px-10">
+        <div className="mb-8 flex items-end justify-between border-b border-black/10 pb-5">
+          <div>
+            <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-gray-500">
+              QËNDRONI TË INFORMUAR
+            </p>
+            <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
+              Artikujt e fundit
+            </h2>
           </div>
 
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
-            {articles.map((article) => (
-              <Link
-                key={article.slug}
-                href={`/blog/${article.slug}`}
-                className="flex flex-col gap-4 rounded-2xl bg-[#1b1e27] p-8 transition hover:bg-[#242835]"
-              >
-                <p className="text-sm text-[#c6f432]">
-                  {article.category} · December 2026
-                </p>
-                <h3 className="text-2xl font-bold leading-snug">
-                  {article.title}
-                </h3>
-                <p className="leading-relaxed text-[#b4b9c6]">
-                  {article.description}
-                </p>
-                <span className="mt-auto text-[#c6f432]">Read article →</span>
-              </Link>
-            ))}
-          </div>
-        </section>
-
-        <section className="mt-20 rounded-2xl bg-[#c6f432] p-8 text-[#0e1015] md:p-12">
-          <h2 className="max-w-2xl text-3xl font-bold leading-tight md:text-5xl">
-            Stay curious. Keep discovering. Never stop learning.
-          </h2>
           <Link
             href="/blog"
-            className="mt-7 inline-block font-bold underline underline-offset-4"
+            className="hidden text-sm font-bold transition-colors hover:text-lime-600 sm:block"
           >
-            Discover More →
+            TË GJITHË ARTIKUJT →
           </Link>
-        </section>
-      </div>
+        </div>
+
+        <div className="grid gap-8 md:grid-cols-3">
+          {articles.map((article) => (
+            <article key={article.slug} className="group">
+              <Link
+                href={`/blog/${article.slug}`}
+                className="block overflow-hidden bg-gray-100"
+              >
+                <div
+                  className="aspect-[4/3] bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                  style={{
+                    backgroundImage: `url('${article.image}')`,
+                  }}
+                />
+              </Link>
+
+              <div className="pt-5">
+                <div className="mb-3 flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-wider">
+                  <span className="text-lime-700">{article.category}</span>
+                  <span className="text-gray-300">/</span>
+                  <span className="text-gray-500">{article.date}</span>
+                </div>
+
+                <Link href={`/blog/${article.slug}`}>
+                  <h3 className="text-xl font-bold leading-snug transition-colors group-hover:text-lime-700 md:text-2xl">
+                    {article.title}
+                  </h3>
+                </Link>
+
+                <p className="mt-3 text-sm leading-6 text-gray-600">
+                  {article.description}
+                </p>
+
+                <div className="mt-5 flex items-center justify-between border-t border-black/10 pt-4">
+                  <span className="text-xs text-gray-500">
+                    {article.read}
+                  </span>
+                  <Link
+                    href={`/blog/${article.slug}`}
+                    className="text-sm font-bold hover:text-lime-700"
+                  >
+                    Lexo më shumë →
+                  </Link>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <Link
+          href="/blog"
+          className="mt-8 inline-block text-sm font-bold sm:hidden"
+        >
+          TË GJITHË ARTIKUJT →
+        </Link>
+      </section>
+
+      {/* EDITORIAL BANNER */}
+      <section className="mx-auto max-w-[1400px] px-6 py-10 md:px-10">
+        <div className="flex flex-col justify-between gap-8 bg-[#c8f169] p-8 md:flex-row md:items-center md:p-12">
+          <div>
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em]">
+              THE KNOWLEDGE
+            </p>
+            <h2 className="max-w-2xl text-3xl font-bold leading-tight tracking-tight md:text-4xl">
+              Njohuri që ju ndihmojnë të kuptoni botën.
+            </h2>
+          </div>
+
+          <Link
+            href="/about"
+            className="w-fit border-b-2 border-black pb-2 text-sm font-bold transition-all hover:pr-2"
+          >
+            MËSONI MË SHUMË →
+          </Link>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="mt-10 bg-[#171717] text-white">
+        <div className="mx-auto max-w-[1400px] px-6 py-12 md:px-10">
+          <div className="grid gap-10 border-b border-white/15 pb-10 md:grid-cols-2">
+            <div>
+              <Link href="/" className="text-3xl font-bold tracking-tight">
+                The Knowledge<span className="text-[#c8f169]">.</span>
+              </Link>
+              <p className="mt-4 max-w-sm text-sm leading-6 text-gray-400">
+                Një platformë informimi që sjell lajme, ide dhe perspektiva
+                mbi zhvillimet që formësojnë botën.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-x-8 gap-y-4 text-sm font-medium md:justify-end">
+              <Link href="/" className="hover:text-[#c8f169]">
+                Kryefaqja
+              </Link>
+              <Link href="/blog" className="hover:text-[#c8f169]">
+                Artikujt
+              </Link>
+              <Link href="/about" className="hover:text-[#c8f169]">
+                Rreth nesh
+              </Link>
+              <Link href="/contact" className="hover:text-[#c8f169]">
+                Kontakt
+              </Link>
+              <Link href="/privacy" className="hover:text-[#c8f169]">
+                Privatësia
+              </Link>
+            </div>
+          </div>
+
+          <div className="flex flex-col justify-between gap-3 pt-6 text-xs text-gray-500 sm:flex-row">
+            <p>© 2026 The Knowledge. Të gjitha të drejtat e rezervuara.</p>
+            <p>Informacion. Perspektivë. Njohuri.</p>
+          </div>
+        </div>
+      </footer>
     </main>
   );
 }
