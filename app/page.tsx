@@ -43,6 +43,7 @@ const articles = [
   },
 ];
 
+
 const navigation = [
   { label: "Kryefaqja", href: "/" },
   { label: "Shqipëri", href: "/blog" },
@@ -54,48 +55,60 @@ const navigation = [
   { label: "Kulturë", href: "/blog" },
 ];
 
+
 export default function Home() {
   return (
     <main
       className={`${spaceGrotesk.variable} min-h-screen bg-white text-[#171717]`}
       style={{ fontFamily: "var(--font-space), sans-serif" }}
     >
-      {/* HEADER */}
-      <header className="mx-auto max-w-[1400px] px-6 pt-7 md:px-10">
-        <div className="flex flex-col items-center justify-between gap-5 border-b border-black/10 pb-6 md:flex-row">
-          <Link href="/" className="text-3xl font-bold tracking-tight md:text-4xl">
-            The Knowledge<span className="text-lime-500">.</span>
-          </Link>
+      
+{/* HEADER */}
+<header className="mx-auto max-w-[1400px] px-6 pt-7 md:px-10">
+  <div className="flex flex-col items-center justify-between gap-5 border-b border-black/10 pb-7 md:flex-row">
+    <Link href="/" className="text-3xl font-bold tracking-tight md:text-4xl">
+      The Knowledge<span className="text-lime-500">.</span>
+    </Link>
 
-          <div className="text-xs font-medium uppercase tracking-[0.18em] text-gray-500">
-            Informacion. Perspektivë. Njohuri.
-          </div>
+    <div className="text-xs font-medium uppercase tracking-[0.2em] text-gray-500">
+      Informacion. Perspektivë. Njohuri.
+    </div>
 
-          <div className="text-xs font-semibold uppercase tracking-wider">
-            E Hënë, 21 Dhjetor 2026
-          </div>
-        </div>
+    <div className="text-xs font-semibold uppercase tracking-wider text-gray-500">
+      PORTAL INFORMACIONI
+    </div>
+  </div>
 
-        {/* NAVIGATION */}
-        <nav className="flex flex-wrap items-center justify-center gap-x-7 gap-y-3 border-b border-black/10 py-5 text-sm font-semibold">
-          {navigation.map((item) => (
-            <Link
-              key={item.label}
-              href={item.href}
-              className="transition-colors hover:text-lime-600"
-            >
-              {item.label}
-            </Link>
-          ))}
+  {/* NAVIGATION */}
+  <nav className="flex overflow-x-auto border-b border-black/10 py-5 text-sm font-semibold">
+    <div className="mx-auto flex min-w-max items-center gap-7">
+      {navigation.map((item) => (
+        <Link
+          key={item.label}
+          href={item.href}
+          className={`relative py-1 transition-colors hover:text-lime-700 ${
+            item.label === "Kryefaqja"
+              ? "text-lime-700"
+              : "text-[#171717]"
+          }`}
+        >
+          {item.label}
+          {item.label === "Kryefaqja" && (
+            <span className="absolute -bottom-[21px] left-0 h-[3px] w-full bg-[#c8f169]" />
+          )}
+        </Link>
+      ))}
 
-          <Link
-            href="/contact"
-            className="transition-colors hover:text-lime-600"
-          >
-            Kontakt
-          </Link>
-        </nav>
-      </header>
+      <Link
+        href="/kontakt"
+        className="border-l border-black/15 pl-7 text-[#171717] transition-colors hover:text-lime-700"
+      >
+        Kontakt
+      </Link>
+    </div>
+  </nav>
+</header>
+
 
       {/* LATEST NEWS STRIP */}
       <section className="mx-auto max-w-[1400px] px-6 pt-7 md:px-10">
@@ -243,7 +256,7 @@ export default function Home() {
           </div>
 
           <Link
-            href="/about"
+            href="/rreth-nesh"
             className="w-fit border-b-2 border-black pb-2 text-sm font-bold transition-all hover:pr-2"
           >
             MËSONI MË SHUMË →
@@ -251,45 +264,74 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FOOTER */}
-      <footer className="mt-10 bg-[#171717] text-white">
-        <div className="mx-auto max-w-[1400px] px-6 py-12 md:px-10">
-          <div className="grid gap-10 border-b border-white/15 pb-10 md:grid-cols-2">
-            <div>
-              <Link href="/" className="text-3xl font-bold tracking-tight">
-                The Knowledge<span className="text-[#c8f169]">.</span>
-              </Link>
-              <p className="mt-4 max-w-sm text-sm leading-6 text-gray-400">
-                Një platformë informimi që sjell lajme, ide dhe perspektiva
-                mbi zhvillimet që formësojnë botën.
-              </p>
-            </div>
+      
+{/* FOOTER */}
+<footer className="mt-10 bg-[#171717] text-white">
+  <div className="mx-auto max-w-[1400px] px-6 py-14 md:px-10">
+    <div className="grid gap-12 border-b border-white/15 pb-12 sm:grid-cols-2 lg:grid-cols-4">
 
-            <div className="flex flex-wrap gap-x-8 gap-y-4 text-sm font-medium md:justify-end">
-              <Link href="/" className="hover:text-[#c8f169]">
-                Kryefaqja
-              </Link>
-              <Link href="/blog" className="hover:text-[#c8f169]">
-                Artikujt
-              </Link>
-              <Link href="/about" className="hover:text-[#c8f169]">
-                Rreth nesh
-              </Link>
-              <Link href="/contact" className="hover:text-[#c8f169]">
-                Kontakt
-              </Link>
-              <Link href="/privacy" className="hover:text-[#c8f169]">
-                Privatësia
-              </Link>
-            </div>
-          </div>
+      {/* BRAND */}
+      <div className="lg:col-span-2">
+        <Link href="/" className="text-3xl font-bold tracking-tight">
+          The Knowledge<span className="text-[#c8f169]">.</span>
+        </Link>
 
-          <div className="flex flex-col justify-between gap-3 pt-6 text-xs text-gray-500 sm:flex-row">
-            <p>© 2026 The Knowledge. Të gjitha të drejtat e rezervuara.</p>
-            <p>Informacion. Perspektivë. Njohuri.</p>
-          </div>
+        <p className="mt-5 max-w-md text-sm leading-7 text-gray-400">
+          Një platformë informimi që sjell lajme, ide dhe perspektiva
+          mbi zhvillimet që formësojnë Shqipërinë dhe botën.
+        </p>
+
+        <p className="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-[#c8f169]">
+          Informacion. Perspektivë. Njohuri.
+        </p>
+      </div>
+
+      {/* CATEGORIES */}
+      <div>
+        <h3 className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-[#c8f169]">
+          Kategoritë
+        </h3>
+
+        <div className="flex flex-col gap-3 text-sm text-gray-300">
+          <Link href="/blog" className="transition-colors hover:text-[#c8f169]">Shqipëri</Link>
+          <Link href="/blog" className="transition-colors hover:text-[#c8f169]">Politikë</Link>
+          <Link href="/blog" className="transition-colors hover:text-[#c8f169]">Ekonomi</Link>
+          <Link href="/blog" className="transition-colors hover:text-[#c8f169]">Teknologji</Link>
+          <Link href="/blog" className="transition-colors hover:text-[#c8f169]">Botë</Link>
         </div>
-      </footer>
+      </div>
+
+      {/* INFORMATION */}
+      <div>
+        <h3 className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-[#c8f169]">
+          Informacion
+        </h3>
+
+        <div className="flex flex-col gap-3 text-sm text-gray-300">
+          <Link href="/rreth-nesh" className="transition-colors hover:text-[#c8f169]">
+            Rreth nesh
+          </Link>
+          <Link href="/kontakt" className="transition-colors hover:text-[#c8f169]">
+            Kontakt
+          </Link>
+          <Link href="/privatesia" className="transition-colors hover:text-[#c8f169]">
+            Politika e privatësisë
+          </Link>
+          <Link href="/blog" className="transition-colors hover:text-[#c8f169]">
+            Të gjithë artikujt
+          </Link>
+        </div>
+      </div>
+    </div>
+
+    {/* COPYRIGHT */}
+    <div className="flex flex-col justify-between gap-4 pt-7 text-xs text-gray-500 sm:flex-row">
+      <p>© 2026 The Knowledge. Të gjitha të drejtat e rezervuara.</p>
+      <p>Ndërtuar për të informuar.</p>
+    </div>
+  </div>
+</footer>
+
     </main>
   );
 }

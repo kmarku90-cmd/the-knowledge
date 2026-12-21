@@ -14,9 +14,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages = [
     "",
     "/blog",
-    "/about",
-    "/contact",
-    "/privacy",
+    "/rreth-nesh",
+    "/kontakt",
+    "/privatesia",
   ];
 
   return [

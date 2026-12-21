@@ -26,8 +26,8 @@ export default function RootLayout({
             <nav className="flex flex-wrap gap-6 text-sm text-neutral-600">
               <Link href="/" className="hover:text-black">Home</Link>
               <Link href="/blog" className="hover:text-black">Articles</Link>
-              <Link href="/about" className="hover:text-black">About</Link>
-              <Link href="/contact" className="hover:text-black">Contact</Link>
+              <Link href="/rreth-nesh" className="hover:text-black">About</Link>
+              <Link href="/kontakt" className="hover:text-black">Contact</Link>
             </nav>
           </div>
         </header>
@@ -41,9 +41,9 @@ export default function RootLayout({
             </p>
 
             <div className="flex gap-6 text-sm text-neutral-500">
-              <Link href="/about" className="hover:text-black">About</Link>
-              <Link href="/contact" className="hover:text-black">Contact</Link>
-              <Link href="/privacy" className="hover:text-black">Privacy Policy</Link>
+              <Link href="/rreth-nesh" className="hover:text-black">About</Link>
+              <Link href="/kontakt" className="hover:text-black">Contact</Link>
+              <Link href="/privatesia" className="hover:text-black">Privacy Policy</Link>
             </div>
           </div>
         </footer>
