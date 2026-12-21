@@ -9,7 +9,7 @@ const articles = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://theknowledge.com";
+  const baseUrl = "https://the-knowledge-rose.vercel.app";
 
   const staticPages = [
     "",

@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://theknowledge.com/sitemap.xml",
+   sitemap: "https://the-knowledge-rose.vercel.app/sitemap.xml",
   };
 }
