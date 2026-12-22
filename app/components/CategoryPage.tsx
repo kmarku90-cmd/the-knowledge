@@ -1,0 +1,207 @@
+
+import Link from "next/link";
+
+type CategoryArticle = {
+  category: string;
+  date: string;
+  title: string;
+  description: string;
+  image: string;
+};
+
+type CategoryPageProps = {
+  title: string;
+  description: string;
+  featuredArticle: CategoryArticle;
+  articles: CategoryArticle[];
+  latestArticles: string[];
+  moreTitle: string;
+  sidebarTitle: string;
+  sidebarDescription: string;
+};
+
+export default function CategoryPage({
+  title,
+  description,
+  featuredArticle,
+  articles,
+  latestArticles,
+  moreTitle,
+  sidebarTitle,
+  sidebarDescription,
+}: CategoryPageProps) {
+  return (
+    <main className="min-h-screen bg-white text-[#171717]">
+      {/* CATEGORY INTRO */}
+      <section className="mx-auto max-w-[1400px] px-6 pt-10 md:px-10 md:pt-14">
+        <div className="border-b-2 border-black pb-6">
+          <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-lime-700">
+            THE KNOWLEDGE / KATEGORITË
+          </p>
+
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <h1 className="text-5xl font-bold tracking-tight md:text-7xl">
+              {title}<span className="text-lime-600">.</span>
+            </h1>
+
+            <p className="max-w-md text-sm leading-6 text-gray-600 md:text-right">
+              {description}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* FEATURED ARTICLE */}
+      <section className="mx-auto grid max-w-[1400px] gap-8 px-6 py-10 md:grid-cols-[1.5fr_1fr] md:px-10 md:py-14">
+        <Link
+          href="/blog"
+          className="group relative block min-h-[300px] overflow-hidden bg-gray-100 md:min-h-[500px]"
+        >
+          <div
+            className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+            style={{ backgroundImage: `url('${featuredArticle.image}')` }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+
+          <div className="absolute bottom-0 left-0 p-6 text-white md:p-10">
+            <span className="mb-4 inline-block bg-[#c8f169] px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-black">
+              {featuredArticle.category}
+            </span>
+
+            <h2 className="max-w-2xl text-3xl font-bold leading-tight md:text-5xl">
+              {featuredArticle.title}
+            </h2>
+
+            <p className="mt-4 max-w-xl text-sm leading-6 text-white/80">
+              {featuredArticle.description}
+            </p>
+
+            <p className="mt-5 text-xs font-semibold uppercase tracking-wider">
+              LEXO ARTIKULLIN →
+            </p>
+          </div>
+        </Link>
+
+        <div className="flex flex-col justify-between border-t border-black/10 pt-6 md:border-l md:border-t-0 md:pl-8 md:pt-0">
+          <div>
+            <p className="mb-6 text-xs font-bold uppercase tracking-[0.2em] text-gray-500">
+              NË FOKUS
+            </p>
+
+            {articles.slice(0, 2).map((article) => (
+              <article
+                key={article.title}
+                className="mb-7 border-b border-black/10 pb-7"
+              >
+                <span className="text-[10px] font-bold uppercase tracking-wider text-lime-700">
+                  {article.category}
+                </span>
+
+                <Link href="/blog">
+                  <h3 className="mt-2 text-2xl font-bold leading-snug transition-colors hover:text-lime-700">
+                    {article.title}
+                  </h3>
+                </Link>
+
+                <p className="mt-3 text-sm leading-6 text-gray-600">
+                  {article.description}
+                </p>
+
+                <p className="mt-4 text-xs text-gray-400">
+                  {article.date}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* LATEST NEWS */}
+      <section className="mx-auto max-w-[1400px] px-6 py-10 md:px-10 md:py-14">
+        <div className="mb-8 flex items-end justify-between border-b border-black/10 pb-5">
+          <div>
+            <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-gray-500">
+              {title.toUpperCase()}
+            </p>
+            <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
+              Të rejat e fundit
+            </h2>
+          </div>
+
+          <span className="hidden text-xs font-semibold uppercase tracking-wider text-gray-400 sm:block">
+            LAJME & ZHVILLIME
+          </span>
+        </div>
+
+        <div className="grid gap-8 md:grid-cols-3">
+          {articles.map((article) => (
+            <article key={article.title} className="group">
+              <Link href="/blog" className="block overflow-hidden bg-gray-100">
+                <div
+                  className="aspect-[4/3] bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                  style={{ backgroundImage: `url('${article.image}')` }}
+                />
+              </Link>
+
+              <div className="pt-5">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-lime-700">
+                  {article.category}
+                </p>
+
+                <Link href="/blog">
+                  <h3 className="mt-3 text-xl font-bold leading-snug transition-colors group-hover:text-lime-700 md:text-2xl">
+                    {article.title}
+                  </h3>
+                </Link>
+
+                <p className="mt-3 text-sm leading-6 text-gray-600">
+                  {article.description}
+                </p>
+
+                <p className="mt-5 border-t border-black/10 pt-4 text-xs text-gray-500">
+                  {article.date}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* MORE NEWS */}
+      <section className="mx-auto max-w-[1400px] px-6 py-10 md:px-10">
+        <div className="grid gap-10 border-t border-black pt-8 md:grid-cols-[1fr_300px]">
+          <div>
+            <h2 className="mb-6 text-2xl font-bold">{moreTitle}</h2>
+
+            {latestArticles.map((articleTitle) => (
+              <Link
+                href="/blog"
+                key={articleTitle}
+                className="flex items-center justify-between gap-4 border-b border-black/10 py-5 transition-colors hover:text-lime-700"
+              >
+                <span className="text-base font-semibold md:text-lg">
+                  {articleTitle}
+                </span>
+                <span className="text-xl">→</span>
+              </Link>
+            ))}
+          </div>
+
+          <aside className="h-fit bg-[#f5f5f5] p-7">
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-lime-700">
+              THE KNOWLEDGE
+            </p>
+
+            <h3 className="text-2xl font-bold leading-tight">
+              {sidebarTitle}
+            </h3>
+
+            <p className="mt-4 text-sm leading-6 text-gray-600">
+              {sidebarDescription}
+            </p>
+          </aside>
+        </div>
+      </section>
+    </main>
+  );
+}
