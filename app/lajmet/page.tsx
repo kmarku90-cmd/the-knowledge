@@ -1,60 +1,59 @@
-
 import Link from "next/link";
 
 const articles = [
   {
     slug: "technology-changing-our-lives",
-    category: "TECHNOLOGY",
-    date: "December 2026",
-    title: "How Technology Is Changing the Way We Live",
+    category: "TEKNOLOGJI",
+    date: "Dhjetor 2026",
+    title: "Si po ndryshon teknologjia mënyrën tonë të jetesës",
     description:
-      "Discover the innovations and digital developments shaping our everyday world.",
-    read: "5 min read",
+      "Zbuloni risitë dhe zhvillimet teknologjike që po formësojnë botën tonë të përditshme.",
+    read: "5 min lexim",
   },
   {
     slug: "importance-of-continuous-learning",
-    category: "LIFESTYLE",
-    date: "December 2026",
-    title: "The Importance of Continuous Learning",
+    category: "JETË DHE STIL",
+    date: "Dhjetor 2026",
+    title: "Rëndësia e të mësuarit gjatë gjithë jetës",
     description:
-      "Why curiosity, knowledge and lifelong learning remain essential in a changing world.",
-    read: "4 min read",
+      "Pse kureshtja, njohuritë dhe të mësuarit e vazhdueshëm mbeten thelbësore në një botë që ndryshon.",
+    read: "4 min lexim",
   },
   {
     slug: "understanding-the-digital-economy",
-    category: "BUSINESS",
-    date: "December 2026",
-    title: "Understanding the Digital Economy",
+    category: "EKONOMI",
+    date: "Dhjetor 2026",
+    title: "Të kuptojmë ekonominë dixhitale",
     description:
-      "Explore the opportunities, challenges and ideas transforming modern business.",
-    read: "6 min read",
+      "Njihuni me mundësitë, sfidat dhe idetë që po transformojnë biznesin modern.",
+    read: "6 min lexim",
   },
   {
     slug: "ideas-shaping-tomorrow",
-    category: "SCIENCE",
-    date: "December 2026",
-    title: "The Ideas Shaping Tomorrow",
+    category: "SHKENCË",
+    date: "Dhjetor 2026",
+    title: "Idetë që po formësojnë të ardhmen",
     description:
-      "A look at scientific discoveries and emerging ideas that could shape our future.",
-    read: "7 min read",
+      "Një vështrim mbi zbulimet shkencore dhe idetë e reja që mund të ndikojnë në të ardhmen tonë.",
+    read: "7 min lexim",
   },
 ];
 
-export default function Blog() {
+export default function LajmetPage() {
   return (
     <main className="min-h-screen bg-white text-neutral-950">
       <section className="mx-auto max-w-6xl px-6 pb-16 pt-20 md:pt-28">
         <p className="text-xs font-semibold uppercase tracking-[0.3em] text-neutral-500">
-          The Journal
+          KOLOSEUM
         </p>
 
         <h1 className="mt-6 text-6xl font-semibold tracking-tight md:text-8xl">
-          Articles<span className="text-neutral-400">.</span>
+          Lajmet<span className="text-neutral-400">.</span>
         </h1>
 
         <p className="mt-8 max-w-xl text-lg leading-relaxed text-neutral-600">
-          Ideas, insights and perspectives on technology,
-          business, lifestyle, science and the world around us.
+          Ide, analiza dhe këndvështrime mbi teknologjinë, ekonominë,
+          jetën, shkencën dhe zhvillimet që na rrethojnë.
         </p>
       </section>
 
@@ -62,10 +61,10 @@ export default function Blog() {
         <div className="mx-auto max-w-6xl px-6 py-16">
           <div className="mb-12 flex items-center justify-between">
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-neutral-500">
-              Explore our latest stories
+              Publikimet më të fundit
             </p>
             <p className="text-sm text-neutral-400">
-              {articles.length} Articles
+              {articles.length} artikuj
             </p>
           </div>
 
@@ -76,7 +75,7 @@ export default function Blog() {
                 className="grid gap-6 py-10 md:grid-cols-[80px_1fr_1fr] md:items-center"
               >
                 <span className="text-sm text-neutral-400">
-                  0{index + 1}
+                  {String(index + 1).padStart(2, "0")}
                 </span>
 
                 <div>
@@ -90,7 +89,7 @@ export default function Blog() {
                   </div>
 
                   <Link
-                    href={`/blog/${article.slug}`}
+                    href={`/lajmet/${article.slug}`}
                     className="mt-4 block text-2xl font-semibold leading-snug tracking-tight transition hover:text-neutral-500 md:text-3xl"
                   >
                     {article.title}
@@ -106,11 +105,12 @@ export default function Blog() {
                     <span className="text-xs text-neutral-400">
                       {article.read}
                     </span>
+
                     <Link
-                      href={`/blog/${article.slug}`}
+                      href={`/lajmet/${article.slug}`}
                       className="text-sm font-medium underline underline-offset-4"
                     >
-                      Read article →
+                      Lexo artikullin →
                     </Link>
                   </div>
                 </div>
@@ -125,7 +125,7 @@ export default function Blog() {
           href="/"
           className="text-sm font-medium underline underline-offset-4"
         >
-          ← Back to Home
+          ← Kthehu në faqen kryesore
         </Link>
       </section>
     </main>

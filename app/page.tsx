@@ -68,9 +68,9 @@ export default function Home() {
       {/* LATEST NEWS STRIP */}
       <section className="mx-auto max-w-[1400px] px-6 pt-7 md:px-10">
         <div className="flex flex-wrap items-center gap-3 border-b border-black/10 pb-5">
-          <span className="bg-[#c8f169] px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider">
-            LAJMET E FUNDIT
-          </span>
+          <span className="lime-section bg-[#c8f169] px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider">
+  LAJMET E FUNDIT
+</span>
           <p className="text-sm text-gray-600">
             Zhvillimet më të fundit nga Shqipëria dhe bota.
           </p>
@@ -81,9 +81,9 @@ export default function Home() {
       <section className="mx-auto grid max-w-[1400px] gap-10 px-6 py-10 md:grid-cols-2 md:px-10 md:py-14">
         <div className="flex flex-col justify-center">
           <div className="mb-5 flex items-center gap-3">
-            <span className="bg-[#c8f169] px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider">
-              TEKNOLOGJI
-            </span>
+           <span className="lime-section bg-[#c8f169] px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider">
+  TEKNOLOGJI
+</span>
             <span className="text-xs text-gray-500">
               21 Dhjetor 2026 · 5 min lexim
             </span>
@@ -200,14 +200,14 @@ export default function Home() {
 
       {/* EDITORIAL BANNER */}
       <section className="mx-auto max-w-[1400px] px-6 py-10 md:px-10">
-        <div className="flex flex-col justify-between gap-8 bg-[#c8f169] p-8 md:flex-row md:items-center md:p-12">
+       <div className="lime-section flex flex-col justify-between gap-8 bg-[#c8f169] p-8 md:flex-row md:items-center md:p-12">
           <div>
-            <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em]">
-              THE KNOWLEDGE
-            </p>
-            <h2 className="max-w-2xl text-3xl font-bold leading-tight tracking-tight md:text-4xl">
-              Njohuri që ju ndihmojnë të kuptoni botën.
-            </h2>
+           <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-black">
+  THE KNOWLEDGE
+</p>
+           <h2 className="max-w-2xl text-3xl font-bold leading-tight tracking-tight text-black md:text-4xl">
+  Njohuri që ju ndihmojnë të kuptoni botën.
+</h2>
           </div>
 
           <Link

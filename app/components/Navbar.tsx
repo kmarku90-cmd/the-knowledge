@@ -24,20 +24,15 @@ const categories = [
 ];
 
 const mainLinks = [
-  { name: "Artikuj", href: "/blog" },
+  { name: "Lajmet", href: "/lajmet" },
   { name: "Rreth nesh", href: "/rreth-nesh" },
   { name: "Kontakt", href: "/kontakt" },
 ];
 
-const primaryCategories = categories.slice(0, 8);
-const moreCategories = categories.slice(8);
-
 export default function Navbar() {
+  const desktopNavRef = useRef<HTMLDivElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [moreOpen, setMoreOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(false);
-
-  const moreRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const savedTheme = localStorage.getItem("theme");
@@ -48,27 +43,15 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
-      if (
-        moreRef.current &&
-        !moreRef.current.contains(event.target as Node)
-      ) {
-        setMoreOpen(false);
-      }
-    }
-
     function handleEscape(event: KeyboardEvent) {
       if (event.key === "Escape") {
-        setMoreOpen(false);
         setMenuOpen(false);
       }
     }
 
-    document.addEventListener("mousedown", handleClickOutside);
     document.addEventListener("keydown", handleEscape);
 
     return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
       document.removeEventListener("keydown", handleEscape);
     };
   }, []);
@@ -85,21 +68,59 @@ export default function Navbar() {
     <>
       {/* MAIN HEADER */}
       <header className="sticky top-0 z-50 md:static">
+        {/* LOGO, DESKTOP SEARCH AND MAIN LINKS */}
         <div className="border-b border-[#b5df57] bg-[#c8f169]">
-          <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 md:px-6 md:py-5">
-            <Link
-              href="/"
-              onClick={() => {
-                setMenuOpen(false);
-                setMoreOpen(false);
-              }}
-              className="text-xl font-extrabold tracking-tight text-black sm:text-2xl"
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 md:gap-6 md:px-6 md:py-5">
+
+            {/* LOGO */}
+<Link
+  href="/"
+  onClick={() => setMenuOpen(false)}
+  className="shrink-0"
+>
+  <img
+    src="/Koloseum%20logo.png"
+    alt="Koloseum"
+    className="h-10 w-auto max-w-[160px] object-contain sm:h-12 sm:max-w-[190px]"
+  />
+</Link>
+
+            {/* DESKTOP SEARCH */}
+            <form
+              action="/search"
+              method="GET"
+              className="hidden min-w-0 max-w-sm flex-1 items-center gap-2 rounded-md border border-black/20 bg-white px-3 py-2 md:flex"
             >
-              THE KNOWLEDGE.
-            </Link>
+              <svg
+                viewBox="0 0 24 24"
+                className="h-5 w-5 shrink-0 text-neutral-500"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-4-4" />
+              </svg>
+
+              <input
+                type="search"
+                name="q"
+                placeholder="Kërko lajme..."
+                aria-label="Kërko lajme"
+                className="min-w-0 flex-1 bg-transparent text-sm text-neutral-900 outline-none placeholder:text-neutral-500"
+              />
+
+              <button
+                type="submit"
+                className="shrink-0 rounded bg-neutral-950 px-4 py-2 text-xs font-bold text-white transition hover:bg-neutral-700"
+              >
+                KËRKO
+              </button>
+            </form>
 
             {/* DESKTOP MAIN LINKS */}
-            <nav className="hidden items-center gap-6 text-sm font-semibold md:flex">
+            <nav className="hidden shrink-0 items-center gap-4 text-sm font-semibold lg:flex">
               {mainLinks.map((link) => (
                 <Link
                   key={link.href}
@@ -127,7 +148,7 @@ export default function Navbar() {
               aria-label={menuOpen ? "Mbyll menunë" : "Hap menunë"}
               aria-expanded={menuOpen}
               aria-controls="mobile-navigation"
-              className="flex h-10 w-10 items-center justify-center text-black md:hidden"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-black transition hover:bg-black/10 md:hidden"
             >
               {menuOpen ? (
                 <svg
@@ -156,56 +177,87 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* MOBILE NAVIGATION */}
+        {/* MOBILE CATEGORY SLIDER */}
+        <div className="border-b border-neutral-800 bg-neutral-950 md:hidden">
+          <nav
+            aria-label="Kategoritë"
+            className="flex items-center gap-6 overflow-x-auto whitespace-nowrap px-5 py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {categories.map((category) => (
+              <Link
+                key={category.href}
+                href={category.href}
+                onClick={() => setMenuOpen(false)}
+                className="shrink-0 text-[11px] font-bold tracking-wide text-white transition hover:text-lime-400"
+              >
+                {category.name}
+              </Link>
+            ))}
+          </nav>
+        </div>
+
+        {/* MOBILE HAMBURGER PANEL */}
         {menuOpen && (
           <div
             id="mobile-navigation"
-            className="absolute left-0 top-full max-h-[calc(100vh-70px)] w-full overflow-y-auto border-t border-neutral-800 bg-neutral-950 shadow-xl md:hidden"
+            className="absolute left-0 top-full max-h-[calc(100vh-110px)] w-full overflow-y-auto border-t border-neutral-200 bg-white text-neutral-950 shadow-xl dark:border-neutral-800 dark:bg-neutral-950 dark:text-white md:hidden"
           >
-            <nav className="px-5 py-5">
-              <p className="mb-4 text-xs font-bold uppercase tracking-widest text-lime-400">
-                Kategoritë
-              </p>
+            <div className="px-5 py-5">
 
-              <div className="grid grid-cols-2 gap-x-4">
-                {categories.map((category) => (
+              {/* FULL-WIDTH SEARCH */}
+              <form
+                action="/search"
+                method="GET"
+                className="mb-6 flex w-full items-center gap-2 rounded-md border border-neutral-300 bg-neutral-50 p-2 dark:border-neutral-700 dark:bg-neutral-900"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  className="h-5 w-5 shrink-0 text-neutral-500 dark:text-neutral-400"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                >
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m20 20-4-4" />
+                </svg>
+
+                <input
+                  type="search"
+                  name="q"
+                  placeholder="Kërko lajme..."
+                  aria-label="Kërko lajme"
+                  className="min-w-0 flex-1 bg-transparent py-2 text-sm text-neutral-900 outline-none placeholder:text-neutral-500 dark:text-white dark:placeholder:text-neutral-400"
+                />
+
+                <button
+                  type="submit"
+                  className="rounded bg-neutral-950 px-4 py-2 text-xs font-bold text-white transition hover:bg-neutral-700 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-300"
+                >
+                  KËRKO
+                </button>
+              </form>
+
+              {/* MAIN LINKS */}
+              <nav className="flex flex-col">
+                {mainLinks.map((link) => (
                   <Link
-                    key={category.href}
-                    href={category.href}
+                    key={link.href}
+                    href={link.href}
                     onClick={() => setMenuOpen(false)}
-                    className="border-b border-neutral-800 py-4 text-xs font-bold tracking-wide text-white transition hover:text-lime-400"
+                    className="border-b border-neutral-200 py-4 text-sm font-semibold text-neutral-900 transition hover:text-lime-600 dark:border-neutral-800 dark:text-white dark:hover:text-lime-400"
                   >
-                    {category.name}
+                    {link.name}
                   </Link>
                 ))}
-              </div>
-
-              {/* MOBILE MAIN LINKS */}
-              <div className="mt-6 border-t border-neutral-800 pt-5">
-                <p className="mb-3 text-xs font-bold uppercase tracking-widest text-lime-400">
-                  Informacion
-                </p>
-
-                <div className="flex flex-col gap-4">
-                  {mainLinks.map((link) => (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      onClick={() => setMenuOpen(false)}
-                      className="text-sm font-semibold text-white transition hover:text-lime-400"
-                    >
-                      {link.name}
-                    </Link>
-                  ))}
-                </div>
-              </div>
+              </nav>
 
               {/* MOBILE THEME TOGGLE */}
-              <div className="mt-6 border-t border-neutral-800 pt-5">
+              <div className="mt-5 border-t border-neutral-200 pt-5 dark:border-neutral-800">
                 <button
                   type="button"
                   onClick={toggleTheme}
-                  className="flex w-full items-center justify-between text-sm font-semibold text-white"
+                  className="flex w-full items-center justify-between text-sm font-semibold text-neutral-900 dark:text-white"
                 >
                   <span>Pamja</span>
                   <span className="flex items-center gap-3">
@@ -214,75 +266,64 @@ export default function Navbar() {
                   </span>
                 </button>
               </div>
-            </nav>
+            </div>
           </div>
         )}
       </header>
 
-      {/* DESKTOP CATEGORY NAVIGATION */}
-      <div className="sticky top-0 z-50 hidden border-b border-neutral-800 bg-neutral-950 md:block">
-        <nav className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-6 py-4">
-          {primaryCategories.map((category) => (
-            <Link
-              key={category.href}
-              href={category.href}
-              className="shrink-0 text-[11px] font-bold tracking-wide text-white transition hover:text-lime-400 lg:text-xs"
-            >
-              {category.name}
-            </Link>
-          ))}
+      {/* DESKTOP CATEGORY SLIDER */}
+<div className="sticky top-0 z-50 hidden border-b border-neutral-800 bg-neutral-950 md:block">
+  <div className="relative mx-auto max-w-6xl">
 
-          {/* MEGA MENU */}
-          <div
-            className="relative shrink-0"
-            ref={moreRef}
-            onMouseEnter={() => setMoreOpen(true)}
-            onMouseLeave={() => setMoreOpen(false)}
-          >
-            <button
-              type="button"
-              onClick={() => setMoreOpen(!moreOpen)}
-              onFocus={() => setMoreOpen(true)}
-              aria-expanded={moreOpen}
-              aria-haspopup="true"
-              className="flex items-center gap-2 text-xs font-bold tracking-wide text-lime-400 transition hover:text-white"
-            >
-              MË SHUMË
+    {/* LEFT ARROW */}
+    <button
+      type="button"
+      onClick={() =>
+        desktopNavRef.current?.scrollBy({
+          left: -300,
+          behavior: "smooth",
+        })
+      }
+      aria-label="Kategoritë e mëparshme"
+      className="absolute left-0 top-0 z-10 flex h-full w-10 items-center justify-center bg-neutral-950 text-white transition hover:text-lime-400"
+    >
+      <span className="text-2xl">‹</span>
+    </button>
 
-              <svg
-                viewBox="0 0 20 20"
-                className={`h-4 w-4 transition-transform ${
-                  moreOpen ? "rotate-180" : ""
-                }`}
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-              >
-                <path d="m5 7 5 5 5-5" />
-              </svg>
-            </button>
+    {/* CATEGORY LINKS */}
+    <nav
+      ref={desktopNavRef}
+      aria-label="Kategoritë"
+      className="flex items-center gap-6 overflow-x-auto whitespace-nowrap px-12 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+    >
+      {categories.map((category) => (
+        <Link
+          key={category.href}
+          href={category.href}
+          className="shrink-0 text-[11px] font-bold tracking-wide text-white transition hover:text-lime-400 lg:text-xs"
+        >
+          {category.name}
+        </Link>
+      ))}
+    </nav>
 
-            {moreOpen && (
-              <div className="absolute right-0 top-full z-50 w-[min(720px,calc(100vw-32px))] pt-4">
-                <div className="border-t-2 border-lime-400 bg-neutral-950 p-7 shadow-2xl">
-                  <div className="grid grid-cols-4 gap-x-5 gap-y-2">
-                    {moreCategories.map((category) => (
-                      <Link
-                        key={category.href}
-                        href={category.href}
-                        onClick={() => setMoreOpen(false)}
-                        className="border-b border-neutral-800 py-4 text-xs font-bold tracking-wide text-white transition hover:text-lime-400"
-                      >
-                        {category.name}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-        </nav>
-      </div>
+    {/* RIGHT ARROW */}
+    <button
+      type="button"
+      onClick={() =>
+        desktopNavRef.current?.scrollBy({
+          left: 300,
+          behavior: "smooth",
+        })
+      }
+      aria-label="Kategoritë e ardhshme"
+      className="absolute right-0 top-0 z-10 flex h-full w-10 items-center justify-center bg-neutral-950 text-white transition hover:text-lime-400"
+    >
+      <span className="text-2xl">›</span>
+    </button>
+
+  </div>
+</div>
     </>
   );
 }

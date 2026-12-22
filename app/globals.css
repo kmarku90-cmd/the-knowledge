@@ -113,6 +113,9 @@ header > div:first-child,
 header > div:first-child * {
   color: #000000 !important;
 }
+header > div:first-child button[type="submit"] {
+  color: #ffffff !important;
+}
 
 /* Keep lime-green header background */
 header > div:first-child {
@@ -122,4 +125,9 @@ header > div:first-child {
 /* Keep hamburger icon black */
 header > div:first-child button svg {
   stroke: #000000 !important;
+}
+/* Keep text black inside lime-yellow sections */
+.lime-section,
+.lime-section * {
+  color: #000000 !important;
 }
