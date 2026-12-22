@@ -1,8 +1,22 @@
+
 @import "tailwindcss";
 
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --surface: #f5f5f5;
+  --border: #e5e5e5;
+  --muted: #737373;
+  --accent: #c8f169;
+}
+
+:root.dark {
+  --background: #111111;
+  --foreground: #ededed;
+  --surface: #1c1c1c;
+  --border: #333333;
+  --muted: #a3a3a3;
+  --accent: #c8f169;
 }
 
 @theme inline {
@@ -12,15 +26,100 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Shared dark-mode overrides */
+.dark .bg-white {
+  background-color: var(--background);
+}
+
+.dark .bg-neutral-50,
+.dark .bg-neutral-100 {
+  background-color: var(--surface);
+}
+
+.dark .text-neutral-900,
+.dark .text-neutral-950 {
+  color: var(--foreground);
+}
+
+.dark .text-neutral-800 {
+  color: #d4d4d4;
+}
+
+.dark .text-neutral-700,
+.dark .text-neutral-600,
+.dark .text-neutral-500 {
+  color: var(--muted);
+}
+
+.dark .border-neutral-200,
+.dark .border-neutral-300,
+.dark .border-neutral-100 {
+  border-color: var(--border);
+}
+/* DARK MODE - TEXT COLORS */
+
+.dark body {
+  color: #ffffff;
+}
+
+.dark h1,
+.dark h2,
+.dark h3,
+.dark h4,
+.dark h5,
+.dark h6 {
+  color: #ffffff;
+}
+
+.dark p {
+  color: #d4d4d4;
+}
+
+.dark article,
+.dark section {
+  color: #ffffff;
+}
+
+/* Links */
+.dark a {
+  color: inherit;
+}
+
+/* Muted text */
+.dark .text-gray-500,
+.dark .text-gray-600,
+.dark .text-neutral-500,
+.dark .text-neutral-600 {
+  color: #b3b3b3;
+}
+/* FORCE TOP NAVIGATION TEXT TO ALWAYS STAY BLACK */
+
+header > div:first-child,
+header > div:first-child * {
+  color: #000000 !important;
+}
+
+/* Keep lime-green header background */
+header > div:first-child {
+  background-color: #c8f169 !important;
+}
+
+/* Keep hamburger icon black */
+header > div:first-child button svg {
+  stroke: #000000 !important;
 }

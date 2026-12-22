@@ -1,4 +1,4 @@
-
+import Navbar from "./components/Navbar";
 import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
@@ -24,50 +24,15 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return (
-    <html lang="sq">
-      <body className="bg-white text-neutral-900 antialiased">
+ return (
+  <html lang="sq">
+    <body className="bg-white text-neutral-900 antialiased">
 
-        {/* MAIN NAVIGATION */}
-        <header className="border-b border-[#c8f169] bg-[#c8f169]">
-  <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-6">
+      {/* GLOBAL NAVIGATION */}
+      <Navbar />
 
-    <Link href="/" className="text-2xl font-bold tracking-tight text-neutral-950">
-      THE KNOWLEDGE.
-    </Link>
-
-    <nav className="flex flex-wrap items-center gap-6 text-sm font-semibold text-neutral-900">
-      <Link href="/blog" className="transition hover:text-neutral-600">
-        Artikuj
-      </Link>
-      <Link href="/rreth-nesh" className="transition hover:text-neutral-600">
-        Rreth nesh
-      </Link>
-      <Link href="/kontakt" className="transition hover:text-neutral-600">
-        Kontakt
-      </Link>
-    </nav>
-
-  </div>
-</header>
-
-        {/* CATEGORY NAVIGATION */}
-        <div className="border-b border-neutral-800 bg-neutral-950">
-          <nav className="mx-auto flex max-w-6xl items-center gap-8 overflow-x-auto px-6 py-4">
-            {categories.map((category) => (
-              <Link
-                key={category.href}
-                href={category.href}
-                className="shrink-0 text-xs font-bold tracking-wider text-white transition hover:text-lime-400"
-              >
-                {category.name}
-              </Link>
-            ))}
-          </nav>
-        </div>
-
-        {/* PAGE CONTENT */}
-        <main>{children}</main>
+      {/* PAGE CONTENT */}
+      <main>{children}</main>
 
         {/* FOOTER */}
         <footer className="mt-20 bg-neutral-950 text-white">
