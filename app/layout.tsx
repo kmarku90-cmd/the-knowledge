@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://koloseum.net"),
   title: "Koloseum | Lajme dhe Informacion",
   description:
     "Koloseum – Lajmet dhe zhvillimet më të fundit nga Shqipëria, Kosova dhe bota. Politikë, ekonomi, aktualitet dhe teknologji.",
@@ -18,7 +19,6 @@ export default function RootLayout({
   return (
     <html lang="sq">
       <body className="bg-white text-neutral-900 antialiased">
-
         {/* GLOBAL NAVIGATION */}
         <Navbar />
 
@@ -27,7 +27,6 @@ export default function RootLayout({
 
         {/* GLOBAL FOOTER */}
         <Footer />
-
       </body>
     </html>
   );

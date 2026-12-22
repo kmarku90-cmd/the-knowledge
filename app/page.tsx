@@ -46,13 +46,13 @@ const articles = [
 
 const navigation = [
   { label: "Kryefaqja", href: "/" },
-  { label: "Shqipëri", href: "/blog" },
-  { label: "Politikë", href: "/blog" },
-  { label: "Ekonomi", href: "/blog" },
-  { label: "Teknologji", href: "/blog" },
-  { label: "Shkencë", href: "/blog" },
-  { label: "Botë", href: "/blog" },
-  { label: "Kulturë", href: "/blog" },
+  { label: "Shqipëri", href: "/lajmet" },
+  { label: "Politikë", href: "/lajmet" },
+  { label: "Ekonomi", href: "/lajmet" },
+  { label: "Teknologji", href: "/lajmet" },
+  { label: "Shkencë", href: "/lajmet" },
+  { label: "Botë", href: "/lajmet" },
+  { label: "Kulturë", href: "/lajmet" },
 ];
 
 
@@ -100,7 +100,7 @@ export default function Home() {
           </p>
 
           <Link
-            href="/blog/technology-changing-our-lives"
+            href="/lajmet/technology-changing-our-lives"
             className="mt-8 inline-flex w-fit items-center gap-3 border-b-2 border-[#c8f169] pb-2 text-sm font-bold transition-all hover:gap-5"
           >
             LEXO ARTIKULLIN <span>→</span>
@@ -108,7 +108,7 @@ export default function Home() {
         </div>
 
         <Link
-          href="/blog/technology-changing-our-lives"
+          href="/lajmet/technology-changing-our-lives"
           className="group relative min-h-[320px] overflow-hidden bg-gray-100 md:min-h-[440px]"
         >
           <div
@@ -135,7 +135,7 @@ export default function Home() {
           </div>
 
           <Link
-            href="/blog"
+            href="/lajmet"
             className="hidden text-sm font-bold transition-colors hover:text-lime-600 sm:block"
           >
             TË GJITHË ARTIKUJT →
@@ -146,7 +146,7 @@ export default function Home() {
           {articles.map((article) => (
             <article key={article.slug} className="group">
               <Link
-                href={`/blog/${article.slug}`}
+                href={`/lajmet/${article.slug}`}
                 className="block overflow-hidden bg-gray-100"
               >
                 <div
@@ -164,7 +164,7 @@ export default function Home() {
                   <span className="text-gray-500">{article.date}</span>
                 </div>
 
-                <Link href={`/blog/${article.slug}`}>
+                <Link href={`/lajmet/${article.slug}`}>
                   <h3 className="text-xl font-bold leading-snug transition-colors group-hover:text-lime-700 md:text-2xl">
                     {article.title}
                   </h3>
@@ -179,7 +179,7 @@ export default function Home() {
                     {article.read}
                   </span>
                   <Link
-                    href={`/blog/${article.slug}`}
+                    href={`/lajmet/${article.slug}`}
                     className="text-sm font-bold hover:text-lime-700"
                   >
                     Lexo më shumë →
@@ -191,7 +191,7 @@ export default function Home() {
         </div>
 
         <Link
-          href="/blog"
+          href="/lajmet"
           className="mt-8 inline-block text-sm font-bold sm:hidden"
         >
           TË GJITHË ARTIKUJT →
@@ -203,7 +203,7 @@ export default function Home() {
        <div className="lime-section flex flex-col justify-between gap-8 bg-[#c8f169] p-8 md:flex-row md:items-center md:p-12">
           <div>
            <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-black">
-  THE KNOWLEDGE
+  KOLOSEUM
 </p>
            <h2 className="max-w-2xl text-3xl font-bold leading-tight tracking-tight text-black md:text-4xl">
   Njohuri që ju ndihmojnë të kuptoni botën.

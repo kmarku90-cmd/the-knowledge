@@ -36,7 +36,7 @@ export default function CategoryPage({
       <section className="mx-auto max-w-[1400px] px-6 pt-10 md:px-10 md:pt-14">
         <div className="border-b-2 border-black pb-6">
           <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-lime-700">
-            THE KNOWLEDGE / KATEGORITË
+            KOLOSEUM / KATEGORITË
           </p>
 
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
@@ -54,7 +54,7 @@ export default function CategoryPage({
       {/* FEATURED ARTICLE */}
       <section className="mx-auto grid max-w-[1400px] gap-8 px-6 py-10 md:grid-cols-[1.5fr_1fr] md:px-10 md:py-14">
         <Link
-          href="/blog"
+          href="/lajmet"
           className="group relative block min-h-[300px] overflow-hidden bg-gray-100 md:min-h-[500px]"
         >
           <div
@@ -97,7 +97,7 @@ export default function CategoryPage({
                   {article.category}
                 </span>
 
-                <Link href="/blog">
+                <Link href="/lajmet">
                   <h3 className="mt-2 text-2xl font-bold leading-snug transition-colors hover:text-lime-700">
                     {article.title}
                   </h3>
@@ -136,7 +136,7 @@ export default function CategoryPage({
         <div className="grid gap-8 md:grid-cols-3">
           {articles.map((article) => (
             <article key={article.title} className="group">
-              <Link href="/blog" className="block overflow-hidden bg-gray-100">
+              <Link href="/lajmet" className="block overflow-hidden bg-gray-100">
                 <div
                   className="aspect-[4/3] bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
                   style={{ backgroundImage: `url('${article.image}')` }}
@@ -148,7 +148,7 @@ export default function CategoryPage({
                   {article.category}
                 </p>
 
-                <Link href="/blog">
+                <Link href="/lajmet">
                   <h3 className="mt-3 text-xl font-bold leading-snug transition-colors group-hover:text-lime-700 md:text-2xl">
                     {article.title}
                   </h3>
@@ -175,7 +175,7 @@ export default function CategoryPage({
 
             {latestArticles.map((articleTitle) => (
               <Link
-                href="/blog"
+                href="/lajmet"
                 key={articleTitle}
                 className="flex items-center justify-between gap-4 border-b border-black/10 py-5 transition-colors hover:text-lime-700"
               >
@@ -189,7 +189,7 @@ export default function CategoryPage({
 
           <aside className="h-fit bg-[#f5f5f5] p-7">
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-lime-700">
-              THE KNOWLEDGE
+              KOLOSEUM
             </p>
 
             <h3 className="text-2xl font-bold leading-tight">

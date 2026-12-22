@@ -6,40 +6,43 @@ export default function About() {
     <main className="min-h-screen bg-white px-6 py-12 text-neutral-900">
       <div className="mx-auto max-w-5xl">
         <Link href="/" className="text-sm underline">
-          ← Back to Home
+          ← Kthehu në faqen kryesore
         </Link>
 
         <section className="mt-24 max-w-3xl">
           <p className="text-sm uppercase tracking-widest text-neutral-500">
-            Who We Are
+            Kush jemi
           </p>
 
           <h1 className="mt-4 text-5xl font-bold tracking-tight">
-            About Us
+            Rreth nesh
           </h1>
 
           <p className="mt-8 text-xl leading-relaxed text-neutral-700">
-            Welcome to The Knowledge, a place dedicated to sharing
-            information, ideas and perspectives.
+            Mirë se vini në KOLOSEUM, një platformë informative
+            e krijuar për të sjellë lajme, zhvillime dhe informacione
+            nga Shqipëria, Kosova dhe bota.
           </p>
 
           <p className="mt-6 leading-relaxed text-neutral-600">
-            Our goal is to make knowledge accessible through
-            informative articles covering technology, business,
-            lifestyle, science and other topics that shape our world.
+            Ne synojmë të informojmë lexuesit përmes përmbajtjeve
+            mbi aktualitetin, politikën, ekonominë, teknologjinë,
+            kulturën, sportin dhe fusha të tjera me interes publik.
           </p>
 
           <p className="mt-6 leading-relaxed text-neutral-600">
-            We believe that learning is a continuous journey and
-            that curiosity is the starting point of every new idea.
+            Besojmë se informimi është thelbësor për të kuptuar
+            zhvillimet që na rrethojnë. KOLOSEUM synon të jetë
+            një hapësirë ku lexuesit mund të ndjekin informacionin
+            dhe të zbulojnë perspektiva të ndryshme.
           </p>
 
           <div className="mt-12">
             <Link
-              href="/blog"
+              href="/lajmet"
               className="border-b border-neutral-900 pb-1 text-sm font-medium"
             >
-              Explore our articles →
+              Lexoni lajmet →
             </Link>
           </div>
         </section>

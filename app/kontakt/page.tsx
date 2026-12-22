@@ -6,36 +6,36 @@ export default function Contact() {
     <main className="min-h-screen bg-white px-6 py-12 text-neutral-900">
       <div className="mx-auto max-w-5xl">
         <Link href="/" className="text-sm underline">
-          ← Back to Home
+          ← Kthehu në faqen kryesore
         </Link>
 
         <section className="mt-24 max-w-2xl">
           <p className="text-sm uppercase tracking-widest text-neutral-500">
-            Get in Touch
+            Na kontaktoni
           </p>
 
           <h1 className="mt-4 text-5xl font-bold tracking-tight">
-            Contact Us
+            Kontakt
           </h1>
 
           <p className="mt-8 text-xl leading-relaxed text-neutral-700">
-            Have a question, suggestion or collaboration idea?
-            We'd love to hear from you.
+            Keni një pyetje, sugjerim apo ide për bashkëpunim?
+            Do të ishim të kënaqur të dëgjonim nga ju.
           </p>
 
           <div className="mt-12 border-t border-neutral-200 pt-8">
             <p className="text-sm text-neutral-500">Email</p>
             <a
-              href="mailto:hello@theknowledge.com"
+              href="mailto:koloseumofficial@gmail.com"
               className="mt-2 inline-block text-lg underline"
             >
-              hello@theknowledge.com
+              koloseumofficial@gmail.com
             </a>
           </div>
 
           <div className="mt-10">
-            <Link href="/blog" className="text-sm underline">
-              Explore our articles →
+            <Link href="/lajmet" className="text-sm underline">
+              Lexoni lajmet →
             </Link>
           </div>
         </section>

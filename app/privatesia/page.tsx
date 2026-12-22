@@ -6,54 +6,57 @@ export default function Privacy() {
     <main className="min-h-screen bg-white px-6 py-12 text-neutral-900">
       <div className="mx-auto max-w-4xl">
         <Link href="/" className="text-sm underline">
-          ← Back to Home
+          ← Kthehu në faqen kryesore
         </Link>
 
         <section className="mt-20">
           <p className="text-sm uppercase tracking-widest text-neutral-500">
-            Legal Information
+            Informacion ligjor
           </p>
 
           <h1 className="mt-4 text-5xl font-bold tracking-tight">
-            Privacy Policy
+            Politika e Privatësisë
           </h1>
 
           <p className="mt-6 text-sm text-neutral-500">
-            Last updated: December 2026
+            Përditësuar së fundmi: Dhjetor 2026
           </p>
 
           <div className="mt-12 space-y-10 text-neutral-700 leading-relaxed">
             <section>
               <h2 className="text-xl font-semibold text-neutral-900">
-                1. Introduction
+                1. Hyrje
               </h2>
               <p className="mt-3">
-                Welcome to The Knowledge. We respect your privacy and
-                are committed to protecting any personal information
-                you may share when using this website.
+                Mirë se vini në KOLOSEUM. Ne respektojmë privatësinë
+                tuaj dhe synojmë të mbrojmë çdo informacion personal
+                që mund të ndani gjatë përdorimit të kësaj faqeje
+                interneti.
               </p>
             </section>
 
             <section>
               <h2 className="text-xl font-semibold text-neutral-900">
-                2. Information We Collect
+                2. Informacioni që mbledhim
               </h2>
               <p className="mt-3">
-                We may collect information you voluntarily provide,
-                such as your name or email address when contacting us.
-                Basic technical information may also be collected
-                through website hosting and analytics services.
+                Mund të mbledhim informacion që ju e jepni
+                vullnetarisht, si emri ose adresa juaj e email-it
+                kur na kontaktoni. Gjithashtu, mund të përpunohen
+                të dhëna teknike bazë përmes shërbimeve të hostimit
+                dhe mjeteve të analizës së faqes, nëse këto përdoren.
               </p>
             </section>
 
             <section>
               <h2 className="text-xl font-semibold text-neutral-900">
-                3. How We Use Information
+                3. Si e përdorim informacionin
               </h2>
               <p className="mt-3">
-                Information may be used to respond to enquiries,
-                maintain website functionality, improve our content
-                and understand how visitors use the website.
+                Informacioni mund të përdoret për t'iu përgjigjur
+                kërkesave tuaja, për të mirëmbajtur funksionimin
+                e faqes, për të përmirësuar përmbajtjen dhe për të
+                kuptuar mënyrën se si vizitorët e përdorin atë.
               </p>
             </section>
 
@@ -62,61 +65,66 @@ export default function Privacy() {
                 4. Cookies
               </h2>
               <p className="mt-3">
-                This website may use cookies or similar technologies
-                to support essential functionality and, if enabled,
-                understand website traffic. You can manage cookies
-                through your browser settings.
+                Faqja mund të përdorë cookies ose teknologji të
+                ngjashme për funksionimin e saj dhe, nëse aktivizohen,
+                për analizimin e trafikut. Ju mund të menaxhoni
+                cookies përmes cilësimeve të shfletuesit tuaj.
               </p>
             </section>
 
             <section>
               <h2 className="text-xl font-semibold text-neutral-900">
-                5. Third-Party Services
+                5. Shërbimet e palëve të treta
               </h2>
               <p className="mt-3">
-                We may use third-party services for hosting, analytics
-                or other website functions. These services may process
-                information according to their own privacy policies.
+                Mund të përdorim shërbime të palëve të treta për
+                hostimin, analizimin ose funksione të tjera të faqes.
+                Këto shërbime mund të përpunojnë të dhëna sipas
+                politikave të tyre të privatësisë.
               </p>
             </section>
 
             <section>
               <h2 className="text-xl font-semibold text-neutral-900">
-                6. Data Security
+                6. Siguria e të dhënave
               </h2>
               <p className="mt-3">
-                We take reasonable steps to protect information
-                submitted through this website. However, no online
-                transmission or storage system can be guaranteed
-                completely secure.
+                Ne marrim masa të arsyeshme për të mbrojtur
+                informacionin e dërguar përmes kësaj faqeje.
+                Megjithatë, asnjë transmetim ose sistem ruajtjeje
+                në internet nuk mund të garantohet plotësisht i sigurt.
               </p>
             </section>
 
             <section>
               <h2 className="text-xl font-semibold text-neutral-900">
-                7. Your Rights
+                7. Të drejtat tuaja
               </h2>
               <p className="mt-3">
-                Depending on applicable privacy laws, you may have
-                rights to access, correct or request deletion of
-                your personal information.
+                Në varësi të legjislacionit të zbatueshëm për
+                mbrojtjen e të dhënave personale, ju mund të keni
+                të drejtën të kërkoni akses, korrigjim ose fshirje
+                të informacionit tuaj personal.
               </p>
             </section>
 
-            <section>
-              <h2 className="text-xl font-semibold text-neutral-900">
-                8. Contact
-              </h2>
-              <p className="mt-3">
-                For questions about this Privacy Policy, contact us at:
-              </p>
-              <a
-                href="mailto:hello@theknowledge.com"
-                className="mt-2 inline-block underline"
-              >
-                hello@theknowledge.com
-              </a>
-            </section>
+           
+<section>
+  <h2 className="text-xl font-semibold text-neutral-900">
+    8. Kontakt
+  </h2>
+  <p className="mt-3">
+    Për pyetje lidhur me këtë Politikë të Privatësisë,
+    mund të na kontaktoni përmes adresës së email-it:
+  </p>
+  <a
+    href="mailto:koloseumofficial@gmail.com"
+    className="mt-2 inline-block underline"
+  >
+    koloseumofficial@gmail.com
+  </a>
+</section>
+
           </div>
         </section>
       </div>

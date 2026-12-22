@@ -9,11 +9,11 @@ const articles = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://the-knowledge-rose.vercel.app";
+  const baseUrl = "https://koloseum.net";
 
   const staticPages = [
     "",
-    "/blog",
+    "/lajmet",
     "/rreth-nesh",
     "/kontakt",
     "/privatesia",
@@ -26,7 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
 
     ...articles.map((slug) => ({
-      url: `${baseUrl}/blog/${slug}`,
+      url: `${baseUrl}/lajmet/${slug}`,
       lastModified: new Date(),
     })),
   ];

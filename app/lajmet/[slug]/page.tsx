@@ -107,7 +107,7 @@ export async function generateMetadata({
 
   if (!article) {
     return {
-      title: "Artikulli nuk u gjet | The Knowledge",
+      title: "Artikulli nuk u gjet | Koloseum",
     };
   }
 
