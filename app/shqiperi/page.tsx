@@ -48,6 +48,18 @@ const latestArticles = [
   "Ngjarjet që po tërheqin vëmendjen",
 ];
 
+const newestArticle = [...articles].sort((first, second) => {
+  const toTimestamp = (date: string) => {
+    const [day, month, year] = date.split(" ");
+    const months: Record<string, number> = {
+      Janar: 0, Shkurt: 1, Mars: 2, Prill: 3, Maj: 4, Qershor: 5,
+      Korrik: 6, Gusht: 7, Shtator: 8, Tetor: 9, Nëntor: 10, Dhjetor: 11,
+    };
+    return Date.UTC(Number(year), months[month] ?? 0, Number(day));
+  };
+  return toTimestamp(second.date) - toTimestamp(first.date);
+})[0] ?? featuredArticle;
+
 export default function ShqiperiPage() {
   return (
     <main className="min-h-screen bg-white text-[var(--foreground)]">
@@ -81,21 +93,21 @@ export default function ShqiperiPage() {
         >
           <div
             className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-            style={{ backgroundImage: `url('${featuredArticle.image}')` }}
+            style={{ backgroundImage: `url('${newestArticle.image}')` }}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
 
           <div className="absolute bottom-0 left-0 p-6 text-white md:p-10">
             <span className="mb-4 inline-block bg-[#c8f169] px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-black">
-              {featuredArticle.category}
+              {newestArticle.category}
             </span>
 
             <h2 className="max-w-2xl text-3xl font-bold leading-tight md:text-5xl">
-              {featuredArticle.title}
+              {newestArticle.title}
             </h2>
 
             <p className="mt-4 max-w-xl text-sm leading-6 text-white/80">
-              {featuredArticle.description}
+              {newestArticle.description}
             </p>
 
             <p className="mt-5 text-xs font-semibold uppercase tracking-wider">
@@ -110,7 +122,10 @@ export default function ShqiperiPage() {
               NË FOKUS
             </p>
 
-            {articles.slice(0, 2).map((article, index) => (
+            {articles
+              .filter((article) => article.title !== newestArticle.title)
+              .slice(0, 2)
+              .map((article, index) => (
               <article
                 key={article.title}
                 className="mb-7 border-b border-black/10 pb-7"
@@ -155,7 +170,9 @@ export default function ShqiperiPage() {
         </div>
 
         <div className="grid gap-8 md:grid-cols-3">
-          {articles.map((article) => (
+          {articles
+            .filter((article) => article.title !== newestArticle.title)
+            .map((article) => (
             <article key={article.title} className="group">
               <Link href="/lajme" className="block overflow-hidden bg-gray-100">
                 <div

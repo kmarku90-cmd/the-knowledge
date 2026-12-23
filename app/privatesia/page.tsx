@@ -53,7 +53,7 @@ export default function Privacy() {
                 3. Si e përdorim informacionin
               </h2>
               <p className="mt-3">
-                Informacioni mund të përdoret për t'iu përgjigjur
+                Informacioni mund të përdoret për t&apos;iu përgjigjur
                 kërkesave tuaja, për të mirëmbajtur funksionimin
                 e faqes, për të përmirësuar përmbajtjen dhe për të
                 kuptuar mënyrën se si vizitorët e përdorin atë.

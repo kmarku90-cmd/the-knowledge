@@ -121,3 +121,7 @@ header > div:first-child {
 .lime-section * {
   color: #000000 !important;
 }
+/* Keep the opened mobile menu pure black in dark mode. */
+html.dark #mobile-navigation {
+  background-color: #000000;
+}

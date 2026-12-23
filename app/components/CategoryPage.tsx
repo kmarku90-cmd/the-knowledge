@@ -20,6 +20,26 @@ type CategoryPageProps = {
   sidebarDescription: string;
 };
 
+const albanianMonths: Record<string, number> = {
+  Janar: 0,
+  Shkurt: 1,
+  Mars: 2,
+  Prill: 3,
+  Maj: 4,
+  Qershor: 5,
+  Korrik: 6,
+  Gusht: 7,
+  Shtator: 8,
+  Tetor: 9,
+  Nëntor: 10,
+  Dhjetor: 11,
+};
+
+function dateValue(date: string) {
+  const [day, month, year] = date.split(" ");
+  return Date.UTC(Number(year), albanianMonths[month] ?? 0, Number(day));
+}
+
 export default function CategoryPage({
   title,
   description,
@@ -30,6 +50,11 @@ export default function CategoryPage({
   sidebarTitle,
   sidebarDescription,
 }: CategoryPageProps) {
+  const newestArticles = [...articles].sort(
+    (first, second) => dateValue(second.date) - dateValue(first.date),
+  );
+  const leadArticle = newestArticles[0] ?? featuredArticle;
+
   return (
     <main className="min-h-screen bg-[var(--background)] text-[var(--foreground)]">
       {/* CATEGORY INTRO */}
@@ -59,21 +84,21 @@ export default function CategoryPage({
         >
           <div
             className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-            style={{ backgroundImage: `url('${featuredArticle.image}')` }}
+            style={{ backgroundImage: `url('${leadArticle.image}')` }}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
 
           <div className="absolute bottom-0 left-0 p-6 text-white md:p-10">
             <span className="mb-4 inline-block bg-[#c8f169] px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-black">
-              {featuredArticle.category}
+              {leadArticle.category}
             </span>
 
             <h2 className="max-w-2xl text-3xl font-bold leading-tight md:text-5xl">
-              {featuredArticle.title}
+              {leadArticle.title}
             </h2>
 
             <p className="mt-4 max-w-xl text-sm leading-6 text-white/80">
-              {featuredArticle.description}
+              {leadArticle.description}
             </p>
 
             <p className="mt-5 text-xs font-semibold uppercase tracking-wider">
@@ -88,7 +113,7 @@ export default function CategoryPage({
               NË FOKUS
             </p>
 
-            {articles.slice(0, 2).map((article) => (
+            {newestArticles.slice(1, 3).map((article) => (
               <article
                 key={article.title}
                 className="mb-7 border-b border-black/10 pb-7"
@@ -134,7 +159,7 @@ export default function CategoryPage({
         </div>
 
         <div className="grid gap-8 md:grid-cols-3">
-          {articles.map((article) => (
+          {newestArticles.slice(1).map((article) => (
             <article key={article.title} className="group">
               <Link href="/lajme" className="block overflow-hidden bg-gray-100">
                 <div

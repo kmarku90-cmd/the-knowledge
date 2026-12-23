@@ -265,7 +265,7 @@ export default function Navbar() {
         {menuOpen && (
           <div
             id="mobile-navigation"
-            className="absolute left-0 top-full max-h-[calc(100vh-110px)] w-full overflow-y-auto border-t border-neutral-200 bg-white text-neutral-950 shadow-xl dark:border-neutral-800 dark:bg-neutral-950 dark:text-white md:hidden"
+            className="absolute left-0 top-full max-h-[calc(100vh-110px)] w-full overflow-y-auto border-t border-neutral-200 bg-white text-neutral-950 shadow-xl dark:border-neutral-800 dark:bg-black dark:text-white md:hidden"
           >
             <div className="px-5 py-5">
 
@@ -273,7 +273,7 @@ export default function Navbar() {
               <form
                 action="/search"
                 method="GET"
-                className="mb-6 flex w-full items-center gap-2 rounded-md border border-neutral-300 bg-neutral-50 p-2 dark:border-neutral-700 dark:bg-neutral-900"
+                className="mb-6 flex w-full items-center gap-2 rounded-md border border-neutral-300 bg-neutral-50 p-2 dark:border-neutral-700 dark:bg-black"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -297,7 +297,7 @@ export default function Navbar() {
 
                 <button
                   type="submit"
-                  className="rounded bg-neutral-950 px-4 py-2 text-xs font-bold text-white transition hover:bg-neutral-700 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-300"
+                  className="rounded bg-neutral-950 px-4 py-2 text-xs font-bold text-white transition hover:bg-neutral-700 dark:bg-neutral-800 dark:text-white dark:hover:bg-neutral-700"
                 >
                   KËRKO
                 </button>

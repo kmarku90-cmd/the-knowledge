@@ -1,17 +1,17 @@
 
 import Link from "next/link";
 
-const featuredArticle = {
-  category: "POLITIKË",
-  date: "22 Dhjetor 2026",
-  title: "Zhvillimet kryesore në politikën shqiptare",
-  description:
-    "Një përmbledhje e zhvillimeve politike, vendimeve dhe çështjeve kryesore në vend.",
-  image:
-    "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1400&q=85",
-};
-
 const articles = [
+  {
+    category: "POLITIKË",
+    date: "23 Dhjetor 2026",
+    title: "Pa surpriza në Gjirokastër: Rama konfirmon katër kryebashkiakët aktualë për 9 majin",
+    description:
+      "Edi Rama konfirmoi mbështetjen e Partisë Socialiste për katër kryetarët aktualë të bashkive të qarkut të Gjirokastrës, në zgjedhjet vendore të 9 majit 2027.",
+    image:
+      "/Rama konfirmon katër kryebashkiakët aktualë për 9 majin.webp",
+    href: "/politike/rama-konfirmon-kater-kryebashkiaket-e-gjirokastres-per-9-majin",
+  },
   {
     category: "POLITIKË",
     date: "22 Dhjetor 2026",
@@ -41,6 +41,29 @@ const articles = [
   },
 ];
 
+const albanianMonths: Record<string, number> = {
+  Janar: 0,
+  Shkurt: 1,
+  Mars: 2,
+  Prill: 3,
+  Maj: 4,
+  Qershor: 5,
+  Korrik: 6,
+  Gusht: 7,
+  Shtator: 8,
+  Tetor: 9,
+  Nëntor: 10,
+  Dhjetor: 11,
+};
+
+function dateValue(date: string) {
+  const [day, month, year] = date.split(" ");
+  return Date.UTC(Number(year), albanianMonths[month] ?? 0, Number(day));
+}
+
+const newestArticle = [...articles].sort(
+  (first, second) => dateValue(second.date) - dateValue(first.date),
+)[0];
 const latestArticles = [
   "Zhvillimet e fundit politike",
   "Vendimet dhe nismat e reja",
@@ -76,26 +99,26 @@ export default function PolitikePage() {
       <section className="mx-auto grid max-w-[1400px] gap-8 px-6 py-10 md:grid-cols-[1.5fr_1fr] md:px-10 md:py-14">
 
         <Link
-          href="/lajme"
+          href={"href" in newestArticle ? newestArticle.href : "/lajme"}
           className="group relative block min-h-[300px] overflow-hidden bg-gray-100 md:min-h-[500px]"
         >
           <div
             className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-            style={{ backgroundImage: `url('${featuredArticle.image}')` }}
+            style={{ backgroundImage: `url('${newestArticle.image}')` }}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
 
           <div className="absolute bottom-0 left-0 p-6 text-white md:p-10">
             <span className="mb-4 inline-block bg-[#c8f169] px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-black">
-              {featuredArticle.category}
+              {newestArticle.category}
             </span>
 
             <h2 className="max-w-2xl text-3xl font-bold leading-tight md:text-5xl">
-              {featuredArticle.title}
+              {newestArticle.title}
             </h2>
 
             <p className="mt-4 max-w-xl text-sm leading-6 text-white/80">
-              {featuredArticle.description}
+              {newestArticle.description}
             </p>
 
             <p className="mt-5 text-xs font-semibold uppercase tracking-wider">
@@ -119,7 +142,7 @@ export default function PolitikePage() {
                   {article.category}
                 </span>
 
-                <Link href="/lajme">
+                <Link href={"href" in article ? article.href : "/lajme"}>
                   <h3 className="mt-2 text-2xl font-bold leading-snug transition-colors hover:text-lime-700">
                     {article.title}
                   </h3>
@@ -157,7 +180,7 @@ export default function PolitikePage() {
         <div className="grid gap-8 md:grid-cols-3">
           {articles.map((article) => (
             <article key={article.title} className="group">
-              <Link href="/lajme" className="block overflow-hidden bg-gray-100">
+              <Link href={"href" in article ? article.href : "/lajme"} className="block overflow-hidden bg-gray-100">
                 <div
                   className="aspect-[4/3] bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
                   style={{ backgroundImage: `url('${article.image}')` }}
@@ -169,7 +192,7 @@ export default function PolitikePage() {
                   {article.category}
                 </p>
 
-                <Link href="/lajme">
+                <Link href={"href" in article ? article.href : "/lajme"}>
                   <h3 className="mt-3 text-xl font-bold leading-snug transition-colors group-hover:text-lime-700 md:text-2xl">
                     {article.title}
                   </h3>
