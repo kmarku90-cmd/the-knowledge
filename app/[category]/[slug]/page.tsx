@@ -4,6 +4,38 @@ import { notFound } from "next/navigation";
 
 const articles = [
   {
+    slug: "rama-konfirmon-kater-kryebashkiaket-e-gjirokastres-per-9-majin",
+    category: "POLITIKË",
+    categorySlug: "politike",
+    title: "Pa surpriza në Gjirokastër: Rama konfirmon katër kryebashkiakët aktualë për 9 majin",
+    image: "/Rama konfirmon katër kryebashkiakët aktualë për 9 majin.webp",
+    metaTitle: "Rama konfirmon 4 kandidatët e PS-së në Gjirokastër për 9 majin",
+    metaDescription:
+      "Edi Rama konfirmon Flamur Golemin, Alma Hoxhën, Gramoz Sakon dhe Dhimitraq Tolin për zgjedhjet e 9 majit 2027, në kontekstin e reformës territoriale dhe çështjes së pronave.",
+    date: "23 Dhjetor 2026",
+    read: "4 min lexim",
+    description:
+      "Edi Rama konfirmoi mbështetjen e Partisë Socialiste për katër kryetarët aktualë të bashkive të qarkut të Gjirokastrës, në zgjedhjet vendore të 9 majit 2027.",
+    content: [
+      {
+        heading: "Katër kandidatë, pa ndryshime",
+        text: "Në takimin me Asamblenë e Partisë Socialiste të qarkut të Gjirokastrës, të mbajtur në Dropull më 23 dhjetor, kryeministri Edi Rama konfirmoi se PS-ja do të mbështesë të katër drejtuesit aktualë për zgjedhjet vendore të 9 majit 2027. Flamur Golemi do të rikandidojë në Gjirokastër, Alma Hoxha në Përmet, Gramoz Sako në Tepelenë dhe Dhimitraq Toli në Dropull. Rama vlerësoi punën e tyre dhe tha se takimi nuk synonte të shënonte nisjen e fushatës.",
+      },
+      {
+        heading: "Riorganizimi territorial ndryshon shkallën e bashkive",
+        text: "Pas riorganizimit territorial, qarku kalon nga shtatë në katër bashki. Gjirokastrës i bashkohet Libohova, Përmetit Këlcyra, ndërsa Tepelenës Memaliaj; Dropulli mbetet më vete. Rama tha se zgjerimi i territorit sjell përgjegjësi më të mëdha për drejtuesit vendorë.",
+      },
+      {
+        heading: "Garanci për të drejtat e pronësisë",
+        text: "Duke folur në Dropull, ku jeton një pjesë e rëndësishme e minoritetit grek, Rama u zotua se qeveria do të vazhdojë mbështetjen për zonat minoritare dhe do të punojë që çdo qytetar me origjinë greke të marrë atë që i takon lidhur me të drejtat e pronësisë. Ai e përshkroi pronësinë si një çështje që prek edhe qytetarë të tjerë në zonën e Bregut.",
+      },
+      {
+        heading: "Negociatat me BE-në dhe protesta e 31 dhjetorit",
+        text: "Rama tha se zgjedhjet e parakohshme do të ndërprisnin punën për negociatat e anëtarësimit të Shqipërisë në Bashkimin Evropian. Ai iu referua gjithashtu protestës së paralajmëruar për 31 dhjetor, duke kritikuar deklaratat për djegien e Tiranës dhe duke i cilësuar ato si kërcënime. Këto ishin vlerësimet e kryeministrit gjatë takimit.",
+      },
+    ],
+  },
+  {
     slug: "technology-changing-our-lives",
     category: "TEKNOLOGJI",
     categorySlug: "teknologji",
@@ -135,14 +167,20 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${article.title} | Koloseum`,
-    description: article.description,
+    title: `${"metaTitle" in article && article.metaTitle ? article.metaTitle : article.title} | Koloseum`,
+    description:
+      "metaDescription" in article && article.metaDescription
+        ? article.metaDescription
+        : article.description,
     alternates: {
       canonical: `/${category}/${slug}`,
     },
     openGraph: {
-      title: article.title,
-      description: article.description,
+      title: "metaTitle" in article && article.metaTitle ? article.metaTitle : article.title,
+      description:
+        "metaDescription" in article && article.metaDescription
+          ? article.metaDescription
+          : article.description,
       type: "article",
       siteName: "Koloseum",
       locale: "sq_AL",
@@ -208,6 +246,15 @@ export default async function ArticlePage({
           <p className="mt-7 text-lg leading-8 text-neutral-600 dark:text-neutral-300 md:mt-8 md:text-xl md:leading-relaxed">
             {article.description}
           </p>
+          {"image" in article && article.image && (
+            <figure className="mt-8 overflow-hidden rounded-xl">
+              <img
+                src={article.image}
+                alt={article.title}
+                className="h-auto w-full object-cover"
+              />
+            </figure>
+          )}
         </header>
 
         <div className="mt-12 space-y-12">
@@ -216,9 +263,11 @@ export default async function ArticlePage({
               <h2 className="text-2xl font-semibold tracking-tight text-neutral-950 dark:text-[#ededed]">
                 {section.heading}
               </h2>
-              <p className="mt-5 text-lg leading-8 text-neutral-600 dark:text-neutral-300">
-                {section.text}
-              </p>
+              {section.text && (
+                <p className="mt-5 text-lg leading-8 text-neutral-600 dark:text-neutral-300">
+                  {section.text}
+                </p>
+              )}
             </section>
           ))}
         </div>
