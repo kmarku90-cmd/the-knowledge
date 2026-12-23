@@ -31,7 +31,7 @@ export default function CategoryPage({
   sidebarDescription,
 }: CategoryPageProps) {
   return (
-    <main className="min-h-screen bg-white text-[#171717]">
+    <main className="min-h-screen bg-[var(--background)] text-[var(--foreground)]">
       {/* CATEGORY INTRO */}
       <section className="mx-auto max-w-[1400px] px-6 pt-10 md:px-10 md:pt-14">
         <div className="border-b-2 border-black pb-6">
@@ -187,7 +187,7 @@ export default function CategoryPage({
             ))}
           </div>
 
-          <aside className="h-fit bg-[#f5f5f5] p-7">
+          <aside className="h-fit bg-[var(--surface)] p-7">
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-lime-700">
               KOLOSEUM
             </p>

@@ -71,42 +71,7 @@ body {
 .dark .border-neutral-100 {
   border-color: var(--border);
 }
-/* DARK MODE - TEXT COLORS */
 
-.dark body {
-  color: #ffffff;
-}
-
-.dark h1,
-.dark h2,
-.dark h3,
-.dark h4,
-.dark h5,
-.dark h6 {
-  color: #ffffff;
-}
-
-.dark p {
-  color: #d4d4d4;
-}
-
-.dark article,
-.dark section {
-  color: #ffffff;
-}
-
-/* Links */
-.dark a {
-  color: inherit;
-}
-
-/* Muted text */
-.dark .text-gray-500,
-.dark .text-gray-600,
-.dark .text-neutral-500,
-.dark .text-neutral-600 {
-  color: #b3b3b3;
-}
 /* FORCE TOP NAVIGATION TEXT TO ALWAYS STAY BLACK */
 
 header > div:first-child,

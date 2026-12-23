@@ -35,14 +35,14 @@ export default function Footer() {
             që formësojnë Shqipërinë dhe botën.
           </p>
 
-          <p className="mt-6 text-xs font-bold tracking-widest text-lime-400">
+          <p className="mt-6 text-xs font-bold tracking-widest text-black">
             IDEAS. INSIGHTS. INFORMATION.
           </p>
         </div>
 
         {/* MAIN CATEGORIES — SECOND COLUMN */}
         <div>
-          <h3 className="mb-6 text-sm font-bold uppercase tracking-widest text-lime-400">
+          <h3 className="mb-6 text-sm font-bold uppercase tracking-widest text-black">
             Kategoritë kryesore
           </h3>
 
@@ -61,7 +61,7 @@ export default function Footer() {
 
         {/* INFORMATION — THIRD COLUMN */}
         <div>
-          <h3 className="mb-6 text-sm font-bold uppercase tracking-widest text-lime-400">
+          <h3 className="mb-6 text-sm font-bold uppercase tracking-widest text-black">
             Informacion
           </h3>
 

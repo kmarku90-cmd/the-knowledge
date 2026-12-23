@@ -34,13 +34,36 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(false);
 
-  useEffect(() => {
-    const savedTheme = localStorage.getItem("theme");
-    const isDark = savedTheme === "dark";
+ useEffect(() => {
+  const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
+  function applyTheme(isDark: boolean) {
     setDarkMode(isDark);
     document.documentElement.classList.toggle("dark", isDark);
-  }, []);
+  }
+
+  const savedTheme = localStorage.getItem("theme");
+
+  if (savedTheme === "dark") {
+    applyTheme(true);
+  } else if (savedTheme === "light") {
+    applyTheme(false);
+  } else {
+    applyTheme(mediaQuery.matches);
+  }
+
+  function handleSystemThemeChange(event: MediaQueryListEvent) {
+    if (!localStorage.getItem("theme")) {
+      applyTheme(event.matches);
+    }
+  }
+
+  mediaQuery.addEventListener("change", handleSystemThemeChange);
+
+  return () => {
+    mediaQuery.removeEventListener("change", handleSystemThemeChange);
+  };
+}, []);
 
   useEffect(() => {
     function handleEscape(event: KeyboardEvent) {
