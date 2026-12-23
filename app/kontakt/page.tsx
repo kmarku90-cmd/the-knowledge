@@ -34,7 +34,7 @@ export default function Contact() {
           </div>
 
           <div className="mt-10">
-            <Link href="/lajmet" className="text-sm underline">
+            <Link href="/lajme" className="text-sm underline">
               Lexoni lajmet →
             </Link>
           </div>

@@ -39,7 +39,7 @@ export default function About() {
 
           <div className="mt-12">
             <Link
-              href="/lajmet"
+              href="/lajme"
               className="border-b border-neutral-900 pb-1 text-sm font-medium"
             >
               Lexoni lajmet →

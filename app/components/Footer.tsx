@@ -78,7 +78,7 @@ export default function Footer() {
               Politika e privatësisë
             </Link>
 
-            <Link href="/lajmet" className="hover:text-lime-400 transition-colors">
+            <Link href="/lajme" className="hover:text-lime-400 transition-colors">
               Të gjitha lajmet
             </Link>
           </div>

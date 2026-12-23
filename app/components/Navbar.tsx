@@ -24,7 +24,7 @@ const categories = [
 ];
 
 const mainLinks = [
-  { name: "Lajmet", href: "/lajmet" },
+  { name: "Lajme", href: "/lajme" },
   { name: "Rreth nesh", href: "/rreth-nesh" },
   { name: "Kontakt", href: "/kontakt" },
 ];

@@ -153,7 +153,7 @@ export default async function ArticlePage({
     <main className="min-h-screen bg-white text-neutral-950 dark:bg-[#111111] dark:text-[#ededed]">
       <article className="mx-auto max-w-3xl px-5 pb-20 pt-10 md:px-6 md:pb-24 md:pt-24">
         <Link
-          href="/lajmet"
+          href="/lajme"
           className="text-sm text-neutral-500 underline underline-offset-4 transition-colors hover:text-lime-700"
         >
           ← Kthehu te artikujt
@@ -194,7 +194,7 @@ export default async function ArticlePage({
         
 <div className="mt-16 border-t border-neutral-200 pt-8 dark:border-neutral-800">
   <Link
-    href="/lajmet"
+    href="/lajme"
     className="text-sm font-medium text-neutral-700 underline underline-offset-4 transition-colors hover:text-lime-700 dark:text-neutral-300 dark:hover:text-lime-400"
   >
     ← Zbuloni artikuj të tjerë
@@ -211,7 +211,7 @@ export default async function ArticlePage({
       {relatedArticles.map((related) => (
         <Link
           key={related.slug}
-          href={`/lajmet/${related.slug}`}
+          href={`/lajme/${related.slug}`}
           className="group"
         >
           <p className="text-xs font-semibold tracking-wider text-lime-700 dark:text-lime-400">

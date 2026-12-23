@@ -10,6 +10,7 @@ const spaceGrotesk = Space_Grotesk({
 const articles = [
   {
     category: "JETË DHE STIL",
+categorySlug: "edukim",
     date: "21 Dhjetor 2026",
     title: "Rëndësia e të mësuarit gjatë gjithë jetës",
     description:
@@ -20,7 +21,8 @@ const articles = [
       "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=85",
   },
   {
-    category: "EKONOMI",
+   category: "EKONOMI",
+categorySlug: "ekonomi",
     date: "21 Dhjetor 2026",
     title: "Ekonomia dixhitale dhe e ardhmja e biznesit",
     description:
@@ -32,6 +34,7 @@ const articles = [
   },
   {
     category: "SHKENCË",
+categorySlug: "shkence",
     date: "21 Dhjetor 2026",
     title: "Idetë që po formësojnë të ardhmen",
     description:
@@ -46,13 +49,13 @@ const articles = [
 
 const navigation = [
   { label: "Kryefaqja", href: "/" },
-  { label: "Shqipëri", href: "/lajmet" },
-  { label: "Politikë", href: "/lajmet" },
-  { label: "Ekonomi", href: "/lajmet" },
-  { label: "Teknologji", href: "/lajmet" },
-  { label: "Shkencë", href: "/lajmet" },
-  { label: "Botë", href: "/lajmet" },
-  { label: "Kulturë", href: "/lajmet" },
+  { label: "Shqipëri", href: "/lajme" },
+  { label: "Politikë", href: "/lajme" },
+  { label: "Ekonomi", href: "/lajme" },
+  { label: "Teknologji", href: "/lajme" },
+  { label: "Shkencë", href: "/lajme" },
+  { label: "Botë", href: "/lajme" },
+  { label: "Kulturë", href: "/lajme" },
 ];
 
 
@@ -100,7 +103,7 @@ export default function Home() {
           </p>
 
           <Link
-            href="/lajmet/technology-changing-our-lives"
+            href="/teknologji/technology-changing-our-lives"
             className="mt-8 inline-flex w-fit items-center gap-3 border-b-2 border-[#c8f169] pb-2 text-sm font-bold transition-all hover:gap-5"
           >
             LEXO ARTIKULLIN <span>→</span>
@@ -108,7 +111,7 @@ export default function Home() {
         </div>
 
         <Link
-          href="/lajmet/technology-changing-our-lives"
+          href="/teknologji/technology-changing-our-lives"
           className="group relative min-h-[320px] overflow-hidden bg-gray-100 md:min-h-[440px]"
         >
           <div
@@ -135,7 +138,7 @@ export default function Home() {
           </div>
 
           <Link
-            href="/lajmet"
+            href="/lajme"
             className="hidden text-sm font-bold transition-colors hover:text-lime-600 sm:block"
           >
             TË GJITHË ARTIKUJT →
@@ -146,7 +149,7 @@ export default function Home() {
           {articles.map((article) => (
             <article key={article.slug} className="group">
               <Link
-                href={`/lajmet/${article.slug}`}
+                href={`/${article.categorySlug}/${article.slug}`}
                 className="block overflow-hidden bg-gray-100"
               >
                 <div
@@ -164,7 +167,7 @@ export default function Home() {
                   <span className="text-gray-500">{article.date}</span>
                 </div>
 
-                <Link href={`/lajmet/${article.slug}`}>
+                <Link href={`/${article.categorySlug}/${article.slug}`}>
                   <h3 className="text-xl font-bold leading-snug transition-colors group-hover:text-lime-700 md:text-2xl">
                     {article.title}
                   </h3>
@@ -179,7 +182,7 @@ export default function Home() {
                     {article.read}
                   </span>
                   <Link
-                    href={`/lajmet/${article.slug}`}
+                   href={`/${article.categorySlug}/${article.slug}`}
                     className="text-sm font-bold hover:text-lime-700"
                   >
                     Lexo më shumë →
@@ -191,7 +194,7 @@ export default function Home() {
         </div>
 
         <Link
-          href="/lajmet"
+          href="/lajme"
           className="mt-8 inline-block text-sm font-bold sm:hidden"
         >
           TË GJITHË ARTIKUJT →

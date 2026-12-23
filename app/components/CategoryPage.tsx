@@ -54,7 +54,7 @@ export default function CategoryPage({
       {/* FEATURED ARTICLE */}
       <section className="mx-auto grid max-w-[1400px] gap-8 px-6 py-10 md:grid-cols-[1.5fr_1fr] md:px-10 md:py-14">
         <Link
-          href="/lajmet"
+          href="/lajme"
           className="group relative block min-h-[300px] overflow-hidden bg-gray-100 md:min-h-[500px]"
         >
           <div
@@ -97,7 +97,7 @@ export default function CategoryPage({
                   {article.category}
                 </span>
 
-                <Link href="/lajmet">
+                <Link href="/lajme">
                   <h3 className="mt-2 text-2xl font-bold leading-snug transition-colors hover:text-lime-700">
                     {article.title}
                   </h3>
@@ -136,7 +136,7 @@ export default function CategoryPage({
         <div className="grid gap-8 md:grid-cols-3">
           {articles.map((article) => (
             <article key={article.title} className="group">
-              <Link href="/lajmet" className="block overflow-hidden bg-gray-100">
+              <Link href="/lajme" className="block overflow-hidden bg-gray-100">
                 <div
                   className="aspect-[4/3] bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
                   style={{ backgroundImage: `url('${article.image}')` }}
@@ -148,7 +148,7 @@ export default function CategoryPage({
                   {article.category}
                 </p>
 
-                <Link href="/lajmet">
+                <Link href="/lajme">
                   <h3 className="mt-3 text-xl font-bold leading-snug transition-colors group-hover:text-lime-700 md:text-2xl">
                     {article.title}
                   </h3>
@@ -175,7 +175,7 @@ export default function CategoryPage({
 
             {latestArticles.map((articleTitle) => (
               <Link
-                href="/lajmet"
+                href="/lajme"
                 key={articleTitle}
                 className="flex items-center justify-between gap-4 border-b border-black/10 py-5 transition-colors hover:text-lime-700"
               >

@@ -41,6 +41,24 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+/* General dark-mode text colors */
+html.dark body {
+  color: #ededed;
+}
+
+html.dark h1,
+html.dark h2,
+html.dark h3,
+html.dark h4,
+html.dark h5,
+html.dark h6 {
+  color: #ffffff;
+}
+
+html.dark p {
+  color: #d4d4d4;
+}
+
 /* Shared dark-mode overrides */
 .dark .bg-white {
   background-color: var(--background);

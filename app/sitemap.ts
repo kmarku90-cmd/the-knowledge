@@ -2,10 +2,22 @@
 import type { MetadataRoute } from "next";
 
 const articles = [
-  "technology-changing-our-lives",
-  "importance-of-continuous-learning",
-  "understanding-the-digital-economy",
-  "ideas-shaping-tomorrow",
+  {
+    category: "teknologji",
+    slug: "technology-changing-our-lives",
+  },
+  {
+    category: "edukim",
+    slug: "importance-of-continuous-learning",
+  },
+  {
+    category: "ekonomi",
+    slug: "understanding-the-digital-economy",
+  },
+  {
+    category: "shkence",
+    slug: "ideas-shaping-tomorrow",
+  },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -13,7 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticPages = [
     "",
-    "/lajmet",
+    "/lajme",
     "/rreth-nesh",
     "/kontakt",
     "/privatesia",
@@ -25,8 +37,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
     })),
 
-    ...articles.map((slug) => ({
-      url: `${baseUrl}/lajmet/${slug}`,
+    ...articles.map((article) => ({
+      url: `${baseUrl}/${article.category}/${article.slug}`,
       lastModified: new Date(),
     })),
   ];

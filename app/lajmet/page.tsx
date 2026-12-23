@@ -3,7 +3,8 @@ import Link from "next/link";
 const articles = [
   {
     slug: "technology-changing-our-lives",
-    category: "TEKNOLOGJI",
+     category: "TEKNOLOGJI",
+  categorySlug: "teknologji",
     date: "Dhjetor 2026",
     title: "Si po ndryshon teknologjia mënyrën tonë të jetesës",
     description:
@@ -13,6 +14,7 @@ const articles = [
   {
     slug: "importance-of-continuous-learning",
     category: "JETË DHE STIL",
+    categorySlug: "edukim",
     date: "Dhjetor 2026",
     title: "Rëndësia e të mësuarit gjatë gjithë jetës",
     description:
@@ -22,6 +24,7 @@ const articles = [
   {
     slug: "understanding-the-digital-economy",
     category: "EKONOMI",
+    categorySlug: "ekonomi",
     date: "Dhjetor 2026",
     title: "Të kuptojmë ekonominë dixhitale",
     description:
@@ -31,6 +34,7 @@ const articles = [
   {
     slug: "ideas-shaping-tomorrow",
     category: "SHKENCË",
+    categorySlug: "shkence",
     date: "Dhjetor 2026",
     title: "Idetë që po formësojnë të ardhmen",
     description:
@@ -89,7 +93,7 @@ export default function LajmetPage() {
                   </div>
 
                   <Link
-                    href={`/lajmet/${article.slug}`}
+                    href={`/${article.categorySlug}/${article.slug}`}
                     className="mt-4 block text-2xl font-semibold leading-snug tracking-tight transition hover:text-neutral-500 md:text-3xl"
                   >
                     {article.title}
@@ -107,7 +111,7 @@ export default function LajmetPage() {
                     </span>
 
                     <Link
-                      href={`/lajmet/${article.slug}`}
+                      href={`/${article.categorySlug}/${article.slug}`}
                       className="text-sm font-medium underline underline-offset-4"
                     >
                       Lexo artikullin →
