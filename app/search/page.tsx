@@ -1,4 +1,9 @@
-﻿import Link from "next/link";
+import { Suspense } from "react";
+import Link from "next/link";
+
+type SearchPageProps = {
+  searchParams: Promise<{ q?: string | string[] }>;
+};
 
 type SearchableArticle = {
   title: string;
@@ -73,11 +78,9 @@ function normalize(value: string) {
     .trim();
 }
 
-export default async function SearchPage({
+async function SearchResults({
   searchParams,
-}: {
-  searchParams: Promise<{ q?: string | string[] }>;
-}) {
+}: SearchPageProps) {
   const params = await searchParams;
   const query = Array.isArray(params.q) ? params.q[0] ?? "" : params.q ?? "";
   const normalizedQuery = normalize(query);
@@ -141,5 +144,21 @@ export default async function SearchPage({
         )}
       </section>
     </main>
+  );
+}
+
+export default function SearchPage({ searchParams }: SearchPageProps) {
+  return (
+    <Suspense
+      fallback={
+        <main className="min-h-[60vh] bg-[var(--background)] text-[var(--foreground)]">
+          <section className="mx-auto max-w-5xl px-5 py-12 md:px-8 md:py-16">
+            <h1 className="text-3xl font-bold md:text-5xl">Duke kërkuar…</h1>
+          </section>
+        </main>
+      }
+    >
+      <SearchResults searchParams={searchParams} />
+    </Suspense>
   );
 }
