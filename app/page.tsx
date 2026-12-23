@@ -1,11 +1,5 @@
 
 import Link from "next/link";
-import { Space_Grotesk } from "next/font/google";
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-space",
-});
 
 const articles = [
   {
@@ -61,10 +55,7 @@ const navigation = [
 
 export default function Home() {
   return (
-    <main
-      className={`${spaceGrotesk.variable} min-h-screen bg-white text-[#171717]`}
-      style={{ fontFamily: "var(--font-space), sans-serif" }}
-    >
+    <main className="min-h-screen bg-white text-[var(--foreground)]">
       
 
 

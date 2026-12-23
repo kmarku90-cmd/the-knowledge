@@ -29,40 +29,80 @@ const mainLinks = [
   { name: "Kontakt", href: "/kontakt" },
 ];
 
+function ThemeToggle({
+  darkMode,
+  onToggle,
+  mobile = false,
+}: {
+  darkMode: boolean;
+  onToggle: () => void;
+  mobile?: boolean;
+}) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={darkMode}
+      aria-label={darkMode ? "Kaloni në pamjen e ndritshme" : "Kaloni në pamjen e errët"}
+      onClick={onToggle}
+      className={
+        mobile
+          ? "relative h-8 w-14 shrink-0 rounded-full bg-neutral-200/90 p-1 shadow-inner transition-colors duration-300 dark:bg-neutral-700"
+          : "relative h-8 w-14 shrink-0 rounded-full border border-white/20 bg-white/20 p-1 shadow-inner backdrop-blur-md transition-colors duration-300 hover:bg-white/30"
+      }
+    >
+      <span
+        className={`absolute left-1 top-1 flex h-6 w-6 items-center justify-center rounded-full shadow-[0_2px_8px_rgba(0,0,0,0.28)] transition-all duration-300 ease-out ${
+          darkMode ? "bg-neutral-800 text-white" : "bg-white text-neutral-800"
+        } ${
+          darkMode ? "translate-x-6" : "translate-x-0"
+        }`}
+      >
+        {darkMode ? (
+          <svg
+            viewBox="0 0 24 24"
+            className="h-3.5 w-3.5 text-white"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z" />
+          </svg>
+        ) : (
+          <svg
+            viewBox="0 0 24 24"
+            className="h-3.5 w-3.5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="3.5" />
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+          </svg>
+        )}
+      </span>
+    </button>
+  );
+}
+
 export default function Navbar() {
   const desktopNavRef = useRef<HTMLDivElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(false);
 
  useEffect(() => {
-  const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-
   function applyTheme(isDark: boolean) {
     setDarkMode(isDark);
     document.documentElement.classList.toggle("dark", isDark);
   }
 
   const savedTheme = localStorage.getItem("theme");
-
-  if (savedTheme === "dark") {
-    applyTheme(true);
-  } else if (savedTheme === "light") {
-    applyTheme(false);
-  } else {
-    applyTheme(mediaQuery.matches);
-  }
-
-  function handleSystemThemeChange(event: MediaQueryListEvent) {
-    if (!localStorage.getItem("theme")) {
-      applyTheme(event.matches);
-    }
-  }
-
-  mediaQuery.addEventListener("change", handleSystemThemeChange);
-
-  return () => {
-    mediaQuery.removeEventListener("change", handleSystemThemeChange);
-  };
+  applyTheme(savedTheme === "dark");
 }, []);
 
   useEffect(() => {
@@ -95,6 +135,11 @@ export default function Navbar() {
        <div className="border-b border-[#526d7b] bg-[#607D8B]">
           <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-2 md:gap-6 md:px-6 md:py-2">
 
+            {/* MOBILE THEME TOGGLE */}
+            <div className="md:hidden">
+              <ThemeToggle darkMode={darkMode} onToggle={toggleTheme} mobile />
+            </div>
+
             {/* LOGO */}
             <Link
               href="/"
@@ -102,7 +147,7 @@ export default function Navbar() {
               className="shrink-0 max-md:absolute max-md:left-1/2 max-md:-translate-x-1/2"
             >
               <img
-                src="/Koloseum%20logo.png"
+                src={darkMode ? "/Koloseum%20Black.png" : "/Koloseum%20White.png"}
                 alt="Koloseum"
                 className="h-9 w-auto max-w-[145px] object-contain md:h-10 md:max-w-[170px]"
               />
@@ -148,20 +193,15 @@ export default function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="text-white transition hover:opacity-70"
+                  className={`transition hover:opacity-70 ${
+                    darkMode ? "text-black" : "text-white"
+                  }`}
                 >
                   {link.name}
                 </Link>
               ))}
 
-              <button
-                type="button"
-                onClick={toggleTheme}
-                aria-label="Ndrysho temën"
-                className="ml-1 flex h-8 w-8 items-center justify-center rounded-full border border-white/70 text-lg text-white transition hover:opacity-60"
-              >
-                {darkMode ? "☀" : "☾"}
-              </button>
+              <ThemeToggle darkMode={darkMode} onToggle={toggleTheme} />
             </nav>
 
             {/* MOBILE MENU BUTTON */}
@@ -171,7 +211,9 @@ export default function Navbar() {
               aria-label={menuOpen ? "Mbyll menunë" : "Hap menunë"}
               aria-expanded={menuOpen}
               aria-controls="mobile-navigation"
-              className="ml-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-white transition hover:bg-white/10 md:hidden"
+              className={`ml-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-md transition hover:bg-white/10 md:hidden ${
+                darkMode ? "text-black" : "text-white"
+              }`}
             >
               {menuOpen ? (
                 <svg
@@ -201,7 +243,7 @@ export default function Navbar() {
         </div>
 
         {/* MOBILE CATEGORY SLIDER */}
-        <div className="border-b border-neutral-800 bg-neutral-950 md:hidden">
+        <div className="category-navigation border-b border-neutral-800 bg-neutral-950 md:hidden">
           <nav
             aria-label="Kategoritë"
             className="flex items-center gap-6 overflow-x-auto whitespace-nowrap px-5 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
@@ -277,17 +319,10 @@ export default function Navbar() {
 
               {/* MOBILE THEME TOGGLE */}
               <div className="mt-5 border-t border-neutral-200 pt-5 dark:border-neutral-800">
-                <button
-                  type="button"
-                  onClick={toggleTheme}
-                  className="flex w-full items-center justify-between text-sm font-semibold text-neutral-900 dark:text-white"
-                >
+                <div className="flex w-full items-center justify-between text-sm font-semibold text-neutral-900 dark:text-white">
                   <span>Pamja</span>
-                  <span className="flex items-center gap-3">
-                    {darkMode ? "Dark mode" : "Light mode"}
-                    {darkMode ? "☀" : "☾"}
-                  </span>
-                </button>
+                  <ThemeToggle darkMode={darkMode} onToggle={toggleTheme} mobile />
+                </div>
               </div>
             </div>
           </div>
@@ -295,7 +330,7 @@ export default function Navbar() {
       </header>
 
       {/* DESKTOP CATEGORY SLIDER */}
-      <div className="sticky top-0 z-50 hidden border-b border-neutral-800 bg-neutral-950 md:block">
+      <div className="category-navigation sticky top-0 z-50 hidden border-b border-neutral-800 bg-neutral-950 md:block">
         <div className="relative mx-auto max-w-6xl">
 
           {/* LEFT ARROW */}

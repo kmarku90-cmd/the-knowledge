@@ -50,7 +50,7 @@ const latestArticles = [
 
 export default function ShqiperiPage() {
   return (
-    <main className="min-h-screen bg-white text-[#171717]">
+    <main className="min-h-screen bg-white text-[var(--foreground)]">
 
       {/* CATEGORY INTRO */}
       <section className="mx-auto max-w-[1400px] px-6 pt-10 md:px-10 md:pt-14">

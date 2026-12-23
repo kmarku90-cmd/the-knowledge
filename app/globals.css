@@ -11,10 +11,10 @@
 }
 
 :root.dark {
-  --background: #111111;
+  --background: #1b1b1b;
   --foreground: #ededed;
-  --surface: #1c1c1c;
-  --border: #333333;
+  --surface: #252525;
+  --border: #3a3a3a;
   --muted: #a3a3a3;
   --accent: #c8f169;
 }
@@ -69,6 +69,10 @@ html.dark p {
   background-color: var(--surface);
 }
 
+.dark .bg-neutral-950 {
+  background-color: var(--background);
+}
+
 .dark .text-neutral-900,
 .dark .text-neutral-950 {
   color: var(--foreground);
@@ -90,12 +94,17 @@ html.dark p {
   border-color: var(--border);
 }
 
-/* FORCE TOP NAVIGATION TEXT TO ALWAYS STAY BLACK */
-
-header > div:first-child,
-header > div:first-child * {
-  color: #000000 !important;
+html.dark footer,
+html.dark footer .bg-neutral-950 {
+  background-color: #000000;
 }
+
+html.dark .category-navigation,
+html.dark .category-navigation .bg-neutral-950 {
+  background-color: #000000 !important;
+}
+
+/* Keep the top-navigation search submit white */
 header > div:first-child button[type="submit"] {
   color: #ffffff !important;
 }
@@ -105,10 +114,6 @@ header > div:first-child {
   background-color: #607D8B !important;
 }
 
-/* Keep hamburger icon black */
-header > div:first-child button svg {
-  stroke: #000000 !important;
-}
 /* Keep text black inside lime-yellow sections */
 .lime-section,
 .lime-section * {

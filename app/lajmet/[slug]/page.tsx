@@ -150,7 +150,7 @@ export default async function ArticlePage({
   .slice(0, 3);
 
   return (
-    <main className="min-h-screen bg-white text-neutral-950 dark:bg-[#111111] dark:text-[#ededed]">
+    <main className="min-h-screen bg-white text-neutral-950 dark:bg-[var(--background)] dark:text-[#ededed]">
       <article className="mx-auto max-w-3xl px-5 pb-20 pt-10 md:px-6 md:pb-24 md:pt-24">
         <Link
           href="/lajme"
