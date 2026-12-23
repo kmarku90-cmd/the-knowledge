@@ -117,9 +117,9 @@ header > div:first-child button[type="submit"] {
   color: #ffffff !important;
 }
 
-/* Keep lime-green header background */
+/* Blue-grey top navigation */
 header > div:first-child {
-  background-color: #c8f169 !important;
+  background-color: #607D8B !important;
 }
 
 /* Keep hamburger icon black */

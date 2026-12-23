@@ -69,27 +69,27 @@ export default function Navbar() {
       {/* MAIN HEADER */}
       <header className="sticky top-0 z-50 md:static">
         {/* LOGO, DESKTOP SEARCH AND MAIN LINKS */}
-        <div className="border-b border-[#b5df57] bg-[#c8f169]">
-          <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 md:gap-6 md:px-6 md:py-5">
+       <div className="border-b border-[#526d7b] bg-[#607D8B]">
+          <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-2 md:gap-6 md:px-6 md:py-2">
 
             {/* LOGO */}
-<Link
-  href="/"
-  onClick={() => setMenuOpen(false)}
-  className="shrink-0"
->
-  <img
-    src="/Koloseum%20logo.png"
-    alt="Koloseum"
-    className="h-10 w-auto max-w-[160px] object-contain sm:h-12 sm:max-w-[190px]"
-  />
-</Link>
+            <Link
+              href="/"
+              onClick={() => setMenuOpen(false)}
+              className="shrink-0 max-md:absolute max-md:left-1/2 max-md:-translate-x-1/2"
+            >
+              <img
+                src="/Koloseum%20logo.png"
+                alt="Koloseum"
+                className="h-9 w-auto max-w-[145px] object-contain md:h-10 md:max-w-[170px]"
+              />
+            </Link>
 
             {/* DESKTOP SEARCH */}
             <form
               action="/search"
               method="GET"
-              className="hidden min-w-0 max-w-sm flex-1 items-center gap-2 rounded-md border border-black/20 bg-white px-3 py-2 md:flex"
+              className="hidden min-w-0 max-w-sm flex-1 items-center gap-2 rounded-md border border-black/20 bg-white px-3 py-1.5 md:flex"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -113,7 +113,7 @@ export default function Navbar() {
 
               <button
                 type="submit"
-                className="shrink-0 rounded bg-neutral-950 px-4 py-2 text-xs font-bold text-white transition hover:bg-neutral-700"
+                className="shrink-0 rounded bg-neutral-950 px-4 py-1.5 text-xs font-bold text-white transition hover:bg-neutral-700"
               >
                 KËRKO
               </button>
@@ -125,7 +125,7 @@ export default function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="text-black transition hover:opacity-60"
+                  className="text-white transition hover:opacity-70"
                 >
                   {link.name}
                 </Link>
@@ -135,7 +135,7 @@ export default function Navbar() {
                 type="button"
                 onClick={toggleTheme}
                 aria-label="Ndrysho temën"
-                className="ml-1 flex h-9 w-9 items-center justify-center rounded-full border border-neutral-800 text-lg text-neutral-900 transition hover:opacity-60"
+                className="ml-1 flex h-8 w-8 items-center justify-center rounded-full border border-white/70 text-lg text-white transition hover:opacity-60"
               >
                 {darkMode ? "☀" : "☾"}
               </button>
@@ -148,7 +148,7 @@ export default function Navbar() {
               aria-label={menuOpen ? "Mbyll menunë" : "Hap menunë"}
               aria-expanded={menuOpen}
               aria-controls="mobile-navigation"
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-black transition hover:bg-black/10 md:hidden"
+              className="ml-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-white transition hover:bg-white/10 md:hidden"
             >
               {menuOpen ? (
                 <svg
@@ -181,7 +181,7 @@ export default function Navbar() {
         <div className="border-b border-neutral-800 bg-neutral-950 md:hidden">
           <nav
             aria-label="Kategoritë"
-            className="flex items-center gap-6 overflow-x-auto whitespace-nowrap px-5 py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="flex items-center gap-6 overflow-x-auto whitespace-nowrap px-5 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {categories.map((category) => (
               <Link
@@ -272,58 +272,57 @@ export default function Navbar() {
       </header>
 
       {/* DESKTOP CATEGORY SLIDER */}
-<div className="sticky top-0 z-50 hidden border-b border-neutral-800 bg-neutral-950 md:block">
-  <div className="relative mx-auto max-w-6xl">
+      <div className="sticky top-0 z-50 hidden border-b border-neutral-800 bg-neutral-950 md:block">
+        <div className="relative mx-auto max-w-6xl">
 
-    {/* LEFT ARROW */}
-    <button
-      type="button"
-      onClick={() =>
-        desktopNavRef.current?.scrollBy({
-          left: -300,
-          behavior: "smooth",
-        })
-      }
-      aria-label="Kategoritë e mëparshme"
-      className="absolute left-0 top-0 z-10 flex h-full w-10 items-center justify-center bg-neutral-950 text-white transition hover:text-lime-400"
-    >
-      <span className="text-2xl">‹</span>
-    </button>
+          {/* LEFT ARROW */}
+          <button
+            type="button"
+            onClick={() =>
+              desktopNavRef.current?.scrollBy({
+                left: -300,
+                behavior: "smooth",
+              })
+            }
+            aria-label="Kategoritë e mëparshme"
+            className="absolute left-0 top-0 z-10 flex h-full w-10 items-center justify-center bg-neutral-950 text-white transition hover:text-lime-400"
+          >
+            <span className="text-2xl">‹</span>
+          </button>
 
-    {/* CATEGORY LINKS */}
-    <nav
-      ref={desktopNavRef}
-      aria-label="Kategoritë"
-      className="flex items-center gap-6 overflow-x-auto whitespace-nowrap px-12 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-    >
-      {categories.map((category) => (
-        <Link
-          key={category.href}
-          href={category.href}
-          className="shrink-0 text-[11px] font-bold tracking-wide text-white transition hover:text-lime-400 lg:text-xs"
-        >
-          {category.name}
-        </Link>
-      ))}
-    </nav>
+          {/* CATEGORY LINKS */}
+          <nav
+            ref={desktopNavRef}
+            aria-label="Kategoritë"
+           className="flex items-center gap-6 overflow-x-auto whitespace-nowrap px-12 py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {categories.map((category) => (
+              <Link
+                key={category.href}
+                href={category.href}
+                className="shrink-0 text-[11px] font-bold tracking-wide text-white transition hover:text-lime-400 lg:text-xs"
+              >
+                {category.name}
+              </Link>
+            ))}
+          </nav>
 
-    {/* RIGHT ARROW */}
-    <button
-      type="button"
-      onClick={() =>
-        desktopNavRef.current?.scrollBy({
-          left: 300,
-          behavior: "smooth",
-        })
-      }
-      aria-label="Kategoritë e ardhshme"
-      className="absolute right-0 top-0 z-10 flex h-full w-10 items-center justify-center bg-neutral-950 text-white transition hover:text-lime-400"
-    >
-      <span className="text-2xl">›</span>
-    </button>
-
-  </div>
-</div>
+          {/* RIGHT ARROW */}
+          <button
+            type="button"
+            onClick={() =>
+              desktopNavRef.current?.scrollBy({
+                left: 300,
+                behavior: "smooth",
+              })
+            }
+            aria-label="Kategoritë e ardhshme"
+            className="absolute right-0 top-0 z-10 flex h-full w-10 items-center justify-center bg-neutral-950 text-white transition hover:text-lime-400"
+          >
+            <span className="text-2xl">›</span>
+          </button>
+        </div>
+      </div>
     </>
   );
 }

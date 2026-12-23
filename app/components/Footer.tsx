@@ -13,7 +13,7 @@ const categories = [
 
 export default function Footer() {
   return (
-    <footer className="mt-20 bg-neutral-950 text-white">
+    <footer className="mt-20 bg-[#607D8B] text-white">
       <div className="mx-auto grid max-w-6xl gap-12 px-6 py-16 sm:grid-cols-2 lg:grid-cols-3">
 
         {/* BRANDING — FIRST COLUMN */}
@@ -30,7 +30,7 @@ export default function Footer() {
             KOLOSEUM<span className="text-lime-400">.</span>
           </h3>
 
-          <p className="max-w-xs text-sm leading-7 text-neutral-400">
+          <p className="max-w-xs text-sm leading-7 text-white">
             Një platformë informacioni për lajmet, idetë dhe zhvillimet
             që formësojnë Shqipërinë dhe botën.
           </p>
@@ -46,7 +46,7 @@ export default function Footer() {
             Kategoritë kryesore
           </h3>
 
-          <div className="flex flex-col gap-4 text-sm text-neutral-400">
+          <div className="flex flex-col gap-4 text-sm text-white">
             {categories.map((category) => (
               <Link
                 key={category.href}
@@ -65,7 +65,7 @@ export default function Footer() {
             Informacion
           </h3>
 
-          <div className="flex flex-col gap-4 text-sm text-neutral-400">
+          <div className="flex flex-col gap-4 text-sm text-white">
             <Link href="/rreth-nesh" className="hover:text-lime-400 transition-colors">
               Rreth nesh
             </Link>
@@ -87,9 +87,9 @@ export default function Footer() {
       </div>
 
       {/* COPYRIGHT */}
-      <div className="border-t border-neutral-800">
+      <div className="border-t border-neutral-800 bg-neutral-950">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-6">
-          <p className="text-xs text-neutral-500">
+          <p className="text-xs text-white">
             © 2026 Koloseum. Të gjitha të drejtat e rezervuara.
           </p>
 
