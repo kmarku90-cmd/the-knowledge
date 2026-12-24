@@ -17,6 +17,7 @@ export type SanityArticle = {
   publishedAt: string
   readingTime: string
   imageUrl?: string
+  imageAlt?: string
   seoImageUrl?: string
   seoTitle?: string
   seoDescription?: string
@@ -43,6 +44,7 @@ const articleFields = groq`{
   body,
   publishedAt,
   "imageUrl": coalesce(mainImage.asset->url, externalImageUrl),
+  "imageAlt": coalesce(mainImage.alt, title),
   "seoTitle": seo.title,
   "seoDescription": seo.description,
   "seoImageUrl": seo.image.asset->url,

@@ -256,6 +256,7 @@ export default async function ArticlePage({
   const readingTime = sanityArticle?.readingTime ?? ("read" in article ? article.read : "");
   const articleImage =
     sanityArticle?.imageUrl ?? ("image" in article ? article.image : undefined);
+  const articleImageAlt = sanityArticle?.imageAlt ?? article.title;
   const relatedArticles = sanityArticle
     ? (await getSanityArticlesInCategory(category))
         .filter((item) => item.slug !== sanityArticle.slug)
@@ -324,7 +325,7 @@ export default async function ArticlePage({
             <figure className="mt-8 overflow-hidden rounded-xl">
               <img
                 src={articleImage}
-                alt={article.title}
+                alt={articleImageAlt}
                 className="h-auto w-full object-cover"
               />
             </figure>

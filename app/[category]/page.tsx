@@ -1,4 +1,5 @@
 import type {Metadata} from "next";
+import {Suspense} from "react";
 import Link from "next/link";
 import {notFound} from "next/navigation";
 import {
@@ -22,7 +23,25 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
   };
 }
 
-export default async function SanityCategoryPage({params}: Props) {
+export default function SanityCategoryPage({params}: Props) {
+  return (
+    <Suspense fallback={<CategoryLoading />}>
+      <SanityCategoryContent params={params} />
+    </Suspense>
+  );
+}
+
+function CategoryLoading() {
+  return (
+    <main className="min-h-[60vh] bg-[var(--background)] text-[var(--foreground)]">
+      <section className="mx-auto max-w-[1400px] px-6 py-16 md:px-10">
+        <p className="text-sm text-neutral-500">Po ngarkohen artikujt…</p>
+      </section>
+    </main>
+  );
+}
+
+async function SanityCategoryContent({params}: Props) {
   const {category: slug} = await params;
   const [category, articles] = await Promise.all([
     getSanityCategory(slug),
