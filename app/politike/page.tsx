@@ -250,7 +250,7 @@ export default function PolitikePage() {
             ))}
           </div>
 
-          <aside className="h-fit bg-[#f5f5f5] p-7">
+          <aside className="h-fit bg-[var(--surface)] p-7">
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-lime-700">
               KOLOSEUM
             </p>
