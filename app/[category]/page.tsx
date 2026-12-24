@@ -83,16 +83,16 @@ export default async function SanityCategoryPage({params}: Props) {
               }
             />
             <div className="flex flex-col justify-center p-7 md:p-12">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-lime-700">
+              <p className="hidden text-xs font-bold uppercase tracking-[0.2em] text-lime-700 md:block">
                 Lajmi i fundit · {featuredArticle.categoryLabel}
               </p>
-              <h2 className="mt-5 text-3xl font-bold leading-tight tracking-tight transition-colors group-hover:text-lime-700 md:text-5xl">
+              <h2 className="mt-5 text-2xl font-bold leading-tight tracking-tight transition-colors group-hover:text-lime-700 md:text-5xl">
                 {featuredArticle.title}
               </h2>
-              <p className="mt-5 text-base leading-7 text-gray-600 dark:text-neutral-300">
+              <p className="mt-5 hidden text-base leading-7 text-gray-600 dark:text-neutral-300 md:block">
                 {featuredArticle.description}
               </p>
-              <span className="mt-8 text-sm font-bold">Lexo artikullin →</span>
+              <span className="mt-8 hidden text-sm font-bold md:block">Lexo artikullin →</span>
             </div>
           </Link>
         </section>
