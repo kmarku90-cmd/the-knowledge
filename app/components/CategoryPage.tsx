@@ -117,11 +117,11 @@ export default async function CategoryPage({
           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
 
           <div className="absolute bottom-0 left-0 p-6 text-white md:p-10">
-            <span className="mb-4 hidden bg-[#c8f169] px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-black md:inline-block">
+            <span className="mb-4 inline-block bg-[#c8f169] px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-black">
               Lajmi i fundit · {leadArticle.category}
             </span>
 
-            <h2 className="max-w-2xl text-2xl font-bold leading-tight md:text-5xl">
+            <h2 className="max-w-2xl text-3xl font-bold leading-tight md:text-5xl">
               {leadArticle.title}
             </h2>
 
@@ -129,7 +129,7 @@ export default async function CategoryPage({
               {leadArticle.description}
             </p>
 
-            <p className="mt-5 hidden text-xs font-semibold uppercase tracking-wider md:block">
+            <p className="mt-5 text-xs font-semibold uppercase tracking-wider">
               LEXO ARTIKULLIN →
             </p>
           </div>
