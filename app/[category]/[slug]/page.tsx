@@ -254,6 +254,8 @@ export default async function ArticlePage({
       }).format(new Date(sanityArticle.publishedAt))
     : ("date" in article ? article.date : "");
   const readingTime = sanityArticle?.readingTime ?? ("read" in article ? article.read : "");
+  const articleImage =
+    sanityArticle?.imageUrl ?? ("image" in article ? article.image : undefined);
   const relatedArticles = sanityArticle
     ? (await getSanityArticlesInCategory(category))
         .filter((item) => item.slug !== sanityArticle.slug)
@@ -318,10 +320,10 @@ export default async function ArticlePage({
           <p className="mt-7 text-lg leading-8 text-neutral-600 dark:text-neutral-300 md:mt-8 md:text-xl md:leading-relaxed">
             {article.description}
           </p>
-          {"image" in article && article.image && (
+          {articleImage && (
             <figure className="mt-8 overflow-hidden rounded-xl">
               <img
-                src={article.image}
+                src={articleImage}
                 alt={article.title}
                 className="h-auto w-full object-cover"
               />
