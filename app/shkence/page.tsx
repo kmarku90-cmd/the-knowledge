@@ -11,6 +11,7 @@ export default function ShkencePage() {
   return (
     <CategoryPage
       title="Shkencë"
+      categorySlug="shkence"
       description="Zbulimet, kërkimet dhe zhvillimet shkencore që zgjerojnë njohuritë tona për botën."
       featuredArticle={{
         category: "SHKENCË",

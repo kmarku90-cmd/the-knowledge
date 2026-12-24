@@ -11,6 +11,7 @@ export default function TeknologjiPage() {
   return (
     <CategoryPage
       title="Teknologji"
+      categorySlug="teknologji"
       description="Lajmet, risitë dhe zhvillimet më të fundit nga teknologjia dhe bota dixhitale."
       featuredArticle={{
         category: "TEKNOLOGJI",

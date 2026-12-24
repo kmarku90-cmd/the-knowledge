@@ -11,6 +11,7 @@ export default function EdukimPage() {
   return (
     <CategoryPage
       title="Edukimi"
+      categorySlug="edukim"
       description="Lajme dhe zhvillime nga bota e edukimit, shkollat, universitetet, mësimi dhe teknologjia në arsim."
       featuredArticle={{
         category: "EDUKIM",

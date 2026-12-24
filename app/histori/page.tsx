@@ -59,6 +59,7 @@ export default function HistoriPage() {
       moreTitle="Më shumë nga historia"
       sidebarTitle="Zbuloni historitë e së kaluarës."
       sidebarDescription="Fakte, dokumente dhe rrëfime historike nga Shqipëria dhe bota."
+      categorySlug="histori"
     />
   );
 }

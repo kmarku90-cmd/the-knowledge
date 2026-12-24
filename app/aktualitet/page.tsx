@@ -59,6 +59,7 @@ export default function AktualitetPage() {
       moreTitle="Më shumë nga aktualiteti"
       sidebarTitle="Çfarë po ndodh rreth nesh?"
       sidebarDescription="Ngjarje, zhvillime dhe çështje me interes për publikun."
+      categorySlug="aktualitet"
     />
   );
 }

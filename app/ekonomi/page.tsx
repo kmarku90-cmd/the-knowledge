@@ -11,6 +11,7 @@ export default function EkonomiPage() {
   return (
     <CategoryPage
       title="Ekonomi"
+      categorySlug="ekonomi"
       description="Lajmet, zhvillimet dhe analizat kryesore mbi ekonominë, financat dhe biznesin."
       featuredArticle={{
         category: "EKONOMI",

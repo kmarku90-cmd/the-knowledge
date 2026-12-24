@@ -59,6 +59,7 @@ export default function BotePage() {
       moreTitle="Më shumë nga bota"
       sidebarTitle="Ndiqni zhvillimet që ndikojnë në botë."
       sidebarDescription="Lajme dhe analiza mbi ngjarjet ndërkombëtare, politikën dhe marrëdhëniet mes shteteve."
+      categorySlug="bote"
     />
   );
 }

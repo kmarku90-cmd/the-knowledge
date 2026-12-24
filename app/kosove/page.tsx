@@ -59,6 +59,7 @@ export default function KosovePage() {
       moreTitle="Më shumë nga Kosova"
       sidebarTitle="Ndiqni zhvillimet në Kosovë."
       sidebarDescription="Lajme dhe analiza mbi politikën, ekonominë dhe jetën shoqërore në Kosovë."
+      categorySlug="kosove"
     />
   );
 }

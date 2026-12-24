@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import {getPublishedSanityArticles} from "../sanity/queries";
 
 export const metadata = {
   robots: {
@@ -91,9 +92,24 @@ async function SearchResults({
   const params = await searchParams;
   const query = Array.isArray(params.q) ? params.q[0] ?? "" : params.q ?? "";
   const normalizedQuery = normalize(query);
+  const sanityArticles = await getPublishedSanityArticles();
+  const searchableArticles: SearchableArticle[] = [
+    ...sanityArticles.map((article) => ({
+      title: article.title,
+      description: article.description,
+      category: article.categoryLabel,
+      categorySlug: article.categorySlug,
+      slug: article.slug,
+    })),
+    ...articles.filter(
+      (article) =>
+        article.slug ===
+        "rama-konfirmon-kater-kryebashkiaket-e-gjirokastres-per-9-majin",
+    ),
+  ];
 
   const matchingArticles = normalizedQuery
-    ? articles.filter((article) =>
+    ? searchableArticles.filter((article) =>
         normalize(`${article.title} ${article.description} ${article.category}`).includes(normalizedQuery),
       )
     : [];

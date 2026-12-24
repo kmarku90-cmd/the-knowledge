@@ -9,8 +9,13 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@portabletext/react": "^8.0.3",
+    "@portabletext/types": "^4.0.3",
+    "@sanity/client": "^8.18.0",
+    "@sanity/webhook": "^4.0.4",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.1",
+    "groq": "^7.1.0",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"

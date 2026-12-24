@@ -1,27 +1,16 @@
 
 import type { MetadataRoute } from "next";
+import {
+  getPublishedSanityArticles,
+  getPublishedSanityCategories,
+} from "./sanity/queries";
 
-const articles = [
-  {
-    category: "teknologji",
-    slug: "technology-changing-our-lives",
-  },
-  {
-    category: "edukim",
-    slug: "importance-of-continuous-learning",
-  },
-  {
-    category: "ekonomi",
-    slug: "understanding-the-digital-economy",
-  },
-  {
-    category: "shkence",
-    slug: "ideas-shaping-tomorrow",
-  },
-];
-
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://koloseum.net";
+  const [articles, categories] = await Promise.all([
+    getPublishedSanityArticles(),
+    getPublishedSanityCategories(),
+  ]);
 
   const staticPages = [
     "",
@@ -30,16 +19,49 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/kontakt",
     "/privatesia",
   ];
+  const existingCategories = [
+    "aktualitet",
+    "bote",
+    "edukim",
+    "ekonomi",
+    "histori",
+    "kosove",
+    "kulture",
+    "politike",
+    "rajoni",
+    "shendet",
+    "shkence",
+    "showbiz",
+    "shqiperi",
+    "sport",
+    "teknologji",
+    "turizem",
+  ];
+  const categoryPaths = new Set([
+    ...existingCategories,
+    ...categories.map((category) => category.slug),
+  ]);
+  const legacyEditorialPath =
+    "/politike/rama-konfirmon-kater-kryebashkiaket-e-gjirokastres-per-9-majin";
 
   return [
     ...staticPages.map((page) => ({
       url: `${baseUrl}${page}`,
       lastModified: new Date(),
     })),
-
-    ...articles.map((article) => ({
-      url: `${baseUrl}/${article.category}/${article.slug}`,
+    ...Array.from(categoryPaths, (category) => ({
+      url: `${baseUrl}/${category}`,
       lastModified: new Date(),
     })),
+    {
+      url: `${baseUrl}${legacyEditorialPath}`,
+      lastModified: new Date(),
+    },
+    ...articles
+      .filter((article) => !article.noIndex)
+      .map((article) => ({
+        url: `${baseUrl}/${article.categorySlug}/${article.slug}`,
+        lastModified: new Date(article._updatedAt),
+      })),
   ];
 }

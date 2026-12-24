@@ -51,6 +51,7 @@ export default function KulturePage() {
       moreTitle="Më shumë nga kultura"
       sidebarTitle="Zbuloni historitë që pasurojnë kulturën."
       sidebarDescription="Art, letërsi, muzikë dhe ide që formësojnë jetën kulturore."
+      categorySlug="kulture"
     />
   );
 }

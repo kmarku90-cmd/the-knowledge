@@ -59,6 +59,7 @@ export default function RajoniPage() {
       moreTitle="Më shumë nga rajoni"
       sidebarTitle="Rajoni dhe zhvillimet që na bashkojnë."
       sidebarDescription="Lajme dhe analiza nga vendet e Ballkanit Perëndimor dhe më gjerë."
+      categorySlug="rajoni"
     />
   );
 }

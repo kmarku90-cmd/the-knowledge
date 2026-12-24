@@ -1,5 +1,6 @@
 
 import Link from "next/link";
+import SanityCategoryArticles from "../components/SanityCategoryArticles";
 
 export const metadata = {
   title: "Lajme nga Shqipëria dhe zhvillimet e ditës | Koloseum",
@@ -253,6 +254,7 @@ export default function ShqiperiPage() {
         </div>
       </section>
 
+      <SanityCategoryArticles categorySlug="shqiperi" title="Shqipëri" />
     </main>
   );
 }

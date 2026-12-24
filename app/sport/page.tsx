@@ -59,6 +59,7 @@ export default function SportPage() {
       moreTitle="Më shumë nga sporti"
       sidebarTitle="Sporti që bashkon tifozët."
       sidebarDescription="Ndiqni garat, rezultatet dhe historitë më interesante nga bota e sportit."
+      categorySlug="sport"
     />
   );
 }

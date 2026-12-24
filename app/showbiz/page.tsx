@@ -59,6 +59,7 @@ export default function ShowbizPage() {
       moreTitle="Më shumë nga showbiz"
       sidebarTitle="Gjithçka nga bota e argëtimit."
       sidebarDescription="Muzikë, televizion, personazhe dhe histori nga skena shqiptare dhe ndërkombëtare."
+      categorySlug="showbiz"
     />
   );
 }

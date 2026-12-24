@@ -1,57 +1,25 @@
+import type {Metadata} from "next";
 import Link from "next/link";
+import {getPublishedSanityArticles} from "../sanity/queries";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Lajme të fundit nga Shqipëria dhe bota | Koloseum",
-  description: "Koloseum sjell lajmet e fundit nga Shqipëria, Kosova dhe bota. Ndiqni politikën, ekonominë, aktualitetin, sportin dhe zhvillimet kryesore çdo ditë.",
-  alternates: {
-    canonical: "/lajme",
-  },
+  description:
+    "Koloseum sjell lajmet e fundit nga Shqipëria, Kosova dhe bota. Ndiqni politikën, ekonominë, aktualitetin, sportin dhe zhvillimet kryesore çdo ditë.",
+  alternates: {canonical: "/lajme"},
 };
 
-const articles = [
-  {
-    slug: "technology-changing-our-lives",
-     category: "TEKNOLOGJI",
-  categorySlug: "teknologji",
-    date: "Dhjetor 2026",
-    title: "Si po ndryshon teknologjia mënyrën tonë të jetesës",
-    description:
-      "Zbuloni risitë dhe zhvillimet teknologjike që po formësojnë botën tonë të përditshme.",
-    read: "5 min lexim",
-  },
-  {
-    slug: "importance-of-continuous-learning",
-    category: "JETË DHE STIL",
-    categorySlug: "edukim",
-    date: "Dhjetor 2026",
-    title: "Rëndësia e të mësuarit gjatë gjithë jetës",
-    description:
-      "Pse kureshtja, njohuritë dhe të mësuarit e vazhdueshëm mbeten thelbësore në një botë që ndryshon.",
-    read: "4 min lexim",
-  },
-  {
-    slug: "understanding-the-digital-economy",
-    category: "EKONOMI",
-    categorySlug: "ekonomi",
-    date: "Dhjetor 2026",
-    title: "Të kuptojmë ekonominë dixhitale",
-    description:
-      "Njihuni me mundësitë, sfidat dhe idetë që po transformojnë biznesin modern.",
-    read: "6 min lexim",
-  },
-  {
-    slug: "ideas-shaping-tomorrow",
-    category: "SHKENCË",
-    categorySlug: "shkence",
-    date: "Dhjetor 2026",
-    title: "Idetë që po formësojnë të ardhmen",
-    description:
-      "Një vështrim mbi zbulimet shkencore dhe idetë e reja që mund të ndikojnë në të ardhmen tonë.",
-    read: "7 min lexim",
-  },
-];
+function formatDate(value: string) {
+  return new Intl.DateTimeFormat("sq-AL", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(value));
+}
 
-export default function LajmetPage() {
+export default async function LajmePage() {
+  const articles = await getPublishedSanityArticles();
+
   return (
     <main className="min-h-screen bg-white text-neutral-950">
       <section className="mx-auto max-w-6xl px-6 pb-16 pt-20 md:pt-28">
@@ -75,15 +43,13 @@ export default function LajmetPage() {
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-neutral-500">
               Publikimet më të fundit
             </p>
-            <p className="text-sm text-neutral-400">
-              {articles.length} artikuj
-            </p>
+            <p className="text-sm text-neutral-400">{articles.length} artikuj</p>
           </div>
 
           <div className="divide-y divide-neutral-200 border-y border-neutral-200">
             {articles.map((article, index) => (
               <article
-                key={article.slug}
+                key={article._id}
                 className="grid gap-6 py-10 md:grid-cols-[80px_1fr_1fr] md:items-center"
               >
                 <span className="text-sm text-neutral-400">
@@ -93,10 +59,10 @@ export default function LajmetPage() {
                 <div>
                   <div className="flex flex-wrap items-center gap-3">
                     <p className="text-xs font-semibold tracking-[0.2em] text-neutral-500">
-                      {article.category}
+                      {article.categoryLabel}
                     </p>
                     <span className="text-xs text-neutral-400">
-                      {article.date}
+                      {formatDate(article.publishedAt)}
                     </span>
                   </div>
 
@@ -115,7 +81,7 @@ export default function LajmetPage() {
 
                   <div className="mt-6 flex items-center justify-between">
                     <span className="text-xs text-neutral-400">
-                      {article.read}
+                      {article.readingTime}
                     </span>
 
                     <Link

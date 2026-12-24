@@ -1,5 +1,6 @@
 
 import Link from "next/link";
+import SanityCategoryArticles from "./SanityCategoryArticles";
 
 type CategoryArticle = {
   category: string;
@@ -18,6 +19,7 @@ type CategoryPageProps = {
   moreTitle: string;
   sidebarTitle: string;
   sidebarDescription: string;
+  categorySlug?: string;
 };
 
 const albanianMonths: Record<string, number> = {
@@ -40,7 +42,7 @@ function dateValue(date: string) {
   return Date.UTC(Number(year), albanianMonths[month] ?? 0, Number(day));
 }
 
-export default function CategoryPage({
+export default async function CategoryPage({
   title,
   description,
   featuredArticle,
@@ -49,6 +51,7 @@ export default function CategoryPage({
   moreTitle,
   sidebarTitle,
   sidebarDescription,
+  categorySlug,
 }: CategoryPageProps) {
   const newestArticles = [...articles].sort(
     (first, second) => dateValue(second.date) - dateValue(first.date),
@@ -195,6 +198,10 @@ export default function CategoryPage({
           ))}
         </div>
       </section>
+
+      {categorySlug && (
+        <SanityCategoryArticles categorySlug={categorySlug} title={title} />
+      )}
 
       {/* MORE NEWS */}
       <section className="mx-auto max-w-[1400px] px-6 py-10 md:px-10">

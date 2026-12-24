@@ -1,6 +1,12 @@
 
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect, redirect as temporaryRedirect } from "next/navigation";
+import { PortableText } from "@portabletext/react";
+import {
+  getSanityArticle,
+  getSanityArticlesInCategory,
+  getSanityRedirect,
+} from "../../sanity/queries";
 
 const articles = [
   {
@@ -133,66 +139,64 @@ const articles = [
   },
 ];
 
-const validCategories = [
-  "aktualitet",
-  "bote",
-  "edukim",
-  "ekonomi",
-  "histori",
-  "kosove",
-  "kulture",
-  "politike",
-  "rajoni",
-  "shendet",
-  "shkence",
-  "showbiz",
-  "shqiperi",
-  "sport",
-  "teknologji",
-  "turizem",
-];
-
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ category: string; slug: string }>;
 }) {
   const { category, slug } = await params;
-  const article = articles.find(
-    (item) => item.slug === slug && item.categorySlug === category
+  const sanityArticle = await getSanityArticle(category, slug);
+  const editorialArticle = articles.find(
+    (item) =>
+      item.slug === slug &&
+      item.categorySlug === category &&
+      item.slug === "rama-konfirmon-kater-kryebashkiaket-e-gjirokastres-per-9-majin"
   );
+  const article = sanityArticle ?? editorialArticle;
 
   if (!article) {
-    return { title: "Artikulli nuk u gjet | Koloseum" };
+    return {
+      title: "Artikulli nuk u gjet | Koloseum",
+      robots: { index: false, follow: false },
+    };
   }
 
+  const title =
+    sanityArticle?.seoTitle ??
+    ("metaTitle" in article && article.metaTitle ? article.metaTitle : article.title);
+  const description =
+    sanityArticle?.seoDescription ??
+    ("metaDescription" in article && article.metaDescription
+      ? article.metaDescription
+      : article.description);
+  const canonical = sanityArticle?.canonicalUrl ?? `/${category}/${slug}`;
+  const socialImage = sanityArticle?.seoImageUrl ?? sanityArticle?.imageUrl;
+
   return {
-    title: `${"metaTitle" in article && article.metaTitle ? article.metaTitle : article.title} | Koloseum`,
-    description:
-      "metaDescription" in article && article.metaDescription
-        ? article.metaDescription
-        : article.description,
+    title: `${title} | Koloseum`,
+    description,
     alternates: {
-      canonical: `/${category}/${slug}`,
+      canonical,
     },
+    robots: sanityArticle?.noIndex ? { index: false, follow: true } : undefined,
     openGraph: {
-      title: "metaTitle" in article && article.metaTitle ? article.metaTitle : article.title,
-      description:
-        "metaDescription" in article && article.metaDescription
-          ? article.metaDescription
-          : article.description,
+      title,
+      description,
       type: "article",
       siteName: "Koloseum",
       locale: "sq_AL",
+      images: socialImage ? [socialImage] : undefined,
     },
   };
 }
 
 export function generateStaticParams() {
-  return articles.map((article) => ({
-    category: article.categorySlug,
-    slug: article.slug,
-  }));
+  return articles
+    .filter((article) => article.slug === "rama-konfirmon-kater-kryebashkiaket-e-gjirokastres-per-9-majin")
+    .map((article) => ({
+      category: article.categorySlug,
+      slug: article.slug,
+    }));
 }
 
 export default async function ArticlePage({
@@ -202,37 +206,105 @@ export default async function ArticlePage({
 }) {
   const { category, slug } = await params;
 
-  if (!validCategories.includes(category)) {
+  const sanityArticle = await getSanityArticle(category, slug);
+  const editorialArticle = articles.find(
+    (item) =>
+      item.slug === slug &&
+      item.categorySlug === category &&
+      item.slug === "rama-konfirmon-kater-kryebashkiaket-e-gjirokastres-per-9-majin"
+  );
+
+  if (!sanityArticle && !editorialArticle) {
+    const managedRedirect = await getSanityRedirect(`/${category}/${slug}`);
+
+    if (managedRedirect) {
+      const destination = managedRedirect.destination;
+      const isInternalPath =
+        destination.startsWith("/") &&
+        !destination.startsWith("//") &&
+        !destination.includes("\\");
+      const isHttpUrl = /^https?:\/\//i.test(destination);
+
+      if (!isInternalPath && !isHttpUrl) {
+        throw new Error(`Invalid Sanity redirect destination for /${category}/${slug}`);
+      }
+
+      if (managedRedirect.status === "permanent") {
+        permanentRedirect(destination);
+      }
+
+      temporaryRedirect(destination);
+    }
+
     notFound();
   }
 
-  const article = articles.find(
-    (item) => item.slug === slug && item.categorySlug === category
-  );
-
+  const article = sanityArticle ?? editorialArticle;
   if (!article) notFound();
 
-  const relatedArticles = articles
-    .filter(
-      (item) =>
-        item.categorySlug === article.categorySlug &&
-        item.slug !== article.slug
-    )
-    .slice(0, 3);
+  const categoryLabel =
+    sanityArticle?.categoryLabel ??
+    ("category" in article ? article.category : "");
+  const date = sanityArticle
+    ? new Intl.DateTimeFormat("sq-AL", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        timeZone: "UTC",
+      }).format(new Date(sanityArticle.publishedAt))
+    : ("date" in article ? article.date : "");
+  const readingTime = sanityArticle?.readingTime ?? ("read" in article ? article.read : "");
+  const relatedArticles = sanityArticle
+    ? (await getSanityArticlesInCategory(category))
+        .filter((item) => item.slug !== sanityArticle.slug)
+        .slice(0, 3)
+    : [];
+  const articleUrl = sanityArticle?.canonicalUrl
+    ? new URL(sanityArticle.canonicalUrl, "https://koloseum.net").toString()
+    : `https://koloseum.net/${category}/${slug}`;
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    headline: article.title,
+    description: article.description,
+    datePublished: sanityArticle?.publishedAt,
+    dateModified: sanityArticle?._updatedAt,
+    image: sanityArticle?.seoImageUrl ?? sanityArticle?.imageUrl,
+    author: sanityArticle?.author
+      ? {
+          "@type": "Person",
+          name: sanityArticle.author.name,
+        }
+      : undefined,
+    publisher: {
+      "@type": "Organization",
+      name: "Koloseum",
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": articleUrl,
+    },
+  };
 
   return (
     <main className="min-h-screen bg-white text-neutral-950 dark:bg-[var(--background)] dark:text-[#ededed]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+        }}
+      />
       <article className="mx-auto max-w-3xl px-5 pb-20 pt-10 md:px-6 md:pb-24 md:pt-24">
         <Link
-          href={`/${article.categorySlug}`}
+          href={`/${category}`}
           className="text-sm text-neutral-500 underline underline-offset-4 transition-colors hover:text-lime-700"
         >
-          ← Kthehu te {article.category}
+          ← Kthehu te {categoryLabel}
         </Link>
 
         <header className="mt-12 border-b border-neutral-200 pb-8 md:mt-16 md:pb-10 dark:border-neutral-800">
           <p className="text-xs font-semibold tracking-[0.25em] text-lime-700 dark:text-lime-400">
-            {article.category}
+            {categoryLabel}
           </p>
 
           <h1 className="mt-6 text-3xl font-semibold leading-[1.2] tracking-tight text-neutral-950 dark:text-[#ededed] md:text-6xl">
@@ -240,7 +312,7 @@ export default async function ArticlePage({
           </h1>
 
           <p className="mt-8 text-sm text-neutral-500 dark:text-neutral-400">
-            {article.date} · {article.read}
+            {date} · {readingTime}
           </p>
 
           <p className="mt-7 text-lg leading-8 text-neutral-600 dark:text-neutral-300 md:mt-8 md:text-xl md:leading-relaxed">
@@ -258,18 +330,40 @@ export default async function ArticlePage({
         </header>
 
         <div className="mt-12 space-y-12">
-          {article.content.map((section) => (
-            <section key={section.heading}>
-              <h2 className="text-2xl font-semibold tracking-tight text-neutral-950 dark:text-[#ededed]">
-                {section.heading}
-              </h2>
-              {section.text && (
-                <p className="mt-5 text-lg leading-8 text-neutral-600 dark:text-neutral-300">
-                  {section.text}
-                </p>
-              )}
-            </section>
-          ))}
+          {sanityArticle ? (
+            <div className="space-y-12">
+              <PortableText
+                value={sanityArticle.body}
+                components={{
+                  block: {
+                    h2: ({children}) => (
+                      <h2 className="text-2xl font-semibold tracking-tight text-neutral-950 dark:text-[#ededed]">
+                        {children}
+                      </h2>
+                    ),
+                    normal: ({children}) => (
+                      <p className="mt-5 text-lg leading-8 text-neutral-600 dark:text-neutral-300">
+                        {children}
+                      </p>
+                    ),
+                  },
+                }}
+              />
+            </div>
+          ) : (
+            editorialArticle?.content.map((section) => (
+              <section key={section.heading}>
+                <h2 className="text-2xl font-semibold tracking-tight text-neutral-950 dark:text-[#ededed]">
+                  {section.heading}
+                </h2>
+                {section.text && (
+                  <p className="mt-5 text-lg leading-8 text-neutral-600 dark:text-neutral-300">
+                    {section.text}
+                  </p>
+                )}
+              </section>
+            ))
+          )}
         </div>
 
         <div className="mt-16 border-t border-neutral-200 pt-8 dark:border-neutral-800">
@@ -295,13 +389,18 @@ export default async function ArticlePage({
                   className="group"
                 >
                   <p className="text-xs font-semibold tracking-wider text-lime-700 dark:text-lime-400">
-                    {related.category}
+                    {related.categoryLabel}
                   </p>
                   <h3 className="mt-3 text-lg font-semibold leading-snug text-neutral-950 transition-colors group-hover:text-lime-700 dark:text-white dark:group-hover:text-lime-400">
                     {related.title}
                   </h3>
                   <p className="mt-3 text-xs text-neutral-500 dark:text-neutral-400">
-                    {related.date}
+                    {new Intl.DateTimeFormat("sq-AL", {
+                      day: "numeric",
+                      month: "long",
+                      year: "numeric",
+                      timeZone: "UTC",
+                    }).format(new Date(related.publishedAt))}
                   </p>
                 </Link>
               ))}

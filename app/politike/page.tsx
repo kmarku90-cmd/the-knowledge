@@ -1,5 +1,6 @@
 
 import Link from "next/link";
+import SanityCategoryArticles from "../components/SanityCategoryArticles";
 
 export const metadata = {
   title: "Lajmet e fundit nga politika në Shqipëri | Koloseum",
@@ -265,6 +266,7 @@ export default function PolitikePage() {
         </div>
       </section>
 
+      <SanityCategoryArticles categorySlug="politike" title="Politikë" />
     </main>
   );
 }

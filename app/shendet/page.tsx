@@ -59,6 +59,7 @@ export default function ShendetPage() {
       moreTitle="Më shumë nga shëndeti"
       sidebarTitle="Informacion për një jetë më të shëndetshme."
       sidebarDescription="Lajme dhe informacione mbi mjekësinë, shëndetin publik dhe mirëqenien."
+      categorySlug="shendet"
     />
   );
 }

@@ -59,6 +59,7 @@ export default function TurizemPage() {
       moreTitle="Më shumë nga turizmi"
       sidebarTitle="Zbuloni bukuritë e Shqipërisë dhe botës."
       sidebarDescription="Destinacione, udhëtime dhe histori nga bota e turizmit."
+      categorySlug="turizem"
     />
   );
 }
