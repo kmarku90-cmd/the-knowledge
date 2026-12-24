@@ -343,6 +343,11 @@ export default async function ArticlePage({
                         {children}
                       </h2>
                     ),
+                    h3: ({children}) => (
+                      <h3 className="mt-8 text-xl font-semibold tracking-tight text-neutral-950 dark:text-[#ededed]">
+                        {children}
+                      </h3>
+                    ),
                     normal: ({children}) => (
                       <p className="mt-5 text-lg leading-8 text-neutral-600 dark:text-neutral-300">
                         {children}
