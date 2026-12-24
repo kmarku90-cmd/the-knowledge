@@ -337,6 +337,22 @@ export default async function ArticlePage({
               <PortableText
                 value={sanityArticle.body}
                 components={{
+                  list: {
+                    bullet: ({children}) => (
+                      <ul className="my-5 ml-6 list-disc space-y-2 text-lg leading-8 text-neutral-600 dark:text-neutral-300">
+                        {children}
+                      </ul>
+                    ),
+                    number: ({children}) => (
+                      <ol className="my-5 ml-6 list-decimal space-y-2 text-lg leading-8 text-neutral-600 dark:text-neutral-300">
+                        {children}
+                      </ol>
+                    ),
+                  },
+                  listItem: {
+                    bullet: ({children}) => <li className="pl-1">{children}</li>,
+                    number: ({children}) => <li className="pl-1">{children}</li>,
+                  },
                   block: {
                     h2: ({children}) => (
                       <h2 className="text-2xl font-semibold tracking-tight text-neutral-950 dark:text-[#ededed]">
