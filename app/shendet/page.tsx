@@ -1,6 +1,12 @@
 
 import CategoryPage from "../components/CategoryPage";
 
+export const metadata = {
+  title: "Lajme për shëndetin, mjekësinë dhe mirëqenien | Koloseum",
+  description: "Lexoni lajme për shëndetin, mjekësinë, kërkimet dhe këshillat e ekspertëve, si dhe zhvillimet që lidhen me mirëqenien dhe kujdesin tuaj.",
+  alternates: { canonical: "/shendet" },
+};
+
 export default function ShendetPage() {
   return (
     <CategoryPage

@@ -1,5 +1,13 @@
 import Link from "next/link";
 
+export const metadata = {
+  title: "Lajme të fundit nga Shqipëria dhe bota | Koloseum",
+  description: "Koloseum sjell lajmet e fundit nga Shqipëria, Kosova dhe bota. Ndiqni politikën, ekonominë, aktualitetin, sportin dhe zhvillimet kryesore çdo ditë.",
+  alternates: {
+    canonical: "/lajme",
+  },
+};
+
 const articles = [
   {
     slug: "technology-changing-our-lives",

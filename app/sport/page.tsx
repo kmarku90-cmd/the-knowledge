@@ -1,6 +1,12 @@
 
 import CategoryPage from "../components/CategoryPage";
 
+export const metadata = {
+  title: "Lajmet sportive, rezultatet dhe analizat e fundit | Koloseum",
+  description: "Ndiqni lajmet sportive, rezultatet, garat, ekipet dhe sportistët shqiptarë e ndërkombëtarë, si dhe analizat për zhvillimet sportive.",
+  alternates: { canonical: "/sport" },
+};
+
 export default function SportPage() {
   return (
     <CategoryPage

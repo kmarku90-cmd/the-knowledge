@@ -1,6 +1,12 @@
 
 import CategoryPage from "../components/CategoryPage";
 
+export const metadata = {
+  title: "Lajmet e fundit nga teknologjia dhe inovacioni | Koloseum",
+  description: "Zbuloni lajmet nga teknologjia, inteligjenca artificiale, inovacioni, pajisjet dhe risitë digjitale që po ndryshojnë jetën dhe punën tonë.",
+  alternates: { canonical: "/teknologji" },
+};
+
 export default function TeknologjiPage() {
   return (
     <CategoryPage

@@ -1,6 +1,12 @@
 
 import CategoryPage from "../components/CategoryPage";
 
+export const metadata = {
+  title: "Lajme nga kultura, arti dhe aktivitetet | Koloseum",
+  description: "Ndiqni lajmet nga kultura dhe arti, ekspozitat, librat, filmin, muzikën dhe aktivitetet që pasurojnë jetën kulturore në vend dhe më gjerë.",
+  alternates: { canonical: "/kulture" },
+};
+
 export default function KulturePage() {
   return (
     <CategoryPage

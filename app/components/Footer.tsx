@@ -31,12 +31,12 @@ export default function Footer() {
           </h3>
 
           <p className="max-w-xs text-sm leading-7 text-white">
-            Një platformë informacioni për lajmet, idetë dhe zhvillimet
-            që formësojnë Shqipërinë dhe botën.
+            Një portal informativ që sjell lajmet, zhvillimet dhe
+            këndvështrimet që kanë rëndësi në Shqipëri, rajon dhe botë.
           </p>
 
           <p className="mt-6 text-xs font-bold tracking-widest text-black">
-            IDEAS. INSIGHTS. INFORMATION.
+            LAJME. PERSPEKTIVË. INFORMACION.
           </p>
         </div>
 

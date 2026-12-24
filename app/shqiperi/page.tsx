@@ -1,6 +1,12 @@
 
 import Link from "next/link";
 
+export const metadata = {
+  title: "Lajme nga Shqipëria dhe zhvillimet e ditës | Koloseum",
+  description: "Lexoni lajmet nga Shqipëria, zhvillimet kryesore në vend dhe ngjarjet që ndikojnë në jetën e përditshme, me raportime të reja nga Koloseum.",
+  alternates: { canonical: "/shqiperi" },
+};
+
 const featuredArticle = {
   category: "SHQIPËRI",
   date: "22 Dhjetor 2026",
@@ -66,10 +72,14 @@ export default function ShqiperiPage() {
 
       {/* CATEGORY INTRO */}
       <section className="mx-auto max-w-[1400px] px-6 pt-10 md:px-10 md:pt-14">
-        <div className="border-b-2 border-black pb-6">
-          <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-lime-700">
-            KOLOSEUM / KATEGORITË
-          </p>
+        <div className="border-b-2 border-black pb-6 dark:border-white">
+          <nav aria-label="Breadcrumb" className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-lime-700">
+            <ol className="flex items-center gap-2">
+              <li><Link href="/" className="transition-colors hover:text-black dark:hover:text-white">KREU</Link></li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page">SHQIPËRI</li>
+            </ol>
+          </nav>
 
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <h1 className="text-5xl font-bold tracking-tight md:text-7xl">
@@ -116,7 +126,7 @@ export default function ShqiperiPage() {
           </div>
         </Link>
 
-        <div className="flex flex-col justify-between border-t border-black/10 pt-6 md:border-l md:border-t-0 md:pl-8 md:pt-0">
+        <div className="flex flex-col justify-between border-t border-black/10 pt-6 dark:border-white/20 md:border-l md:border-t-0 md:pl-8 md:pt-0">
           <div>
             <p className="mb-6 text-xs font-bold uppercase tracking-[0.2em] text-gray-500">
               NË FOKUS
@@ -128,7 +138,7 @@ export default function ShqiperiPage() {
               .map((article, index) => (
               <article
                 key={article.title}
-                className="mb-7 border-b border-black/10 pb-7"
+                className="mb-7 border-b border-black/10 pb-7 dark:border-white/20"
               >
                 <span className="text-[10px] font-bold uppercase tracking-wider text-lime-700">
                   {article.category}
@@ -155,7 +165,7 @@ export default function ShqiperiPage() {
 
       {/* LATEST NEWS */}
       <section className="mx-auto max-w-[1400px] px-6 py-10 md:px-10 md:py-14">
-        <div className="mb-8 flex items-end justify-between border-b border-black/10 pb-5">
+        <div className="mb-8 flex items-end justify-between border-b border-black/10 pb-5 dark:border-white/20">
           <div>
             <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-gray-500">
               SHQIPËRI
@@ -196,7 +206,7 @@ export default function ShqiperiPage() {
                   {article.description}
                 </p>
 
-                <p className="mt-5 border-t border-black/10 pt-4 text-xs text-gray-500">
+                <p className="mt-5 border-t border-black/10 pt-4 text-xs text-gray-500 dark:border-white/20">
                   {article.date}
                 </p>
               </div>
@@ -207,7 +217,7 @@ export default function ShqiperiPage() {
 
       {/* MORE NEWS */}
       <section className="mx-auto max-w-[1400px] px-6 py-10 md:px-10">
-        <div className="grid gap-10 border-t border-black pt-8 md:grid-cols-[1fr_300px]">
+        <div className="grid gap-10 border-t border-black pt-8 dark:border-white md:grid-cols-[1fr_300px]">
 
           <div>
             <h2 className="mb-6 text-2xl font-bold">
@@ -218,7 +228,7 @@ export default function ShqiperiPage() {
               <Link
                 href="/lajme"
                 key={title}
-                className="flex items-center justify-between gap-4 border-b border-black/10 py-5 transition-colors hover:text-lime-700"
+                className="flex items-center justify-between gap-4 border-b border-black/10 py-5 transition-colors hover:text-lime-700 dark:border-white/20"
               >
                 <span className="text-base font-semibold md:text-lg">
                   {title}

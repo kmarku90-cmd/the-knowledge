@@ -1,6 +1,12 @@
 
 import CategoryPage from "../components/CategoryPage";
 
+export const metadata = {
+  title: "Aktualiteti në Shqipëri dhe lajmet e fundit | Koloseum",
+  description: "Qëndroni të informuar për aktualitetin në Shqipëri, ngjarjet kryesore, zhvillimet sociale dhe çështjet që ndikojnë në jetën e përditshme.",
+  alternates: { canonical: "/aktualitet" },
+};
+
 export default function AktualitetPage() {
   return (
     <CategoryPage

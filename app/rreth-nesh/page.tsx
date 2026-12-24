@@ -1,6 +1,12 @@
 
 import Link from "next/link";
 
+export const metadata = {
+  title: "Rreth Nesh – Mësoni më shumë për Koloseum",
+  description: "Mësoni më shumë për Koloseum, portalin informativ që sjell lajme nga Shqipëria, Kosova dhe bota, me fokus te aktualiteti dhe informimi.",
+  alternates: { canonical: "/rreth-nesh" },
+};
+
 export default function About() {
   return (
     <main className="min-h-screen bg-white px-6 py-12 text-neutral-900">
@@ -36,6 +42,18 @@ export default function About() {
             një hapësirë ku lexuesit mund të ndjekin informacionin
             dhe të zbulojnë perspektiva të ndryshme.
           </p>
+
+          <section className="mt-12 border-t border-neutral-200 pt-8">
+            <h2 className="text-2xl font-semibold tracking-tight">
+              Parimet tona editoriale
+            </h2>
+            <ul className="mt-5 list-disc space-y-3 pl-5 leading-relaxed text-neutral-600">
+              <li>Synojmë të verifikojmë informacionin dhe të mbështetemi te burime të besueshme.</li>
+              <li>Synojmë të dallojmë raportimin faktik nga komentet dhe opinionet.</li>
+              <li>Përpiqemi t’i paraqesim temat me saktësi, drejtësi dhe kontekst.</li>
+              <li>Kur konstatojmë gabime materiale, synojmë t’i korrigjojmë.</li>
+            </ul>
+          </section>
 
           <div className="mt-12">
             <Link

@@ -1,6 +1,12 @@
 
 import CategoryPage from "../components/CategoryPage";
 
+export const metadata = {
+  title: "Lajmet e fundit për ekonominë shqiptare | Koloseum",
+  description: "Ndiqni lajmet për ekonominë shqiptare, biznesin, financat, tregun e punës dhe vendimet ekonomike që ndikojnë te qytetarët e sipërmarrjet.",
+  alternates: { canonical: "/ekonomi" },
+};
+
 export default function EkonomiPage() {
   return (
     <CategoryPage

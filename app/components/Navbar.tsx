@@ -315,6 +315,13 @@ export default function Navbar() {
                     {link.name}
                   </Link>
                 ))}
+                <Link
+                  href="/privatesia"
+                  onClick={() => setMenuOpen(false)}
+                  className="border-b border-neutral-200 py-4 text-sm font-semibold text-neutral-900 transition hover:text-lime-600 dark:border-neutral-800 dark:text-white dark:hover:text-lime-400"
+                >
+                  Politika e privatësisë
+                </Link>
               </nav>
 
               {/* MOBILE THEME TOGGLE */}

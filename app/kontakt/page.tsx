@@ -1,6 +1,12 @@
 
 import Link from "next/link";
 
+export const metadata = {
+  title: "Kontakt – Kontaktoni redaksinë e Koloseum",
+  description: "Kontaktoni redaksinë e Koloseum për pyetje, sugjerime, bashkëpunime dhe informacione. Ne jemi të hapur për komunikim me lexuesit tanë.",
+  alternates: { canonical: "/kontakt" },
+};
+
 export default function Contact() {
   return (
     <main className="min-h-screen bg-white px-6 py-12 text-neutral-900">

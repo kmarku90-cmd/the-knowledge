@@ -1,6 +1,14 @@
 
 import Link from "next/link";
 
+export const metadata = {
+  title: "Koloseum – Portal Informativ për Shqipërinë dhe Botën",
+  description: "Koloseum është portal informativ që sjell lajme, analiza dhe zhvillime nga Shqipëria, Kosova dhe bota, në politikë, ekonomi, sport e më shumë.",
+  alternates: {
+    canonical: "/",
+  },
+};
+
 const articles = [
   {
     category: "JETË DHE STIL",
@@ -61,7 +69,7 @@ export default function Home() {
 
       {/* LATEST NEWS STRIP */}
       <section className="mx-auto max-w-[1400px] px-6 pt-7 md:px-10">
-        <div className="flex flex-wrap items-center gap-3 border-b border-black/10 pb-5">
+        <div className="flex flex-wrap items-center gap-3 border-b border-black/10 pb-5 dark:border-white/20">
           <span className="lime-section bg-[#c8f169] px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider">
   LAJMET E FUNDIT
 </span>
@@ -118,7 +126,7 @@ export default function Home() {
 
       {/* LATEST ARTICLES */}
       <section className="mx-auto max-w-[1400px] px-6 py-12 md:px-10">
-        <div className="mb-8 flex items-end justify-between border-b border-black/10 pb-5">
+        <div className="mb-8 flex items-end justify-between border-b border-black/10 pb-5 dark:border-white/20">
           <div>
             <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-gray-500">
               QËNDRONI TË INFORMUAR
@@ -168,7 +176,7 @@ export default function Home() {
                   {article.description}
                 </p>
 
-                <div className="mt-5 flex items-center justify-between border-t border-black/10 pt-4">
+                <div className="mt-5 flex items-center justify-between border-t border-black/10 pt-4 dark:border-white/20">
                   <span className="text-xs text-gray-500">
                     {article.read}
                   </span>

@@ -1,6 +1,12 @@
 
 import CategoryPage from "../components/CategoryPage";
 
+export const metadata = {
+  title: "Zbulime shkencore dhe lajmet më të fundit | Koloseum",
+  description: "Ndiqni zbulimet shkencore, kërkimet, studimet dhe risitë në fusha të ndryshme, me lajme që shpjegojnë ndikimin e tyre në shoqëri e shkencë.",
+  alternates: { canonical: "/shkence" },
+};
+
 export default function ShkencePage() {
   return (
     <CategoryPage

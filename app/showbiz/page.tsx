@@ -1,6 +1,12 @@
 
 import CategoryPage from "../components/CategoryPage";
 
+export const metadata = {
+  title: "Lajmet e fundit nga showbiz-i dhe personazhet | Koloseum",
+  description: "Ndiqni lajmet nga showbiz-i, personazhet e njohur, artistët, muzikën, televizionin dhe zhvillimet më të fundit nga bota e argëtimit.",
+  alternates: { canonical: "/showbiz" },
+};
+
 export default function ShowbizPage() {
   return (
     <CategoryPage

@@ -1,6 +1,12 @@
 
 import CategoryPage from "../components/CategoryPage";
 
+export const metadata = {
+  title: "Lajmet e fundit nga bota dhe ngjarjet globale | Koloseum",
+  description: "Informohuni për zhvillimet ndërkombëtare, politikën, ekonominë, diplomacinë dhe ngjarjet kryesore nga vende të ndryshme të botës çdo ditë.",
+  alternates: { canonical: "/bote" },
+};
+
 export default function BotePage() {
   return (
     <CategoryPage

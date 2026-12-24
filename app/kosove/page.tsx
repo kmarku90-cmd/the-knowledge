@@ -1,6 +1,12 @@
 
 import CategoryPage from "../components/CategoryPage";
 
+export const metadata = {
+  title: "Lajme nga Kosova dhe zhvillimet më të fundit | Koloseum",
+  description: "Lexoni lajmet nga Kosova, zhvillimet politike, ekonomike e sociale dhe ngjarjet kryesore me rëndësi për qytetarët dhe shqiptarët kudo.",
+  alternates: { canonical: "/kosove" },
+};
+
 export default function KosovePage() {
   return (
     <CategoryPage

@@ -1,6 +1,12 @@
 
 import CategoryPage from "../components/CategoryPage";
 
+export const metadata = {
+  title: "Lajme për edukimin, arsimin dhe zhvillimin | Koloseum",
+  description: "Ndiqni zhvillimet në edukim dhe arsim, shkollat, universitetet, politikat arsimore dhe mundësitë për të mësuar e zhvilluar aftësi të reja.",
+  alternates: { canonical: "/edukim" },
+};
+
 export default function EdukimPage() {
   return (
     <CategoryPage

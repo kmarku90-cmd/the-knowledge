@@ -1,6 +1,12 @@
 
 import CategoryPage from "../components/CategoryPage";
 
+export const metadata = {
+  title: "Histori, ngjarje dhe figura që lanë gjurmë | Koloseum",
+  description: "Zbuloni histori nga e kaluara, ngjarje historike, personazhe dhe dëshmi që ndihmojnë të kuptojmë më mirë Shqipërinë dhe botën ku jetojmë.",
+  alternates: { canonical: "/histori" },
+};
+
 export default function HistoriPage() {
   return (
     <CategoryPage

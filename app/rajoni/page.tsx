@@ -1,6 +1,12 @@
 
 import CategoryPage from "../components/CategoryPage";
 
+export const metadata = {
+  title: "Lajme nga rajoni dhe zhvillimet në Ballkan | Koloseum",
+  description: "Ndiqni zhvillimet në Ballkan dhe vendet fqinje, lajmet politike, ekonomike e sociale dhe ngjarjet rajonale me ndikim në marrëdhënie.",
+  alternates: { canonical: "/rajoni" },
+};
+
 export default function RajoniPage() {
   return (
     <CategoryPage

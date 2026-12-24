@@ -1,6 +1,12 @@
 
 import Link from "next/link";
 
+export const metadata = {
+  title: "Politika e Privatësisë dhe Mbrojtja e të Dhënave | Koloseum",
+  description: "Lexoni politikën e privatësisë së Koloseum dhe mësoni si mblidhen, përdoren dhe mbrohen të dhënat personale të vizitorëve të faqes.",
+  alternates: { canonical: "/privatesia" },
+};
+
 export default function Privacy() {
   return (
     <main className="min-h-screen bg-white px-6 py-12 text-neutral-900">
@@ -42,9 +48,12 @@ export default function Privacy() {
               <p className="mt-3">
                 Mund të mbledhim informacion që ju e jepni
                 vullnetarisht, si emri ose adresa juaj e email-it
-                kur na kontaktoni. Gjithashtu, mund të përpunohen
-                të dhëna teknike bazë përmes shërbimeve të hostimit
-                dhe mjeteve të analizës së faqes, nëse këto përdoren.
+                dhe përmbajtja e mesazhit kur na kontaktoni. Faqja ngarkon
+                Vercel Web Analytics dhe Vercel Speed Insights. Kur këto
+                shërbime janë aktive për faqen, ato përpunojnë të dhëna
+                teknike rreth vizitave dhe performancës, si faqja e hapur,
+                burimi i vizitës, lloji i pajisjes dhe shfletuesit, si dhe
+                matjet e performancës së faqes.
               </p>
             </section>
 
@@ -65,10 +74,14 @@ export default function Privacy() {
                 4. Cookies
               </h2>
               <p className="mt-3">
-                Faqja mund të përdorë cookies ose teknologji të
-                ngjashme për funksionimin e saj dhe, nëse aktivizohen,
-                për analizimin e trafikut. Ju mund të menaxhoni
-                cookies përmes cilësimeve të shfletuesit tuaj.
+                Vercel Web Analytics nuk përdor cookies të palëve të treta;
+                sipas dokumentacionit të Vercel, identifikimi për statistikat
+                e vizitorëve bazohet në një hash afatshkurtër të kërkesës.
+                Speed Insights përdor një identifikues pseudonim që ndryshon
+                çdo 24 orë për matjet e performancës. Tema e faqes ruhet në
+                hapësirën lokale të shfletuesit (localStorage), jo në cookie.
+                Mund të menaxhoni ose fshini të dhënat lokale përmes
+                cilësimeve të shfletuesit tuaj.
               </p>
             </section>
 
@@ -77,10 +90,30 @@ export default function Privacy() {
                 5. Shërbimet e palëve të treta
               </h2>
               <p className="mt-3">
-                Mund të përdorim shërbime të palëve të treta për
-                hostimin, analizimin ose funksione të tjera të faqes.
-                Këto shërbime mund të përpunojnë të dhëna sipas
-                politikave të tyre të privatësisë.
+                Faqja përdor shërbimet e Vercel për analitikën e vizitave dhe
+                matjen e performancës. Të dhënat e dërguara te Vercel
+                përpunohen sipas dokumentacionit dhe politikës së privatësisë
+                së Vercel. Lexoni
+                {" "}
+                <a
+                  href="https://vercel.com/docs/analytics/privacy-policy"
+                  className="underline"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  politikën e Vercel Web Analytics
+                </a>
+                {" "}dhe
+                {" "}
+                <a
+                  href="https://vercel.com/docs/speed-insights/privacy-policy"
+                  className="underline"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  politikën e Vercel Speed Insights
+                </a>
+                .
               </p>
             </section>
 

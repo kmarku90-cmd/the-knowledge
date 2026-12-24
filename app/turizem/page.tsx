@@ -1,6 +1,12 @@
 
 import CategoryPage from "../components/CategoryPage";
 
+export const metadata = {
+  title: "Lajme për turizmin dhe destinacionet turistike | Koloseum",
+  description: "Zbuloni lajme për turizmin, destinacionet, udhëtimet, atraksionet dhe zhvillimet që formësojnë përvojat turistike në Shqipëri dhe më gjerë.",
+  alternates: { canonical: "/turizem" },
+};
+
 export default function TurizemPage() {
   return (
     <CategoryPage
