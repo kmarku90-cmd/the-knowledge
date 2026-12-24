@@ -171,8 +171,8 @@ an article appears on the public site only after it is published.
 2. Open **Authors** and create or verify the author, if the article should
    have one.
 3. Open **Articles** and create a document. Enter a title, slug, category,
-   excerpt, body and publication date. Add an author and reading-time label
-   when appropriate.
+   excerpt, body and publication date. Add an author when appropriate. The
+   website estimates reading time from the article body.
 4. Check the generated slug before publishing. The public URL is
    `https://koloseum.net/<category-slug>/<article-slug>`. Do not change the
    slug of an established article unless you have first prepared a redirect
@@ -180,6 +180,9 @@ an article appears on the public site only after it is published.
 5. Add the main image and review the SEO fields (see below).
 6. Select **Publish**. After the webhook is configured, allow a short time for
    revalidation, then check the article URL, its category/listing and sitemap.
+
+Each category page automatically features its newest published article at the
+top. The remaining articles appear below it in publication-date order.
 
 ### Edit, unpublish or delete
 
@@ -230,10 +233,9 @@ For an article or category, open its **SEO** fields:
 
 - **Title** and **Description** override the generated metadata when filled.
 - **Image** supplies the social-sharing image.
-- **Canonical URL override (optional)** should normally be left blank. The
-  website automatically generates the canonical URL from the category and
-  article slugs (or the category path for category pages). Only enter a value
-  when a different canonical URL is intentionally required.
+- The website automatically generates the canonical URL from the category and
+  article slugs (or the category path for category pages). The optional
+  override is hidden in the Studio because it is only needed for exceptions.
 - **Hide from search engines** sets `noindex`; use it intentionally. It does
   not unpublish the document.
 

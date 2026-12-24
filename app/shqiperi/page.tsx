@@ -1,6 +1,6 @@
 
 import Link from "next/link";
-import SanityCategoryArticles from "../components/SanityCategoryArticles";
+import { getSanityArticlesInCategory } from "../sanity/queries";
 
 export const metadata = {
   title: "Lajme nga Shqipëria dhe zhvillimet e ditës | Koloseum",
@@ -67,7 +67,28 @@ const newestArticle = [...articles].sort((first, second) => {
   return toTimestamp(second.date) - toTimestamp(first.date);
 })[0] ?? featuredArticle;
 
-export default function ShqiperiPage() {
+function getArticleHref(article: {title: string; href?: string}) {
+  return article.href ?? "/lajme";
+}
+
+export default async function ShqiperiPage() {
+  const sanityArticles = await getSanityArticlesInCategory("shqiperi");
+  const publishedArticles = sanityArticles.map((article) => ({
+    category: article.categoryLabel,
+    date: new Intl.DateTimeFormat("sq-AL", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      timeZone: "UTC",
+    }).format(new Date(article.publishedAt)),
+    title: article.title,
+    description: article.description,
+    image: article.imageUrl ?? "",
+    href: `/${article.categorySlug}/${article.slug}`,
+  }));
+  const visibleArticles = publishedArticles.length > 0 ? publishedArticles : articles;
+  const leadArticle = publishedArticles[0] ?? newestArticle;
+
   return (
     <main className="min-h-screen bg-white text-[var(--foreground)]">
 
@@ -99,26 +120,28 @@ export default function ShqiperiPage() {
       <section className="mx-auto grid max-w-[1400px] gap-8 px-6 py-10 md:grid-cols-[1.5fr_1fr] md:px-10 md:py-14">
 
         <Link
-          href="/lajme"
+          href={getArticleHref(leadArticle)}
           className="group relative block min-h-[300px] overflow-hidden bg-gray-100 md:min-h-[500px]"
         >
           <div
-            className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-            style={{ backgroundImage: `url('${newestArticle.image}')` }}
+            className={`absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105 ${
+              leadArticle.image ? "" : "bg-gradient-to-br from-neutral-800 via-neutral-700 to-lime-900"
+            }`}
+            style={leadArticle.image ? { backgroundImage: `url('${leadArticle.image}')` } : undefined}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
 
           <div className="absolute bottom-0 left-0 p-6 text-white md:p-10">
             <span className="mb-4 inline-block bg-[#c8f169] px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-black">
-              {newestArticle.category}
+              Lajmi i fundit · {leadArticle.category}
             </span>
 
             <h2 className="max-w-2xl text-3xl font-bold leading-tight md:text-5xl">
-              {newestArticle.title}
+              {leadArticle.title}
             </h2>
 
             <p className="mt-4 max-w-xl text-sm leading-6 text-white/80">
-              {newestArticle.description}
+              {leadArticle.description}
             </p>
 
             <p className="mt-5 text-xs font-semibold uppercase tracking-wider">
@@ -133,8 +156,8 @@ export default function ShqiperiPage() {
               NË FOKUS
             </p>
 
-            {articles
-              .filter((article) => article.title !== newestArticle.title)
+            {visibleArticles
+              .filter((article) => article.title !== leadArticle.title)
               .slice(0, 2)
               .map((article, index) => (
               <article
@@ -145,7 +168,7 @@ export default function ShqiperiPage() {
                   {article.category}
                 </span>
 
-                <Link href="/lajme">
+                <Link href={getArticleHref(article)}>
                   <h3 className="mt-2 text-2xl font-bold leading-snug transition-colors hover:text-lime-700">
                     {article.title}
                   </h3>
@@ -181,11 +204,11 @@ export default function ShqiperiPage() {
         </div>
 
         <div className="grid gap-8 md:grid-cols-3">
-          {articles
-            .filter((article) => article.title !== newestArticle.title)
+          {visibleArticles
+            .filter((article) => article.title !== leadArticle.title)
             .map((article) => (
             <article key={article.title} className="group">
-              <Link href="/lajme" className="block overflow-hidden bg-gray-100">
+              <Link href={getArticleHref(article)} className="block overflow-hidden bg-gray-100">
                 <div
                   className="aspect-[4/3] bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
                   style={{ backgroundImage: `url('${article.image}')` }}
@@ -197,7 +220,7 @@ export default function ShqiperiPage() {
                   {article.category}
                 </p>
 
-                <Link href="/lajme">
+                <Link href={getArticleHref(article)}>
                   <h3 className="mt-3 text-xl font-bold leading-snug transition-colors group-hover:text-lime-700 md:text-2xl">
                     {article.title}
                   </h3>
@@ -254,7 +277,6 @@ export default function ShqiperiPage() {
         </div>
       </section>
 
-      <SanityCategoryArticles categorySlug="shqiperi" title="Shqipëri" />
     </main>
   );
 }

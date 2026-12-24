@@ -2,6 +2,7 @@ import type {PortableTextBlock} from '@portabletext/types'
 import {cacheLife, cacheTag} from 'next/cache'
 import groq from 'groq'
 import {sanityClient} from './client'
+import {calculateReadingTime} from './reading-time'
 
 export type SanityArticle = {
   _id: string
@@ -14,7 +15,7 @@ export type SanityArticle = {
   description: string
   body: PortableTextBlock[]
   publishedAt: string
-  readingTime?: string
+  readingTime: string
   imageUrl?: string
   seoImageUrl?: string
   seoTitle?: string
@@ -41,7 +42,6 @@ const articleFields = groq`{
   "description": excerpt,
   body,
   publishedAt,
-  readingTime,
   "imageUrl": coalesce(mainImage.asset->url, externalImageUrl),
   "seoTitle": seo.title,
   "seoDescription": seo.description,
@@ -51,12 +51,16 @@ const articleFields = groq`{
   "author": author->{name, "slug": slug.current}
 }`
 
+function withReadingTime<T extends {body: PortableTextBlock[]}>(article: T): T & {readingTime: string} {
+  return {...article, readingTime: calculateReadingTime(article.body)}
+}
+
 export async function getSanityArticle(categorySlug: string, slug: string) {
   'use cache'
   cacheLife('max')
   cacheTag('sanity-articles', `sanity-article:${categorySlug}/${slug}`)
 
-  return sanityClient.fetch<SanityArticle | null>(
+  const article = await sanityClient.fetch<Omit<SanityArticle, 'readingTime'> | null>(
     groq`*[
       _type == "article" &&
       slug.current == $slug &&
@@ -66,6 +70,7 @@ export async function getSanityArticle(categorySlug: string, slug: string) {
     {categorySlug, slug},
     {perspective: 'published'},
   )
+  return article ? withReadingTime(article) : null
 }
 
 export async function getPublishedSanityArticles() {
@@ -73,7 +78,7 @@ export async function getPublishedSanityArticles() {
   cacheLife('max')
   cacheTag('sanity-articles')
 
-  return sanityClient.fetch<SanityArticle[]>(
+  const articles = await sanityClient.fetch<Omit<SanityArticle, 'readingTime'>[]>(
     groq`*[
       _type == "article" &&
       defined(slug.current) &&
@@ -83,6 +88,7 @@ export async function getPublishedSanityArticles() {
     {},
     {perspective: 'published'},
   )
+  return articles.map(withReadingTime)
 }
 
 export async function getSanityArticlesInCategory(categorySlug: string) {
@@ -90,7 +96,7 @@ export async function getSanityArticlesInCategory(categorySlug: string) {
   cacheLife('max')
   cacheTag('sanity-articles', `sanity-category:${categorySlug}`)
 
-  return sanityClient.fetch<SanityArticle[]>(
+  const articles = await sanityClient.fetch<Omit<SanityArticle, 'readingTime'>[]>(
     groq`*[
       _type == "article" &&
       category->slug.current == $categorySlug &&
@@ -99,6 +105,7 @@ export async function getSanityArticlesInCategory(categorySlug: string) {
     {categorySlug},
     {perspective: 'published'},
   )
+  return articles.map(withReadingTime)
 }
 
 export async function getSanityHomePage() {
@@ -106,13 +113,13 @@ export async function getSanityHomePage() {
   cacheLife('max')
   cacheTag('sanity-homepage', 'sanity-articles')
 
-  return sanityClient.fetch<{
+  const homePage = await sanityClient.fetch<{
     latestNewsDescription?: string
     featuredImageUrl?: string
     featuredExcerpt?: string
-    featuredArticle?: SanityArticle
+    featuredArticle?: Omit<SanityArticle, 'readingTime'>
     featuredHeadline?: string
-    latestArticles?: SanityArticle[]
+    latestArticles?: Omit<SanityArticle, 'readingTime'>[]
     editorialTitle?: string
     editorialLinkLabel?: string
     editorialLinkUrl?: string
@@ -133,6 +140,12 @@ export async function getSanityHomePage() {
     {},
     {perspective: 'published'},
   )
+  if (!homePage) return null
+  return {
+    ...homePage,
+    featuredArticle: homePage.featuredArticle ? withReadingTime(homePage.featuredArticle) : undefined,
+    latestArticles: homePage.latestArticles?.map(withReadingTime),
+  }
 }
 
 export async function getPublishedSanityCategories() {
