@@ -108,9 +108,7 @@ export default async function Home() {
     getSanityArticlesInCategory("sport"),
     getPublishedSanityArticles(),
   ]);
-  const featuredArticle = politicsArticles[0];
-  const featuredSettings =
-    homePage?.featuredArticle?._id === featuredArticle?._id ? homePage : undefined;
+  const featuredArticle = homePage?.featuredArticle;
   const latestPublishedArticle = publishedArticles[0];
   const articles = publishedArticles
     .filter((article) => article._id !== featuredArticle?._id)
@@ -132,8 +130,7 @@ export default async function Home() {
             </Link>
           ) : (
             <p className="text-sm text-gray-600">
-              {homePage?.latestNewsDescription ??
-                "Zhvillimet më të fundit nga Shqipëria dhe bota."}
+              Zhvillimet më të fundit nga Shqipëria dhe bota.
             </p>
           )}
         </div>
@@ -153,11 +150,11 @@ export default async function Home() {
             </div>
 
             <h1 className="max-w-xl text-4xl font-bold leading-[1.12] tracking-tight md:text-5xl lg:text-6xl">
-              {featuredSettings?.featuredHeadline ?? featuredArticle.title}
+              {featuredArticle.title}
             </h1>
 
             <p className="mt-6 max-w-lg text-base leading-7 text-gray-600 md:text-lg">
-              {featuredSettings?.featuredExcerpt ?? featuredArticle.description}
+              {featuredArticle.description}
             </p>
 
             <Link
@@ -175,7 +172,7 @@ export default async function Home() {
             <div
               className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
               style={{
-                backgroundImage: `url('${featuredSettings?.featuredImageUrl ?? featuredArticle.imageUrl ?? ""}')`,
+                backgroundImage: `url('${featuredArticle.imageUrl ?? ""}')`,
               }}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
@@ -287,16 +284,15 @@ export default async function Home() {
               KOLOSEUM
             </p>
             <h2 className="max-w-2xl text-3xl font-bold leading-tight tracking-tight text-black md:text-4xl">
-              {homePage?.editorialTitle ??
-                "Njohuri që ju ndihmojnë të kuptoni botën."}
+              Njohuri që ju ndihmojnë të kuptoni botën.
             </h2>
           </div>
 
           <Link
-            href={homePage?.editorialLinkUrl ?? "/rreth-nesh"}
+            href="/rreth-nesh"
             className="w-fit border-b-2 border-black pb-2 text-sm font-bold transition-all hover:pr-2"
           >
-            {homePage?.editorialLinkLabel ?? "MËSONI MË SHUMË →"}
+            MËSONI MË SHUMË →
           </Link>
         </div>
       </section>

@@ -22,7 +22,6 @@ export type SanityArticle = {
   seoTitle?: string
   seoDescription?: string
   canonicalUrl?: string
-  noIndex: boolean
   author?: {name: string; slug: string}
 }
 
@@ -43,13 +42,12 @@ const articleFields = groq`{
   "description": excerpt,
   body,
   publishedAt,
-  "imageUrl": coalesce(mainImage.asset->url, externalImageUrl),
+  "imageUrl": mainImage.asset->url,
   "imageAlt": coalesce(mainImage.alt, title),
   "seoTitle": seo.title,
   "seoDescription": seo.description,
   "seoImageUrl": seo.image.asset->url,
   "canonicalUrl": seo.canonicalUrl,
-  "noIndex": seo.noIndex == true,
   "author": author->{name, "slug": slug.current}
 }`
 
@@ -116,27 +114,11 @@ export async function getSanityHomePage() {
   cacheTag('sanity-homepage', 'sanity-articles')
 
   const homePage = await sanityClient.fetch<{
-    latestNewsDescription?: string
-    featuredImageUrl?: string
-    featuredExcerpt?: string
     featuredArticle?: Omit<SanityArticle, 'readingTime'>
-    featuredHeadline?: string
-    latestArticles?: Omit<SanityArticle, 'readingTime'>[]
-    editorialTitle?: string
-    editorialLinkLabel?: string
-    editorialLinkUrl?: string
     seo?: {title?: string; description?: string}
   } | null>(
     groq`*[_type == "homePage" && _id == "homePage"][0]{
-      latestNewsDescription,
-      featuredHeadline,
-      featuredImageUrl,
-      featuredExcerpt,
       "featuredArticle": featuredArticle->${articleFields},
-      "latestArticles": array::compact(latestArticles[]->${articleFields}),
-      editorialTitle,
-      editorialLinkLabel,
-      editorialLinkUrl,
       "seo": {"title": seo.title, "description": seo.description}
     }`,
     {},
@@ -146,7 +128,6 @@ export async function getSanityHomePage() {
   return {
     ...homePage,
     featuredArticle: homePage.featuredArticle ? withReadingTime(homePage.featuredArticle) : undefined,
-    latestArticles: homePage.latestArticles?.map(withReadingTime),
   }
 }
 
@@ -156,17 +137,15 @@ export async function getPublishedSanityCategories() {
   cacheTag('sanity-categories', 'sanity-articles')
 
   return sanityClient.fetch<
-    {title: string; slug: string; updatedAt: string; noIndex: boolean}[]
+    {title: string; slug: string; updatedAt: string}[]
   >(
     groq`*[
       _type == "category" &&
-      defined(slug.current) &&
-      seo.noIndex != true
+      defined(slug.current)
     ] | order(order asc){
       title,
       "slug": slug.current,
-      "updatedAt": _updatedAt,
-      "noIndex": seo.noIndex == true
+      "updatedAt": _updatedAt
     }`,
     {},
     {perspective: 'published'},
@@ -183,12 +162,7 @@ export async function getSanityCategory(slug: string) {
     navigationTitle?: string
     slug: string
     description?: string
-    seo?: {
-      title?: string
-      description?: string
-      canonicalUrl?: string
-      noIndex: boolean
-    }
+    seo?: {title?: string; description?: string}
   } | null>(
     groq`*[_type == "category" && slug.current == $slug][0]{
       title,
@@ -197,9 +171,7 @@ export async function getSanityCategory(slug: string) {
       description,
       "seo": {
         "title": seo.title,
-        "description": seo.description,
-        "canonicalUrl": seo.canonicalUrl,
-        "noIndex": seo.noIndex == true
+        "description": seo.description
       }
     }`,
     {slug},

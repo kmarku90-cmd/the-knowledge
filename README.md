@@ -19,7 +19,7 @@ published slugs unchanged to preserve URLs.
 - Homepage headline, featured article, featured image URL, excerpt, latest
   article references, editorial link and homepage SEO fields.
 - Article and category SEO fields, including title, description, social image,
-  canonical URL and the `noIndex` option.
+  canonical URL.
 - Redirects for article paths that have been removed or intentionally changed.
 
 Existing site design and legacy editorial content remain in the website code.
@@ -200,7 +200,7 @@ top. The remaining articles appear below it in publication-date order.
 To create a redirect, open **Redirects** and set:
 
 - **Source:** the exact old path, starting with `/`, for example
-  `/teknologji/technology-changing-our-lives`.
+  `/politike/example-article`.
 - **Destination:** the internal path you choose (for example `/lajme`) or a
   full `https://` URL. Do not use a protocol-relative URL such as `//example`.
 - **Status:** permanent (HTTP 308) or temporary (HTTP 307).

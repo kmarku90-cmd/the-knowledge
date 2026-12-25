@@ -83,9 +83,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           },
         ]
       : []),
-    ...articles
-      .filter((article) => !article.noIndex)
-      .map((article) => ({
+    ...articles.map((article) => ({
         url: `${baseUrl}/${article.categorySlug}/${article.slug}`,
         lastModified: article._updatedAt || article.publishedAt,
       })),

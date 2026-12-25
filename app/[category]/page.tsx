@@ -209,8 +209,7 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
   return {
     title: `${category.seo?.title ?? fallback?.title ?? category.title} | Koloseum`,
     description: category.seo?.description ?? fallback?.description ?? category.description,
-    alternates: {canonical: category.seo?.canonicalUrl ?? `/${slug}`},
-    robots: category.seo?.noIndex ? {index: false, follow: true} : undefined,
+    alternates: {canonical: `/${slug}`},
   };
 }
 

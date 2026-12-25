@@ -50,34 +50,6 @@ const articles: SearchableArticle[] = [
     categorySlug: "politike",
     slug: "rama-konfirmon-kater-kryebashkiaket-e-gjirokastres-per-9-majin",
   },
-  {
-    title: "Si po ndryshon teknologjia mënyrën tonë të jetesës",
-    description: "Zhvillimet teknologjike dhe risitë dixhitale që po transformojnë jetën e përditshme.",
-    category: "Teknologji",
-    categorySlug: "teknologji",
-    slug: "technology-changing-our-lives",
-  },
-  {
-    title: "Rëndësia e të mësuarit gjatë gjithë jetës",
-    description: "Pse kureshtja dhe zhvillimi i vazhdueshëm i njohurive mbeten thelbësore.",
-    category: "Edukim",
-    categorySlug: "edukim",
-    slug: "importance-of-continuous-learning",
-  },
-  {
-    title: "Ekonomia dixhitale dhe e ardhmja e biznesit",
-    description: "Mundësitë, sfidat dhe zhvillimet që po transformojnë ekonominë dhe biznesin.",
-    category: "Ekonomi",
-    categorySlug: "ekonomi",
-    slug: "understanding-the-digital-economy",
-  },
-  {
-    title: "Idetë që po formësojnë të ardhmen",
-    description: "Zbulimet shkencore dhe idetë e reja që mund të ndikojnë në të ardhmen.",
-    category: "Shkencë",
-    categorySlug: "shkence",
-    slug: "ideas-shaping-tomorrow",
-  },
 ];
 
 function normalize(value: string) {

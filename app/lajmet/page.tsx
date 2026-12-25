@@ -1,47 +1,14 @@
 import Link from "next/link";
 
-const articles = [
-  {
-    slug: "technology-changing-our-lives",
-     category: "TEKNOLOGJI",
-  categorySlug: "teknologji",
-    date: "Dhjetor 2026",
-    title: "Si po ndryshon teknologjia mënyrën tonë të jetesës",
-    description:
-      "Zbuloni risitë dhe zhvillimet teknologjike që po formësojnë botën tonë të përditshme.",
-    read: "5 min lexim",
-  },
-  {
-    slug: "importance-of-continuous-learning",
-    category: "JETË DHE STIL",
-    categorySlug: "edukim",
-    date: "Dhjetor 2026",
-    title: "Rëndësia e të mësuarit gjatë gjithë jetës",
-    description:
-      "Pse kureshtja, njohuritë dhe të mësuarit e vazhdueshëm mbeten thelbësore në një botë që ndryshon.",
-    read: "4 min lexim",
-  },
-  {
-    slug: "understanding-the-digital-economy",
-    category: "EKONOMI",
-    categorySlug: "ekonomi",
-    date: "Dhjetor 2026",
-    title: "Të kuptojmë ekonominë dixhitale",
-    description:
-      "Njihuni me mundësitë, sfidat dhe idetë që po transformojnë biznesin modern.",
-    read: "6 min lexim",
-  },
-  {
-    slug: "ideas-shaping-tomorrow",
-    category: "SHKENCË",
-    categorySlug: "shkence",
-    date: "Dhjetor 2026",
-    title: "Idetë që po formësojnë të ardhmen",
-    description:
-      "Një vështrim mbi zbulimet shkencore dhe idetë e reja që mund të ndikojnë në të ardhmen tonë.",
-    read: "7 min lexim",
-  },
-];
+const articles: {
+  slug: string;
+  category: string;
+  categorySlug: string;
+  date: string;
+  title: string;
+  description: string;
+  read: string;
+}[] = [];
 
 export default function LajmetPage() {
   return (
