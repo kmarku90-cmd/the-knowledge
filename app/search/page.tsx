@@ -13,6 +13,8 @@ type SearchPageProps = {
   searchParams: Promise<{ q?: string | string[] }>;
 };
 
+export const instant = false;
+
 type SearchableArticle = {
   title: string;
   description: string;

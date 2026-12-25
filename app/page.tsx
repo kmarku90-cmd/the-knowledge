@@ -7,6 +7,8 @@ import {
   type SanityArticle,
 } from "./sanity/queries";
 
+export const instant = false;
+
 export async function generateMetadata(): Promise<Metadata> {
   const homePage = await getSanityHomePage();
 

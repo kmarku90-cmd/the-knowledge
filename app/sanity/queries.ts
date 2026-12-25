@@ -59,7 +59,7 @@ function withReadingTime<T extends {body: PortableTextBlock[]}>(article: T): T &
 
 export async function getSanityArticle(categorySlug: string, slug: string) {
   'use cache'
-  cacheLife('max')
+  cacheLife('minutes')
   cacheTag('sanity-articles', `sanity-article:${categorySlug}/${slug}`)
 
   const article = await sanityClient.fetch<Omit<SanityArticle, 'readingTime'> | null>(
@@ -77,7 +77,7 @@ export async function getSanityArticle(categorySlug: string, slug: string) {
 
 export async function getPublishedSanityArticles() {
   'use cache'
-  cacheLife('max')
+  cacheLife('minutes')
   cacheTag('sanity-articles')
 
   const articles = await sanityClient.fetch<Omit<SanityArticle, 'readingTime'>[]>(
@@ -95,7 +95,7 @@ export async function getPublishedSanityArticles() {
 
 export async function getSanityArticlesInCategory(categorySlug: string) {
   'use cache'
-  cacheLife('max')
+  cacheLife('minutes')
   cacheTag('sanity-articles', `sanity-category:${categorySlug}`)
 
   const articles = await sanityClient.fetch<Omit<SanityArticle, 'readingTime'>[]>(
@@ -112,7 +112,7 @@ export async function getSanityArticlesInCategory(categorySlug: string) {
 
 export async function getSanityHomePage() {
   'use cache'
-  cacheLife('max')
+  cacheLife('minutes')
   cacheTag('sanity-homepage', 'sanity-articles')
 
   const homePage = await sanityClient.fetch<{
@@ -152,7 +152,7 @@ export async function getSanityHomePage() {
 
 export async function getPublishedSanityCategories() {
   'use cache'
-  cacheLife('max')
+  cacheLife('minutes')
   cacheTag('sanity-categories', 'sanity-articles')
 
   return sanityClient.fetch<
@@ -175,7 +175,7 @@ export async function getPublishedSanityCategories() {
 
 export async function getSanityCategory(slug: string) {
   'use cache'
-  cacheLife('max')
+  cacheLife('minutes')
   cacheTag('sanity-categories', `sanity-category:${slug}`)
 
   return sanityClient.fetch<{

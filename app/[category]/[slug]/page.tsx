@@ -139,6 +139,8 @@ const articles = [
   },
 ];
 
+export const instant = false;
+
 export async function generateMetadata({
   params,
 }: {

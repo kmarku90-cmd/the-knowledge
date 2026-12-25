@@ -2,6 +2,8 @@ import type {Metadata} from "next";
 import Link from "next/link";
 import {getPublishedSanityArticles} from "../sanity/queries";
 
+export const instant = false;
+
 export const metadata: Metadata = {
   title: "Lajme të fundit nga Shqipëria dhe bota | Koloseum",
   description:
