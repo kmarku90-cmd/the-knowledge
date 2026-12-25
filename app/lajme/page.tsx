@@ -18,7 +18,13 @@ function formatDate(value: string) {
 }
 
 export default async function LajmePage() {
-  const articles = await getPublishedSanityArticles();
+  const articles = (await getPublishedSanityArticles()).sort((first, second) => {
+    const publishedAtOrder =
+      new Date(second.publishedAt).getTime() - new Date(first.publishedAt).getTime();
+
+    return publishedAtOrder ||
+      new Date(second._updatedAt).getTime() - new Date(first._updatedAt).getTime();
+  });
 
   return (
     <main className="min-h-screen bg-white text-neutral-950">

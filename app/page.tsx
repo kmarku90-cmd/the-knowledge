@@ -1,6 +1,11 @@
 import type {Metadata} from "next";
 import Link from "next/link";
-import {getSanityHomePage} from "./sanity/queries";
+import {
+  getPublishedSanityArticles,
+  getSanityArticlesInCategory,
+  getSanityHomePage,
+  type SanityArticle,
+} from "./sanity/queries";
 
 export async function generateMetadata(): Promise<Metadata> {
   const homePage = await getSanityHomePage();
@@ -25,22 +30,110 @@ function formatDate(value: string) {
   }).format(new Date(value));
 }
 
+function CategoryNewsRow({
+  title,
+  heading,
+  ctaCategory,
+  categorySlug,
+  articles,
+}: {
+  title: string;
+  heading: string;
+  ctaCategory: string;
+  categorySlug: string;
+  articles: SanityArticle[];
+}) {
+  const latestArticles = articles.slice(0, 3);
+
+  if (latestArticles.length === 0) return null;
+
+  return (
+    <section className="mx-auto max-w-[1400px] px-6 py-12 md:px-10">
+      <div className="mb-8 flex items-end justify-between border-b border-black/10 pb-5 dark:border-white/20">
+        <div>
+          <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-gray-500">
+            {title.toUpperCase()}
+          </p>
+          <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
+            Lajmet e fundit nga {heading}
+          </h2>
+        </div>
+        <Link
+          href={`/${categorySlug}`}
+          className="hidden text-sm font-bold transition-colors hover:text-lime-600 sm:block"
+        >
+          SHIKO LAJMET {ctaCategory} →
+        </Link>
+      </div>
+
+      <div className="grid gap-8 md:grid-cols-3">
+        {latestArticles.map((article) => (
+          <article key={article._id} className="group">
+            <Link
+              href={`/${article.categorySlug}/${article.slug}`}
+              className="block overflow-hidden bg-gray-100"
+            >
+              <div
+                className="aspect-[4/3] bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                style={{backgroundImage: `url('${article.imageUrl ?? ""}')`}}
+              />
+            </Link>
+            <div className="pt-5">
+              <div className="mb-3 flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-wider">
+                <span className="text-lime-700">{article.categoryLabel}</span>
+                <span className="text-gray-300">/</span>
+                <span className="text-gray-500">{formatDate(article.publishedAt)}</span>
+              </div>
+              <Link href={`/${article.categorySlug}/${article.slug}`}>
+                <h3 className="text-xl font-bold leading-snug transition-colors group-hover:text-lime-700 md:text-2xl">
+                  {article.title}
+                </h3>
+              </Link>
+              <p className="mt-3 text-sm leading-6 text-gray-600">{article.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export default async function Home() {
-  const homePage = await getSanityHomePage();
-  const featuredArticle = homePage?.featuredArticle;
-  const articles = homePage?.latestArticles ?? [];
+  const [homePage, politicsArticles, kosovoArticles, sportArticles, publishedArticles] = await Promise.all([
+    getSanityHomePage(),
+    getSanityArticlesInCategory("politike"),
+    getSanityArticlesInCategory("kosove"),
+    getSanityArticlesInCategory("sport"),
+    getPublishedSanityArticles(),
+  ]);
+  const featuredArticle = politicsArticles[0];
+  const featuredSettings =
+    homePage?.featuredArticle?._id === featuredArticle?._id ? homePage : undefined;
+  const latestPublishedArticle = publishedArticles[0];
+  const articles = publishedArticles
+    .filter((article) => article._id !== featuredArticle?._id)
+    .slice(0, 3);
 
   return (
     <main className="min-h-screen bg-white text-[var(--foreground)]">
       <section className="mx-auto max-w-[1400px] px-6 pt-7 md:px-10">
         <div className="flex flex-wrap items-center gap-3 border-b border-black/10 pb-5 dark:border-white/20">
-          <span className="lime-section bg-[#c8f169] px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider">
-            LAJMET E FUNDIT
+          <span className="bg-[#a94852] px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white">
+            LAJMI I FUNDIT
           </span>
-          <p className="text-sm text-gray-600">
-            {homePage?.latestNewsDescription ??
-              "Zhvillimet më të fundit nga Shqipëria dhe bota."}
-          </p>
+          {latestPublishedArticle ? (
+            <Link
+              href={`/${latestPublishedArticle.categorySlug}/${latestPublishedArticle.slug}`}
+              className="text-sm text-black transition-colors hover:text-neutral-700 dark:text-white dark:hover:text-neutral-300"
+            >
+              {latestPublishedArticle.title}
+            </Link>
+          ) : (
+            <p className="text-sm text-gray-600">
+              {homePage?.latestNewsDescription ??
+                "Zhvillimet më të fundit nga Shqipëria dhe bota."}
+            </p>
+          )}
         </div>
       </section>
 
@@ -58,11 +151,11 @@ export default async function Home() {
             </div>
 
             <h1 className="max-w-xl text-4xl font-bold leading-[1.12] tracking-tight md:text-5xl lg:text-6xl">
-              {homePage?.featuredHeadline ?? featuredArticle.title}
+              {featuredSettings?.featuredHeadline ?? featuredArticle.title}
             </h1>
 
             <p className="mt-6 max-w-lg text-base leading-7 text-gray-600 md:text-lg">
-              {homePage?.featuredExcerpt ?? featuredArticle.description}
+              {featuredSettings?.featuredExcerpt ?? featuredArticle.description}
             </p>
 
             <Link
@@ -80,7 +173,7 @@ export default async function Home() {
             <div
               className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
               style={{
-                backgroundImage: `url('${homePage?.featuredImageUrl ?? featuredArticle.imageUrl ?? ""}')`,
+                backgroundImage: `url('${featuredSettings?.featuredImageUrl ?? featuredArticle.imageUrl ?? ""}')`,
               }}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
@@ -162,6 +255,28 @@ export default async function Home() {
           TË GJITHË ARTIKUJT →
         </Link>
       </section>
+
+      <CategoryNewsRow
+        title="Politikë"
+        heading="Politika"
+        ctaCategory="POLITIKË"
+        categorySlug="politike"
+        articles={politicsArticles}
+      />
+      <CategoryNewsRow
+        title="Kosovë"
+        heading="Kosova"
+        ctaCategory="KOSOVA"
+        categorySlug="kosove"
+        articles={kosovoArticles}
+      />
+      <CategoryNewsRow
+        title="Sport"
+        heading="Sporti"
+        ctaCategory="SPORT"
+        categorySlug="sport"
+        articles={sportArticles}
+      />
 
       <section className="mx-auto max-w-[1400px] px-6 py-10 md:px-10">
         <div className="lime-section flex flex-col justify-between gap-8 bg-[#c8f169] p-8 md:flex-row md:items-center md:p-12">

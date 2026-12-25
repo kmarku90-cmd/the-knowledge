@@ -41,27 +41,53 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...existingCategories,
     ...categories.map((category) => category.slug),
   ]);
-  const legacyEditorialPath =
-    "/politike/rama-konfirmon-kater-kryebashkiaket-e-gjirokastres-per-9-majin";
+  const newestArticleByCategory = new Map<
+    string,
+    (typeof articles)[number]
+  >();
+
+  for (const article of articles) {
+    if (!newestArticleByCategory.has(article.categorySlug)) {
+      newestArticleByCategory.set(article.categorySlug, article);
+    }
+  }
+
+  const latestNewsArticle = articles[0];
+  const legacyArticleSlug =
+    "rama-konfirmon-kater-kryebashkiaket-e-gjirokastres-per-9-majin";
+  const hasLegacyArticle = articles.some(
+    (article) =>
+      article.categorySlug === "politike" && article.slug === legacyArticleSlug,
+  );
 
   return [
     ...staticPages.map((page) => ({
       url: `${baseUrl}${page}`,
-      lastModified: new Date(),
     })),
-    ...Array.from(categoryPaths, (category) => ({
-      url: `${baseUrl}/${category}`,
-      lastModified: new Date(),
-    })),
-    {
-      url: `${baseUrl}${legacyEditorialPath}`,
-      lastModified: new Date(),
-    },
+    ...Array.from(categoryPaths, (category) => {
+      const newestArticle =
+        category === "lajme" ? latestNewsArticle : newestArticleByCategory.get(category);
+
+      return {
+        url: `${baseUrl}/${category}`,
+        ...(newestArticle && {
+          lastModified: newestArticle._updatedAt || newestArticle.publishedAt,
+        }),
+      };
+    }),
+    ...(!hasLegacyArticle
+      ? [
+          {
+            url: `${baseUrl}/politike/${legacyArticleSlug}`,
+            lastModified: "2026-12-23",
+          },
+        ]
+      : []),
     ...articles
       .filter((article) => !article.noIndex)
       .map((article) => ({
         url: `${baseUrl}/${article.categorySlug}/${article.slug}`,
-        lastModified: new Date(article._updatedAt),
+        lastModified: article._updatedAt || article.publishedAt,
       })),
   ];
 }

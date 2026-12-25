@@ -86,7 +86,7 @@ export async function getPublishedSanityArticles() {
       defined(slug.current) &&
       defined(category->slug.current) &&
       (!defined(publishedAt) || dateTime(publishedAt) <= dateTime(now()))
-    ] | order(publishedAt desc)${articleFields}`,
+    ] | order(publishedAt desc, _updatedAt desc)${articleFields}`,
     {},
     {perspective: 'published'},
   )
@@ -103,7 +103,7 @@ export async function getSanityArticlesInCategory(categorySlug: string) {
       _type == "article" &&
       category->slug.current == $categorySlug &&
       (!defined(publishedAt) || dateTime(publishedAt) <= dateTime(now()))
-    ] | order(publishedAt desc)${articleFields}`,
+    ] | order(publishedAt desc, _updatedAt desc)${articleFields}`,
     {categorySlug},
     {perspective: 'published'},
   )

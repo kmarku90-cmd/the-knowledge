@@ -9,6 +9,25 @@ const cacheTags = [
   "sanity-redirects",
 ];
 
+const categoryPagePaths = [
+  "/aktualitet",
+  "/bote",
+  "/edukim",
+  "/ekonomi",
+  "/histori",
+  "/kosove",
+  "/kulture",
+  "/politike",
+  "/rajoni",
+  "/shendet",
+  "/shkence",
+  "/shqiperi",
+  "/showbiz",
+  "/sport",
+  "/teknologji",
+  "/turizem",
+];
+
 export async function POST(request: Request) {
   const secret = process.env.SANITY_REVALIDATE_SECRET;
 
@@ -46,6 +65,9 @@ export async function POST(request: Request) {
   revalidatePath("/sitemap.xml");
   revalidatePath("/[category]", "page");
   revalidatePath("/[category]/[slug]", "page");
+  for (const path of categoryPagePaths) {
+    revalidatePath(path);
+  }
 
   return NextResponse.json({revalidated: true});
 }
