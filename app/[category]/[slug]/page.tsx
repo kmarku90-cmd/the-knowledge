@@ -210,7 +210,7 @@ export default async function ArticlePage({
           ← Kthehu te {categoryLabel}
         </Link>
 
-        <header className="mt-12 border-b border-neutral-200 pb-8 md:mt-16 md:pb-10 dark:border-neutral-800">
+        <header className="mt-12 pb-8 md:mt-16 md:pb-10">
           <p className="text-xs font-semibold tracking-[0.25em] text-lime-700 dark:text-lime-400">
             {categoryLabel}
           </p>
@@ -239,7 +239,7 @@ export default async function ArticlePage({
 
         <div className="mt-12 space-y-12">
           {sanityArticle ? (
-            <div className="space-y-12">
+            <div className="space-y-5">
               <PortableText
                 value={sanityArticle.body}
                 components={{
@@ -261,7 +261,7 @@ export default async function ArticlePage({
                   },
                   block: {
                     h2: ({children}) => (
-                      <h2 className="text-2xl font-semibold tracking-tight text-neutral-950 dark:text-[#ededed]">
+                      <h2 className="mt-12 mb-0 text-2xl font-semibold tracking-tight text-neutral-950 dark:text-[#ededed]">
                         {children}
                       </h2>
                     ),
@@ -295,7 +295,7 @@ export default async function ArticlePage({
           )}
         </div>
 
-        <div className="mt-16 border-t border-neutral-200 pt-8 dark:border-neutral-800">
+        <div className="mt-16 pt-8">
           <Link
             href="/lajme"
             className="text-sm font-medium text-neutral-700 underline underline-offset-4 transition-colors hover:text-lime-700 dark:text-neutral-300 dark:hover:text-lime-400"
@@ -305,7 +305,7 @@ export default async function ArticlePage({
         </div>
 
         {relatedArticles.length > 0 && (
-          <section className="mt-20 border-t border-neutral-200 pt-10 dark:border-neutral-800">
+          <section className="mt-20 pt-10">
             <h2 className="text-xl font-bold tracking-tight text-neutral-950 dark:text-white">
               POSTIME TË NGJASHME
             </h2>

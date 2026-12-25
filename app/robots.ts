@@ -7,6 +7,9 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://koloseum.net/sitemap.xml",
+    sitemap: [
+      "https://koloseum.net/sitemap.xml",
+      "https://koloseum.net/sitemap-news.xml",
+    ],
   };
 }

@@ -3,9 +3,11 @@ import {Suspense} from "react";
 import Link from "next/link";
 import {notFound} from "next/navigation";
 import {
+  getPublishedSanityArticleLinks,
   getSanityArticlesInCategory,
   getSanityCategory,
 } from "../sanity/queries";
+import RandomArticleLinks from "../components/RandomArticleLinks";
 
 type Props = {params: Promise<{category: string}>};
 
@@ -83,7 +85,7 @@ const categoryMetadataFallbacks: Record<string, {title: string; description: str
       "Ndiqni lajmet sportive, rezultatet, garat, ekipet dhe sportistët shqiptarë e ndërkombëtarë, si dhe analizat për zhvillimet sportive.",
   },
   teknologji: {
-    title: "Lajmet e fundit nga teknologjia dhe inovacioni",
+    title: "Lajmet e fundit nga Teknologjia dhe inovacioni",
     description:
       "Zbuloni lajmet nga teknologjia, inteligjenca artificiale, inovacioni, pajisjet dhe risitë digjitale që po ndryshojnë jetën dhe punën tonë.",
   },
@@ -103,29 +105,29 @@ const categoryBottomContent: Record<
   }
 > = {
   aktualitet: {
-    title: "Më shumë nga aktualiteti",
+    title: "Më shumë nga Aktualiteti",
     sidebarTitle: "Çfarë po ndodh rreth nesh?",
     sidebarDescription: "Ngjarje, zhvillime dhe çështje me interes për publikun.",
   },
   bote: {
-    title: "Më shumë nga bota",
+    title: "Më shumë nga Bota",
     sidebarTitle: "Ndiqni zhvillimet që ndikojnë në botë.",
     sidebarDescription:
       "Lajme dhe analiza mbi ngjarjet ndërkombëtare, politikën dhe marrëdhëniet mes shteteve.",
   },
   edukim: {
-    title: "Më shumë nga edukimi",
+    title: "Më shumë nga Edukimi",
     sidebarTitle: "Edukimi ndërton të ardhmen.",
     sidebarDescription:
       "Informacion dhe zhvillime nga shkollat, universitetet, metodat e të mësuarit dhe bota akademike.",
   },
   ekonomi: {
-    title: "Më shumë nga ekonomia",
+    title: "Më shumë nga Ekonomia",
     sidebarTitle: "Kuptoni më mirë zhvillimet ekonomike.",
     sidebarDescription: "Informacion dhe analiza mbi ekonominë, biznesin dhe financat.",
   },
   histori: {
-    title: "Më shumë nga historia",
+    title: "Më shumë nga Historia",
     sidebarTitle: "Zbuloni historitë e së kaluarës.",
     sidebarDescription:
       "Fakte, dokumente dhe rrëfime historike nga Shqipëria dhe bota.",
@@ -137,31 +139,31 @@ const categoryBottomContent: Record<
       "Lajme dhe analiza mbi politikën, ekonominë dhe jetën shoqërore në Kosovë.",
   },
   kulture: {
-    title: "Më shumë nga kultura",
+    title: "Më shumë nga Kultura",
     sidebarTitle: "Zbuloni historitë që pasurojnë kulturën.",
     sidebarDescription:
       "Art, letërsi, muzikë dhe ide që formësojnë jetën kulturore.",
   },
   politike: {
-    title: "Më shumë nga politika",
+    title: "Më shumë nga Politika",
     sidebarTitle: "Kuptoni më mirë zhvillimet politike.",
     sidebarDescription:
       "Informacion, këndvështrime dhe analiza mbi politikën dhe institucionet.",
   },
   rajoni: {
-    title: "Më shumë nga rajoni",
+    title: "Më shumë nga Rajoni",
     sidebarTitle: "Rajoni dhe zhvillimet që na bashkojnë.",
     sidebarDescription:
       "Lajme dhe analiza nga vendet e Ballkanit Perëndimor dhe më gjerë.",
   },
   shendet: {
-    title: "Më shumë nga shëndeti",
+    title: "Më shumë nga Shëndeti",
     sidebarTitle: "Informacion për një jetë më të shëndetshme.",
     sidebarDescription:
       "Lajme dhe informacione mbi mjekësinë, shëndetin publik dhe mirëqenien.",
   },
   shkence: {
-    title: "Më shumë nga shkenca",
+    title: "Më shumë nga Shkenca",
     sidebarTitle: "Eksploroni botën përmes shkencës.",
     sidebarDescription:
       "Zbulime, kërkime dhe njohuri nga fusha të ndryshme shkencore.",
@@ -173,25 +175,25 @@ const categoryBottomContent: Record<
       "Informacion, këndvështrime dhe njohuri për Shqipërinë dhe botën.",
   },
   showbiz: {
-    title: "Më shumë nga showbiz",
+    title: "Më shumë nga Showbiz",
     sidebarTitle: "Gjithçka nga bota e argëtimit.",
     sidebarDescription:
       "Muzikë, televizion, personazhe dhe histori nga skena shqiptare dhe ndërkombëtare.",
   },
   sport: {
-    title: "Më shumë nga sporti",
+    title: "Më shumë nga Sporti",
     sidebarTitle: "Sporti që bashkon tifozët.",
     sidebarDescription:
       "Ndiqni garat, rezultatet dhe historitë më interesante nga bota e sportit.",
   },
   teknologji: {
-    title: "Më shumë nga teknologjia",
+    title: "Më shumë nga Teknologjia",
     sidebarTitle: "Zbuloni teknologjitë që po ndryshojnë botën.",
     sidebarDescription:
       "Informacion dhe analiza mbi inovacionin dhe zhvillimet dixhitale.",
   },
   turizem: {
-    title: "Më shumë nga turizmi",
+    title: "Më shumë nga Turizmi",
     sidebarTitle: "Zbuloni bukuritë e Shqipërisë dhe botës.",
     sidebarDescription:
       "Destinacione, udhëtime dhe histori nga bota e turizmit.",
@@ -233,9 +235,10 @@ function CategoryLoading() {
 
 async function SanityCategoryContent({params}: Props) {
   const {category: slug} = await params;
-  const [category, articles] = await Promise.all([
+  const [category, articles, publishedArticleLinks] = await Promise.all([
     getSanityCategory(slug),
     getSanityArticlesInCategory(slug),
+    getPublishedSanityArticleLinks(),
   ]);
 
   if (!category) notFound();
@@ -426,6 +429,15 @@ async function SanityCategoryContent({params}: Props) {
           </div>
         </section>
       )}
+
+      <Suspense fallback={null}>
+        <RandomArticleLinks
+          articles={publishedArticleLinks}
+          alreadyDisplayedIds={articles.map((article) => article._id)}
+          count={5}
+          gridColumnsClassName="sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5"
+        />
+      </Suspense>
     </main>
   );
 }

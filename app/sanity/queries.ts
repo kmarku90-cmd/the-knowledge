@@ -25,6 +25,11 @@ export type SanityArticle = {
   author?: {name: string; slug: string}
 }
 
+export type SanityArticleLink = Pick<
+  SanityArticle,
+  '_id' | 'title' | 'slug' | 'categoryLabel' | 'categorySlug' | 'publishedAt' | 'canonicalUrl'
+>
+
 export type SanityRedirect = {
   source: string
   destination: string
@@ -89,6 +94,47 @@ export async function getPublishedSanityArticles() {
     {perspective: 'published'},
   )
   return articles.map(withReadingTime)
+}
+
+export async function getPublishedSanityArticleLinks() {
+  'use cache'
+  cacheLife('minutes')
+  cacheTag('sanity-articles')
+
+  const articles = await sanityClient.fetch<SanityArticleLink[]>(
+    groq`*[
+      _type == "article" &&
+      defined(title) &&
+      defined(slug.current) &&
+      defined(category->slug.current) &&
+      defined(publishedAt) &&
+      dateTime(publishedAt) <= dateTime(now())
+    ] | order(publishedAt desc, _updatedAt desc) {
+      _id,
+      title,
+      "slug": slug.current,
+      "categoryLabel": coalesce(category->navigationTitle, category->title),
+      "categorySlug": category->slug.current,
+      publishedAt,
+      "canonicalUrl": seo.canonicalUrl
+    }`,
+    {},
+    {perspective: 'published'},
+  )
+
+  const validArticles = articles.filter(
+    article =>
+      article.slug.trim() === article.slug &&
+      article.categorySlug.trim() === article.categorySlug,
+  )
+
+  if (validArticles.length !== articles.length) {
+    console.warn(
+      `Excluded ${articles.length - validArticles.length} published Sanity article link(s) with surrounding whitespace in their slugs.`,
+    )
+  }
+
+  return validArticles
 }
 
 export async function getSanityArticlesInCategory(categorySlug: string) {

@@ -1,5 +1,7 @@
 import type {Metadata} from "next";
 import Link from "next/link";
+import {Suspense} from "react";
+import RandomArticleLinks from "./components/RandomArticleLinks";
 import {
   getPublishedSanityArticles,
   getSanityArticlesInCategory,
@@ -113,6 +115,16 @@ export default async function Home() {
   const articles = publishedArticles
     .filter((article) => article._id !== featuredArticle?._id)
     .slice(0, 3);
+  const alreadyDisplayedIds = [
+    ...(featuredArticle ? [featuredArticle._id] : []),
+    ...articles.map((article) => article._id),
+    ...politicsArticles.slice(0, 3).map((article) => article._id),
+    ...kosovoArticles.slice(0, 3).map((article) => article._id),
+    ...sportArticles.slice(0, 3).map((article) => article._id),
+  ];
+  const recommendationCandidates = publishedArticles.filter(
+    (article) => article._id !== featuredArticle?._id,
+  );
 
   return (
     <main className="min-h-screen bg-white text-[var(--foreground)]">
@@ -296,6 +308,15 @@ export default async function Home() {
           </Link>
         </div>
       </section>
+
+      <Suspense fallback={null}>
+        <RandomArticleLinks
+          articles={recommendationCandidates}
+          alreadyDisplayedIds={alreadyDisplayedIds}
+          count={9}
+          gridColumnsClassName="sm:grid-cols-2 lg:grid-cols-3"
+        />
+      </Suspense>
     </main>
   );
 }
