@@ -30,6 +30,11 @@ export type SanityArticleLink = Pick<
   '_id' | 'title' | 'slug' | 'categoryLabel' | 'categorySlug' | 'publishedAt' | 'canonicalUrl'
 >
 
+export type SanityLatestArticle = Pick<
+  SanityArticle,
+  '_id' | 'title' | 'slug' | 'categorySlug' | 'imageUrl' | 'imageAlt'
+>
+
 export type SanityRedirect = {
   source: string
   destination: string
@@ -135,6 +140,35 @@ export async function getPublishedSanityArticleLinks() {
   }
 
   return validArticles
+}
+
+export async function getLatestSanityArticles(
+  currentCategorySlug: string,
+  currentSlug: string,
+) {
+  'use cache'
+  cacheLife('minutes')
+  cacheTag('sanity-articles')
+
+  return sanityClient.fetch<SanityLatestArticle[]>(
+    groq`*[
+      _type == "article" &&
+      defined(title) &&
+      defined(slug.current) &&
+      defined(category->slug.current) &&
+      (category->slug.current != $currentCategorySlug || slug.current != $currentSlug) &&
+      (!defined(publishedAt) || dateTime(publishedAt) <= dateTime(now()))
+    ] | order(publishedAt desc, _updatedAt desc)[0...5] {
+      _id,
+      title,
+      "slug": slug.current,
+      "categorySlug": category->slug.current,
+      "imageUrl": mainImage.asset->url,
+      "imageAlt": coalesce(mainImage.alt, title)
+    }`,
+    {currentCategorySlug, currentSlug},
+    {perspective: 'published'},
+  )
 }
 
 export async function getSanityArticlesInCategory(categorySlug: string) {

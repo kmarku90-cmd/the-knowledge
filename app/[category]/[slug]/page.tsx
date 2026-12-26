@@ -1,8 +1,10 @@
 
 import Link from "next/link";
+import Image from "next/image";
 import { notFound, permanentRedirect, redirect as temporaryRedirect } from "next/navigation";
 import { PortableText } from "@portabletext/react";
 import {
+  getLatestSanityArticles,
   getSanityArticle,
   getSanityArticlesInCategory,
   getSanityRedirect,
@@ -162,11 +164,16 @@ export default async function ArticlePage({
   const articleImage =
     sanityArticle?.imageUrl ?? ("image" in article ? article.image : undefined);
   const articleImageAlt = sanityArticle?.imageAlt ?? article.title;
-  const relatedArticles = sanityArticle
-    ? (await getSanityArticlesInCategory(category))
-        .filter((item) => item.slug !== sanityArticle.slug)
-        .slice(0, 3)
-    : [];
+  const [relatedArticles, latestArticles] = await Promise.all([
+    sanityArticle
+      ? getSanityArticlesInCategory(category).then((categoryArticles) =>
+          categoryArticles
+            .filter((item) => item.slug !== sanityArticle.slug)
+            .slice(0, 3),
+        )
+      : Promise.resolve([]),
+    getLatestSanityArticles(category, slug),
+  ]);
   const articleUrl = sanityArticle?.canonicalUrl
     ? new URL(sanityArticle.canonicalUrl, "https://koloseum.net").toString()
     : `https://koloseum.net/${category}/${slug}`;
@@ -202,16 +209,16 @@ export default async function ArticlePage({
           __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
         }}
       />
-      <article className="mx-auto max-w-3xl px-5 pb-20 pt-8 md:px-6 md:pb-24 md:pt-8">
-        <Link
-          href={`/${category}`}
-          className="text-sm text-neutral-500 underline underline-offset-4 transition-colors hover:text-lime-700"
-        >
-          ← Kthehu te {categoryLabel}
-        </Link>
+      <article className="mx-auto grid max-w-[1400px] gap-y-6 pb-10 md:pb-12 lg:grid-cols-[minmax(0,4fr)_minmax(200px,1fr)] lg:gap-x-3 lg:px-6">
+        <header className="mx-auto w-full max-w-[56rem] px-5 pt-8 pb-4 md:px-6 md:pt-8 md:pb-6 lg:col-start-1 lg:row-start-1 lg:max-w-none">
+          <Link
+            href={`/${category}`}
+            className="text-sm text-neutral-500 underline underline-offset-4 transition-colors hover:text-lime-700"
+          >
+            ← Kthehu te {categoryLabel}
+          </Link>
 
-        <header className="mt-6 pb-4 md:mt-8 md:pb-6">
-          <h1 className="text-3xl font-semibold leading-[1.2] tracking-tight text-neutral-950 dark:text-[#ededed] md:text-6xl">
+          <h1 className="mt-6 text-[25px] font-semibold leading-[1.2] tracking-tight text-neutral-950 dark:text-[#ededed] md:mt-8 lg:text-[40px]">
             {article.title}
           </h1>
 
@@ -236,7 +243,7 @@ export default async function ArticlePage({
           )}
         </header>
 
-        <div className="mt-6 space-y-12">
+        <div className="mx-auto w-full max-w-[56rem] space-y-12 px-5 md:px-6 lg:col-start-1 lg:row-start-2 lg:max-w-none">
           {sanityArticle ? (
             <div className="space-y-5">
               <PortableText
@@ -292,8 +299,6 @@ export default async function ArticlePage({
               </section>
             ))
           )}
-        </div>
-
         <div className="mt-16 pt-8">
           <Link
             href="/lajme"
@@ -335,6 +340,39 @@ export default async function ArticlePage({
             </div>
           </section>
         )}
+        </div>
+        <aside className="mx-auto w-full max-w-3xl px-5 md:px-6 lg:col-start-2 lg:row-start-2 lg:mx-0 lg:max-w-none lg:px-0">
+          <section className="relative border-t border-neutral-300 pt-3 dark:border-white/20 before:absolute before:left-0 before:top-[-1px] before:h-0.5 before:w-20 before:bg-lime-600">
+            <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-neutral-950 dark:text-white">
+              Lajmet e fundit
+            </h2>
+            <ul className="space-y-4">
+              {latestArticles.map((latestArticle) => (
+                <li key={latestArticle._id}>
+                  <Link
+                    href={`/${latestArticle.categorySlug}/${latestArticle.slug}`}
+                    className="group grid grid-cols-[5.5rem_minmax(0,1fr)] items-start gap-3"
+                  >
+                    <span className="relative aspect-[7/4] overflow-hidden bg-neutral-100 dark:bg-neutral-800">
+                      {latestArticle.imageUrl && (
+                        <Image
+                          src={latestArticle.imageUrl}
+                          alt={latestArticle.imageAlt ?? latestArticle.title}
+                          fill
+                          sizes="88px"
+                          className="object-cover transition-transform duration-300 group-hover:scale-105"
+                        />
+                      )}
+                    </span>
+                    <span className="text-sm font-semibold leading-5 text-neutral-950 transition-colors group-hover:text-lime-700 dark:text-white dark:group-hover:text-lime-400">
+                      {latestArticle.title}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </aside>
       </article>
     </main>
   );
