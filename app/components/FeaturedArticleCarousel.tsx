@@ -17,6 +17,9 @@ export type FeaturedArticleSlide = Pick<
   | "imageUrl"
 > & {
   formattedDate: string;
+  relatedArticles: Array<
+    Pick<SanityArticle, "_id" | "title" | "slug" | "categorySlug">
+  >;
 };
 
 export default function FeaturedArticleCarousel({
@@ -118,7 +121,7 @@ export default function FeaturedArticleCarousel({
         key={article._id}
         aria-live="polite"
         aria-atomic="true"
-        className="flex flex-col justify-center"
+        className="flex flex-col justify-center md:justify-start"
       >
         <div className="mb-5 flex items-center gap-3">
           <span className="lime-section bg-[#c8f169] px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider">
@@ -129,7 +132,7 @@ export default function FeaturedArticleCarousel({
           </span>
         </div>
 
-        <h1 className="max-w-xl text-4xl font-bold leading-[1.12] tracking-tight md:text-5xl lg:text-6xl">
+        <h1 className="max-w-xl text-[30px] font-bold leading-[1.12] tracking-tight md:text-[35px] lg:text-[35px]">
           <Link
             href={`/${article.categorySlug}/${article.slug}`}
             className="transition-colors hover:text-lime-700 dark:hover:text-lime-400"
@@ -138,9 +141,32 @@ export default function FeaturedArticleCarousel({
           </Link>
         </h1>
 
-        <p className="mt-6 hidden max-w-lg text-base leading-7 text-gray-600 md:block md:text-lg">
+        <p className="mt-6 hidden max-w-lg text-base leading-6 text-gray-600 md:block">
           {article.description}
         </p>
+
+        {article.relatedArticles.length > 0 && (
+          <div className="mt-6 hidden md:block">
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.08em] text-gray-500">
+              POSTIME TË NGJASHME
+            </p>
+            <ul className="space-y-3">
+              {article.relatedArticles.map((relatedArticle) => (
+                <li
+                  key={relatedArticle._id}
+                  className="relative pl-5 before:absolute before:left-0 before:top-[0.55em] before:h-1.5 before:w-1.5 before:bg-[#a94852]"
+                >
+                  <Link
+                    href={`/${relatedArticle.categorySlug}/${relatedArticle.slug}`}
+                    className="block max-w-lg text-base font-bold leading-6 transition-colors hover:text-lime-700 dark:hover:text-lime-400"
+                  >
+                    {relatedArticle.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </section>
   );

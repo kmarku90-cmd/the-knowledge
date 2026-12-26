@@ -138,6 +138,19 @@ export default async function Home() {
       readingTime: article.readingTime,
       imageUrl: article.imageUrl,
       formattedDate: formatDate(article.publishedAt),
+      relatedArticles: publishedArticles
+        .filter(
+          (candidate) =>
+            candidate._id !== article._id &&
+            candidate.categorySlug === article.categorySlug,
+        )
+        .slice(0, 3)
+        .map((candidate) => ({
+          _id: candidate._id,
+          title: candidate.title,
+          slug: candidate.slug,
+          categorySlug: candidate.categorySlug,
+        })),
     }),
   );
   const articles = publishedArticles

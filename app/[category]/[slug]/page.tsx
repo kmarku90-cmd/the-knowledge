@@ -202,7 +202,7 @@ export default async function ArticlePage({
           __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
         }}
       />
-      <article className="mx-auto max-w-3xl px-5 pb-20 pt-10 md:px-6 md:pb-24 md:pt-24">
+      <article className="mx-auto max-w-3xl px-5 pb-20 pt-8 md:px-6 md:pb-24 md:pt-8">
         <Link
           href={`/${category}`}
           className="text-sm text-neutral-500 underline underline-offset-4 transition-colors hover:text-lime-700"
@@ -210,17 +210,16 @@ export default async function ArticlePage({
           ← Kthehu te {categoryLabel}
         </Link>
 
-        <header className="mt-12 pb-8 md:mt-16 md:pb-10">
-          <p className="text-xs font-semibold tracking-[0.25em] text-lime-700 dark:text-lime-400">
-            {categoryLabel}
-          </p>
-
-          <h1 className="mt-6 text-3xl font-semibold leading-[1.2] tracking-tight text-neutral-950 dark:text-[#ededed] md:text-6xl">
+        <header className="mt-6 pb-4 md:mt-8 md:pb-6">
+          <h1 className="text-3xl font-semibold leading-[1.2] tracking-tight text-neutral-950 dark:text-[#ededed] md:text-6xl">
             {article.title}
           </h1>
 
-          <p className="mt-8 text-sm text-neutral-500 dark:text-neutral-400">
-            {date} · {readingTime}
+          <p className="mt-4 flex flex-wrap items-center gap-2 text-sm text-neutral-500 dark:text-neutral-400">
+            <span className="font-semibold uppercase tracking-[0.12em] text-lime-700 dark:text-lime-400">
+              {categoryLabel}
+            </span>
+            <span>{date} · {readingTime}</span>
           </p>
 
           <p className="mt-7 text-lg leading-8 text-neutral-600 dark:text-neutral-300 md:mt-8 md:text-xl md:leading-relaxed">
@@ -237,7 +236,7 @@ export default async function ArticlePage({
           )}
         </header>
 
-        <div className="mt-12 space-y-12">
+        <div className="mt-6 space-y-12">
           {sanityArticle ? (
             <div className="space-y-5">
               <PortableText
