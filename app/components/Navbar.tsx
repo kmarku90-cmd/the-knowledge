@@ -130,7 +130,7 @@ export default function Navbar() {
   return (
     <>
       {/* MAIN HEADER */}
-      <header className="sticky top-0 z-50 md:static">
+      <header className="sticky top-0 z-50">
         {/* LOGO, DESKTOP SEARCH AND MAIN LINKS */}
        <div className="border-b border-[#526d7b] bg-[#607D8B]">
           <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-2 md:gap-6 md:px-6 md:py-2">
@@ -334,10 +334,9 @@ export default function Navbar() {
             </div>
           </div>
         )}
-      </header>
 
       {/* DESKTOP CATEGORY SLIDER */}
-      <div className="category-navigation sticky top-0 z-50 hidden border-b border-neutral-800 bg-neutral-950 md:block">
+      <div className="category-navigation hidden border-b border-neutral-800 bg-neutral-950 md:block">
         <div className="relative mx-auto max-w-6xl">
 
           {/* LEFT ARROW */}
@@ -388,6 +387,7 @@ export default function Navbar() {
           </button>
         </div>
       </div>
+      </header>
     </>
   );
 }

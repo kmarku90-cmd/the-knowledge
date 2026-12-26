@@ -1,6 +1,9 @@
 import type {Metadata} from "next";
 import Link from "next/link";
 import {Suspense} from "react";
+import FeaturedArticleCarousel, {
+  type FeaturedArticleSlide,
+} from "./components/FeaturedArticleCarousel";
 import RandomArticleLinks from "./components/RandomArticleLinks";
 import {
   getPublishedSanityArticles,
@@ -112,34 +115,65 @@ export default async function Home() {
   ]);
   const featuredArticle = homePage?.featuredArticle;
   const latestPublishedArticle = publishedArticles[0];
+  const featuredArticles = featuredArticle
+    ? [
+        featuredArticle,
+        ...publishedArticles
+          .filter((article) => article._id !== featuredArticle._id)
+          .slice(0, 9),
+      ]
+    : [];
+  const featuredArticleIds = new Set(
+    featuredArticles.map((article) => article._id),
+  );
+  const featuredSlides: FeaturedArticleSlide[] = featuredArticles.map(
+    (article) => ({
+      _id: article._id,
+      title: article.title,
+      slug: article.slug,
+      categoryLabel: article.categoryLabel,
+      categorySlug: article.categorySlug,
+      description: article.description,
+      publishedAt: article.publishedAt,
+      readingTime: article.readingTime,
+      imageUrl: article.imageUrl,
+      formattedDate: formatDate(article.publishedAt),
+    }),
+  );
   const articles = publishedArticles
-    .filter((article) => article._id !== featuredArticle?._id)
+    .filter((article) => !featuredArticleIds.has(article._id))
     .slice(0, 3);
   const alreadyDisplayedIds = [
-    ...(featuredArticle ? [featuredArticle._id] : []),
+    ...featuredArticleIds,
     ...articles.map((article) => article._id),
     ...politicsArticles.slice(0, 3).map((article) => article._id),
     ...kosovoArticles.slice(0, 3).map((article) => article._id),
     ...sportArticles.slice(0, 3).map((article) => article._id),
   ];
   const recommendationCandidates = publishedArticles.filter(
-    (article) => article._id !== featuredArticle?._id,
+    (article) => !featuredArticleIds.has(article._id),
   );
 
   return (
     <main className="min-h-screen bg-white text-[var(--foreground)]">
-      <section className="mx-auto max-w-[1400px] px-6 pt-7 md:px-10">
-        <div className="flex flex-wrap items-center gap-3 border-b border-black/10 pb-5 dark:border-white/20">
-          <span className="bg-[#a94852] px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white">
-            LAJMI I FUNDIT
+      <section className="mx-auto max-w-[1400px] px-6 pt-3 md:px-10">
+        <div className="flex items-center gap-3 overflow-hidden">
+          <span className="flex w-fit shrink-0 items-center gap-2 bg-[#a94852] px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white">
+            <span className="flash-news-dot" aria-hidden="true" />
+            <span>LAJMI I FUNDIT</span>
           </span>
           {latestPublishedArticle ? (
-            <Link
-              href={`/${latestPublishedArticle.categorySlug}/${latestPublishedArticle.slug}`}
-              className="text-sm text-black transition-colors hover:text-neutral-700 dark:text-white dark:hover:text-neutral-300"
-            >
-              {latestPublishedArticle.title}
-            </Link>
+            <div className="flash-news-ticker min-w-0 flex-1 overflow-hidden">
+              <Link
+                href={`/${latestPublishedArticle.categorySlug}/${latestPublishedArticle.slug}`}
+                className="flash-news-track block whitespace-nowrap text-sm text-black transition-colors hover:text-neutral-700 dark:text-white dark:hover:text-neutral-300"
+              >
+                <span>{latestPublishedArticle.title}</span>
+                <span className="flash-news-repeat" aria-hidden="true">
+                  {latestPublishedArticle.title}
+                </span>
+              </Link>
+            </div>
           ) : (
             <p className="text-sm text-gray-600">
               Zhvillimet më të fundit nga Shqipëria dhe bota.
@@ -148,48 +182,8 @@ export default async function Home() {
         </div>
       </section>
 
-      {featuredArticle && (
-        <section className="mx-auto grid max-w-[1400px] gap-10 px-6 py-10 md:grid-cols-2 md:px-10 md:py-14">
-          <div className="flex flex-col justify-center">
-            <div className="mb-5 flex items-center gap-3">
-              <span className="lime-section bg-[#c8f169] px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider">
-                {featuredArticle.categoryLabel}
-              </span>
-              <span className="text-xs text-gray-500">
-                {formatDate(featuredArticle.publishedAt)} ·{" "}
-                {featuredArticle.readingTime}
-              </span>
-            </div>
-
-            <h1 className="max-w-xl text-4xl font-bold leading-[1.12] tracking-tight md:text-5xl lg:text-6xl">
-              {featuredArticle.title}
-            </h1>
-
-            <p className="mt-6 max-w-lg text-base leading-7 text-gray-600 md:text-lg">
-              {featuredArticle.description}
-            </p>
-
-            <Link
-              href={`/${featuredArticle.categorySlug}/${featuredArticle.slug}`}
-              className="mt-8 inline-flex w-fit items-center gap-3 border-b-2 border-[#c8f169] pb-2 text-sm font-bold transition-all hover:gap-5"
-            >
-              LEXO ARTIKULLIN <span>→</span>
-            </Link>
-          </div>
-
-          <Link
-            href={`/${featuredArticle.categorySlug}/${featuredArticle.slug}`}
-            className="group relative min-h-[320px] overflow-hidden bg-gray-100 md:min-h-[440px]"
-          >
-            <div
-              className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-              style={{
-                backgroundImage: `url('${featuredArticle.imageUrl ?? ""}')`,
-              }}
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
-          </Link>
-        </section>
+      {featuredSlides.length > 0 && (
+        <FeaturedArticleCarousel articles={featuredSlides} />
       )}
 
       <section className="mx-auto max-w-[1400px] px-6 py-12 md:px-10">

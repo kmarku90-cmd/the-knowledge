@@ -111,6 +111,74 @@ header > div:first-child button[type="submit"] {
   color: #ffffff !important;
 }
 
+.flash-news-repeat {
+  display: inline;
+}
+
+.flash-news-dot {
+  position: relative;
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: #ffffff;
+}
+
+.flash-news-dot::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #ffffff;
+  content: "";
+  animation: flash-news-pulse 1.8s ease-out infinite;
+}
+
+@keyframes flash-news-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  70%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes flash-news {
+  0%,
+  12% {
+    transform: translateX(0);
+  }
+  88%,
+  100% {
+    transform: translateX(calc(-50% - 1.5rem));
+  }
+}
+
+.flash-news-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 3rem;
+  animation: flash-news 10s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flash-news-track {
+    animation: none;
+  }
+
+  .flash-news-dot::after {
+    animation: none;
+  }
+
+  .flash-news-repeat {
+    display: none;
+  }
+}
+
 /* Blue-grey top navigation */
 header > div:first-child {
   background-color: #607D8B !important;
