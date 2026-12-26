@@ -1,7 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import {useRef, useState, type MouseEvent, type PointerEvent} from "react";
+import {
+  useRef,
+  useState,
+  type MouseEvent,
+  type PointerEvent,
+  type TransitionEvent,
+} from "react";
 import type {SanityArticle} from "../sanity/queries";
 
 export type FeaturedArticleSlide = Pick<
@@ -28,38 +34,133 @@ export default function FeaturedArticleCarousel({
   articles: FeaturedArticleSlide[];
 }) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const swipeStartX = useRef<number | null>(null);
+  const dragStartX = useRef<number | null>(null);
+  const dragPointerId = useRef<number | null>(null);
+  const pendingIndex = useRef<number | null>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
   const suppressClickUntil = useRef(0);
   const article = articles[activeIndex] ?? articles[0];
 
   if (!article) return null;
 
-  function handlePointerDown(event: PointerEvent<HTMLAnchorElement>) {
-    if (event.pointerType !== "touch" || !event.isPrimary) return;
+  const previousArticle =
+    articles[(activeIndex - 1 + articles.length) % articles.length];
+  const nextArticle = articles[(activeIndex + 1) % articles.length];
 
-    swipeStartX.current = event.clientX;
+  function moveTrack(offset: number) {
+    const track = trackRef.current;
+    if (!track) return;
+
+    track.style.transition = "";
+    track.style.transform = `translate3d(calc(-33.333333% + ${offset}px), 0, 0)`;
+  }
+
+  function handlePointerDown(event: PointerEvent<HTMLAnchorElement>) {
+    const isSupportedPointer =
+      event.pointerType === "touch" ||
+      (event.pointerType === "mouse" && event.button === 0);
+
+    if (
+      pendingIndex.current !== null ||
+      articles.length < 2 ||
+      !event.isPrimary ||
+      !isSupportedPointer
+    ) {
+      return;
+    }
+
+    dragStartX.current = event.clientX;
+    dragPointerId.current = event.pointerId;
+    trackRef.current?.style.setProperty("transition", "none");
     event.currentTarget.setPointerCapture(event.pointerId);
   }
 
+  function handlePointerMove(event: PointerEvent<HTMLAnchorElement>) {
+    if (
+      dragPointerId.current !== event.pointerId ||
+      dragStartX.current === null
+    ) {
+      return;
+    }
+
+    const width = event.currentTarget.clientWidth;
+    const distance = event.clientX - dragStartX.current;
+    const offset = Math.max(-width, Math.min(width, distance));
+    const track = trackRef.current;
+
+    if (track) {
+      track.style.transform = `translate3d(calc(-33.333333% + ${offset}px), 0, 0)`;
+    }
+  }
+
   function handlePointerUp(event: PointerEvent<HTMLAnchorElement>) {
-    const startX = swipeStartX.current;
-    swipeStartX.current = null;
+    if (dragPointerId.current !== event.pointerId) return;
+
+    const startX = dragStartX.current;
+    dragStartX.current = null;
+    dragPointerId.current = null;
     if (startX === null) return;
 
     const distance = event.clientX - startX;
-    if (Math.abs(distance) < 40) return;
+    const width = event.currentTarget.clientWidth;
+
+    if (Math.abs(distance) < 40) {
+      moveTrack(0);
+      return;
+    }
 
     event.preventDefault();
-    suppressClickUntil.current = Date.now() + 500;
-    setActiveIndex((currentIndex) =>
+    suppressClickUntil.current = event.timeStamp + 500;
+    const nextIndex =
       distance < 0
-        ? (currentIndex + 1) % articles.length
-        : (currentIndex - 1 + articles.length) % articles.length,
-    );
+        ? (activeIndex + 1) % articles.length
+        : (activeIndex - 1 + articles.length) % articles.length;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      pendingIndex.current = null;
+      setActiveIndex(nextIndex);
+
+      const track = trackRef.current;
+      if (track) {
+        track.style.transition = "none";
+        track.style.transform = "translate3d(-33.333333%, 0, 0)";
+      }
+      return;
+    }
+
+    pendingIndex.current = nextIndex;
+    moveTrack(distance < 0 ? -width : width);
+  }
+
+  function handlePointerCancel(event: PointerEvent<HTMLAnchorElement>) {
+    if (dragPointerId.current !== event.pointerId) return;
+
+    dragStartX.current = null;
+    dragPointerId.current = null;
+    moveTrack(0);
+  }
+
+  function handleTrackTransitionEnd(event: TransitionEvent<HTMLDivElement>) {
+    if (
+      event.target !== event.currentTarget ||
+      event.propertyName !== "transform"
+    ) {
+      return;
+    }
+
+    const nextIndex = pendingIndex.current;
+    pendingIndex.current = null;
+    if (nextIndex !== null) setActiveIndex(nextIndex);
+
+    const track = trackRef.current;
+    if (track) {
+      track.style.transition = "none";
+      track.style.transform = "translate3d(-33.333333%, 0, 0)";
+    }
   }
 
   function handleImageClickCapture(event: MouseEvent<HTMLAnchorElement>) {
-    if (Date.now() >= suppressClickUntil.current) return;
+    if (event.timeStamp >= suppressClickUntil.current) return;
 
     event.preventDefault();
     event.stopPropagation();
@@ -72,21 +173,34 @@ export default function FeaturedArticleCarousel({
         <Link
           href={`/${article.categorySlug}/${article.slug}`}
           aria-label={`Hap lajmin: ${article.title}`}
-          className="absolute inset-0 touch-pan-y"
+          draggable={false}
+          className={`absolute inset-0 overflow-hidden touch-pan-y ${
+            articles.length > 1 ? "cursor-grab active:cursor-grabbing" : ""
+          }`}
           onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
-          onPointerCancel={() => {
-            swipeStartX.current = null;
-          }}
+          onPointerCancel={handlePointerCancel}
           onClickCapture={handleImageClickCapture}
         >
           <div
-            className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-            style={{
-              backgroundImage: `url('${article.imageUrl ?? ""}')`,
-            }}
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
+            ref={trackRef}
+            className="flex h-full w-[300%] transition-transform duration-300 ease-out motion-reduce:transition-none"
+            style={{transform: "translate3d(-33.333333%, 0, 0)"}}
+            onTransitionEnd={handleTrackTransitionEnd}
+          >
+            {[previousArticle, article, nextArticle].map((slide, index) => (
+              <div
+                key={`${index}-${slide._id}`}
+                aria-hidden="true"
+                className="h-full w-1/3 flex-none bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                style={{
+                  backgroundImage: `url('${slide.imageUrl ?? ""}')`,
+                }}
+              />
+            ))}
+          </div>
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
         </Link>
 
         {articles.length > 1 && (
