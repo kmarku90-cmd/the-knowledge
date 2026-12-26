@@ -67,7 +67,7 @@ export default function FeaturedArticleCarousel({
   }
 
   return (
-    <section className="mx-auto grid max-w-[1400px] gap-2 px-6 pt-2 pb-10 md:grid-cols-2 md:gap-10 md:px-10 md:pt-3 md:pb-14">
+    <section className="mx-auto grid max-w-[1400px] gap-2 px-6 pt-2 pb-8 md:grid-cols-2 md:gap-10 md:px-10 md:pt-3 md:pb-10">
       <div className="group relative min-h-[320px] overflow-hidden bg-gray-100 md:min-h-[440px]">
         <Link
           href={`/${article.categorySlug}/${article.slug}`}
@@ -154,7 +154,7 @@ export default function FeaturedArticleCarousel({
               {article.relatedArticles.map((relatedArticle) => (
                 <li
                   key={relatedArticle._id}
-                  className="relative pl-5 before:absolute before:left-0 before:top-[0.55em] before:h-1.5 before:w-1.5 before:bg-[#a94852]"
+                  className="relative pl-5 before:absolute before:left-0 before:top-[0.55em] before:h-1.5 before:w-1.5 before:bg-lime-600"
                 >
                   <Link
                     href={`/${relatedArticle.categorySlug}/${relatedArticle.slug}`}

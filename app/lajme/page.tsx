@@ -87,18 +87,9 @@ export default async function LajmePage() {
                     {article.description}
                   </p>
 
-                  <div className="mt-6 flex items-center justify-between">
-                    <span className="text-xs text-neutral-400">
-                      {article.readingTime}
-                    </span>
-
-                    <Link
-                      href={`/${article.categorySlug}/${article.slug}`}
-                      className="text-sm font-medium underline underline-offset-4"
-                    >
-                      Lexo artikullin →
-                    </Link>
-                  </div>
+                  <p className="mt-6 text-xs text-neutral-400">
+                    {article.readingTime}
+                  </p>
                 </div>
               </article>
             ))}

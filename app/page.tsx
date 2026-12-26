@@ -38,13 +38,11 @@ function formatDate(value: string) {
 }
 
 function CategoryNewsRow({
-  title,
   heading,
   ctaCategory,
   categorySlug,
   articles,
 }: {
-  title: string;
   heading: string;
   ctaCategory: string;
   categorySlug: string;
@@ -55,13 +53,10 @@ function CategoryNewsRow({
   if (latestArticles.length === 0) return null;
 
   return (
-    <section className="mx-auto max-w-[1400px] px-6 py-12 md:px-10">
-      <div className="mb-8 flex items-end justify-between border-b border-black/10 pb-5 dark:border-white/20">
+    <section className="mx-auto max-w-[1400px] px-6 py-8 md:px-10">
+      <div className="mb-4 flex items-end justify-between border-b border-black/10 pb-2 dark:border-white/20">
         <div>
-          <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-gray-500">
-            {title.toUpperCase()}
-          </p>
-          <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
+          <h2 className="text-2xl font-bold tracking-tight md:text-3xl">
             Lajmet e fundit nga {heading}
           </h2>
         </div>
@@ -85,18 +80,21 @@ function CategoryNewsRow({
                 style={{backgroundImage: `url('${article.imageUrl ?? ""}')`}}
               />
             </Link>
-            <div className="pt-5">
-              <div className="mb-3 flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-wider">
+            <div className="pt-4">
+              <div className="mb-2 flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-wider">
                 <span className="text-lime-700">{article.categoryLabel}</span>
                 <span className="text-gray-300">/</span>
                 <span className="text-gray-500">{formatDate(article.publishedAt)}</span>
+                <span className="text-gray-300">·</span>
+                <span className="normal-case font-normal tracking-normal text-gray-500">
+                  {article.readingTime}
+                </span>
               </div>
               <Link href={`/${article.categorySlug}/${article.slug}`}>
-                <h3 className="text-xl font-bold leading-snug transition-colors group-hover:text-lime-700 md:text-2xl">
+                <h3 className="text-base font-bold leading-snug transition-colors group-hover:text-lime-700 md:text-lg">
                   {article.title}
                 </h3>
               </Link>
-              <p className="mt-3 text-sm leading-6 text-gray-600">{article.description}</p>
             </div>
           </article>
         ))}
@@ -199,14 +197,11 @@ export default async function Home() {
         <FeaturedArticleCarousel articles={featuredSlides} />
       )}
 
-      <section className="mx-auto max-w-[1400px] px-6 py-12 md:px-10">
-        <div className="mb-8 flex items-end justify-between border-b border-black/10 pb-5 dark:border-white/20">
+      <section className="mx-auto max-w-[1400px] px-6 py-8 md:px-10">
+        <div className="mb-4 flex items-end justify-between border-b border-black/10 pb-2 dark:border-white/20">
           <div>
-            <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-gray-500">
-              QËNDRONI TË INFORMUAR
-            </p>
-            <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
-              Artikujt e fundit
+            <h2 className="text-2xl font-bold tracking-tight md:text-3xl">
+              Lajmet e fundit
             </h2>
           </div>
 
@@ -214,7 +209,7 @@ export default async function Home() {
             href="/lajme"
             className="hidden text-sm font-bold transition-colors hover:text-lime-600 sm:block"
           >
-            TË GJITHË ARTIKUJT →
+            TË GJITHA LAJMET →
           </Link>
         </div>
 
@@ -231,36 +226,24 @@ export default async function Home() {
                 />
               </Link>
 
-              <div className="pt-5">
-                <div className="mb-3 flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-wider">
+              <div className="pt-4">
+                <div className="mb-2 flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-wider">
                   <span className="text-lime-700">{article.categoryLabel}</span>
                   <span className="text-gray-300">/</span>
                   <span className="text-gray-500">
                     {formatDate(article.publishedAt)}
                   </span>
+                  <span className="text-gray-300">·</span>
+                  <span className="normal-case font-normal tracking-normal text-gray-500">
+                    {article.readingTime}
+                  </span>
                 </div>
 
                 <Link href={`/${article.categorySlug}/${article.slug}`}>
-                  <h3 className="text-xl font-bold leading-snug transition-colors group-hover:text-lime-700 md:text-2xl">
+                  <h3 className="text-base font-bold leading-snug transition-colors group-hover:text-lime-700 md:text-lg">
                     {article.title}
                   </h3>
                 </Link>
-
-                <p className="mt-3 text-sm leading-6 text-gray-600">
-                  {article.description}
-                </p>
-
-                <div className="mt-5 flex items-center justify-between border-t border-black/10 pt-4 dark:border-white/20">
-                  <span className="text-xs text-gray-500">
-                    {article.readingTime}
-                  </span>
-                  <Link
-                    href={`/${article.categorySlug}/${article.slug}`}
-                    className="text-sm font-bold hover:text-lime-700"
-                  >
-                    Lexo më shumë →
-                  </Link>
-                </div>
               </div>
             </article>
           ))}
@@ -270,26 +253,23 @@ export default async function Home() {
           href="/lajme"
           className="mt-8 inline-block text-sm font-bold sm:hidden"
         >
-          TË GJITHË ARTIKUJT →
+          TË GJITHA LAJMET →
         </Link>
       </section>
 
       <CategoryNewsRow
-        title="Politikë"
         heading="Politika"
         ctaCategory="POLITIKË"
         categorySlug="politike"
         articles={politicsArticles}
       />
       <CategoryNewsRow
-        title="Kosovë"
         heading="Kosova"
         ctaCategory="KOSOVA"
         categorySlug="kosove"
         articles={kosovoArticles}
       />
       <CategoryNewsRow
-        title="Sport"
         heading="Sporti"
         ctaCategory="SPORT"
         categorySlug="sport"

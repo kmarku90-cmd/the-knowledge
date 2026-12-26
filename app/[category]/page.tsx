@@ -1,8 +1,10 @@
 import type {Metadata} from "next";
 import {Suspense} from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {notFound} from "next/navigation";
 import {
+  getLatestSanityArticles,
   getPublishedSanityArticleLinks,
   getSanityArticlesInCategory,
   getSanityCategory,
@@ -10,6 +12,15 @@ import {
 import RandomArticleLinks from "../components/RandomArticleLinks";
 
 type Props = {params: Promise<{category: string}>};
+
+function formatDate(value: string) {
+  return new Intl.DateTimeFormat("sq-AL", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(value));
+}
 
 export const instant = false;
 
@@ -96,108 +107,23 @@ const categoryMetadataFallbacks: Record<string, {title: string; description: str
   },
 };
 
-const categoryBottomContent: Record<
-  string,
-  {
-    title: string;
-    sidebarTitle: string;
-    sidebarDescription: string;
-  }
-> = {
-  aktualitet: {
-    title: "Më shumë nga Aktualiteti",
-    sidebarTitle: "Çfarë po ndodh rreth nesh?",
-    sidebarDescription: "Ngjarje, zhvillime dhe çështje me interes për publikun.",
-  },
-  bote: {
-    title: "Më shumë nga Bota",
-    sidebarTitle: "Ndiqni zhvillimet që ndikojnë në botë.",
-    sidebarDescription:
-      "Lajme dhe analiza mbi ngjarjet ndërkombëtare, politikën dhe marrëdhëniet mes shteteve.",
-  },
-  edukim: {
-    title: "Më shumë nga Edukimi",
-    sidebarTitle: "Edukimi ndërton të ardhmen.",
-    sidebarDescription:
-      "Informacion dhe zhvillime nga shkollat, universitetet, metodat e të mësuarit dhe bota akademike.",
-  },
-  ekonomi: {
-    title: "Më shumë nga Ekonomia",
-    sidebarTitle: "Kuptoni më mirë zhvillimet ekonomike.",
-    sidebarDescription: "Informacion dhe analiza mbi ekonominë, biznesin dhe financat.",
-  },
-  histori: {
-    title: "Më shumë nga Historia",
-    sidebarTitle: "Zbuloni historitë e së kaluarës.",
-    sidebarDescription:
-      "Fakte, dokumente dhe rrëfime historike nga Shqipëria dhe bota.",
-  },
-  kosove: {
-    title: "Më shumë nga Kosova",
-    sidebarTitle: "Ndiqni zhvillimet në Kosovë.",
-    sidebarDescription:
-      "Lajme dhe analiza mbi politikën, ekonominë dhe jetën shoqërore në Kosovë.",
-  },
-  kulture: {
-    title: "Më shumë nga Kultura",
-    sidebarTitle: "Zbuloni historitë që pasurojnë kulturën.",
-    sidebarDescription:
-      "Art, letërsi, muzikë dhe ide që formësojnë jetën kulturore.",
-  },
-  politike: {
-    title: "Më shumë nga Politika",
-    sidebarTitle: "Kuptoni më mirë zhvillimet politike.",
-    sidebarDescription:
-      "Informacion, këndvështrime dhe analiza mbi politikën dhe institucionet.",
-  },
-  rajoni: {
-    title: "Më shumë nga Rajoni",
-    sidebarTitle: "Rajoni dhe zhvillimet që na bashkojnë.",
-    sidebarDescription:
-      "Lajme dhe analiza nga vendet e Ballkanit Perëndimor dhe më gjerë.",
-  },
-  shendet: {
-    title: "Më shumë nga Shëndeti",
-    sidebarTitle: "Informacion për një jetë më të shëndetshme.",
-    sidebarDescription:
-      "Lajme dhe informacione mbi mjekësinë, shëndetin publik dhe mirëqenien.",
-  },
-  shkence: {
-    title: "Më shumë nga Shkenca",
-    sidebarTitle: "Eksploroni botën përmes shkencës.",
-    sidebarDescription:
-      "Zbulime, kërkime dhe njohuri nga fusha të ndryshme shkencore.",
-  },
-  shqiperi: {
-    title: "Më shumë nga Shqipëria",
-    sidebarTitle: "Kuptoni më mirë zhvillimet që ju rrethojnë.",
-    sidebarDescription:
-      "Informacion, këndvështrime dhe njohuri për Shqipërinë dhe botën.",
-  },
-  showbiz: {
-    title: "Më shumë nga Showbiz",
-    sidebarTitle: "Gjithçka nga bota e argëtimit.",
-    sidebarDescription:
-      "Muzikë, televizion, personazhe dhe histori nga skena shqiptare dhe ndërkombëtare.",
-  },
-  sport: {
-    title: "Më shumë nga Sporti",
-    sidebarTitle: "Sporti që bashkon tifozët.",
-    sidebarDescription:
-      "Ndiqni garat, rezultatet dhe historitë më interesante nga bota e sportit.",
-  },
-  teknologji: {
-    title: "Më shumë nga Teknologjia",
-    sidebarTitle: "Zbuloni teknologjitë që po ndryshojnë botën.",
-    sidebarDescription:
-      "Informacion dhe analiza mbi inovacionin dhe zhvillimet dixhitale.",
-  },
-  turizem: {
-    title: "Më shumë nga Turizmi",
-    sidebarTitle: "Zbuloni bukuritë e Shqipërisë dhe botës.",
-    sidebarDescription:
-      "Destinacione, udhëtime dhe histori nga bota e turizmit.",
-  },
+const categoryBottomContent: Record<string, {title: string}> = {
+  aktualitet: {title: "Më shumë nga Aktualiteti"},
+  bote: {title: "Më shumë nga Bota"},
+  edukim: {title: "Më shumë nga Edukimi"},
+  ekonomi: {title: "Më shumë nga Ekonomia"},
+  histori: {title: "Më shumë nga Historia"},
+  kosove: {title: "Më shumë nga Kosova"},
+  kulture: {title: "Më shumë nga Kultura"},
+  politike: {title: "Më shumë nga Politika"},
+  rajoni: {title: "Më shumë nga Rajoni"},
+  shendet: {title: "Më shumë nga Shëndeti"},
+  shkence: {title: "Më shumë nga Shkenca"},
+  shqiperi: {title: "Më shumë nga Shqipëria"},
+  showbiz: {title: "Më shumë nga Showbiz"},
+  sport: {title: "Më shumë nga Sporti"},
+  teknologji: {title: "Më shumë nga Teknologjia"},
+  turizem: {title: "Më shumë nga Turizmi"},
 };
 
 export async function generateMetadata({params}: Props): Promise<Metadata> {
@@ -235,26 +161,30 @@ function CategoryLoading() {
 
 async function SanityCategoryContent({params}: Props) {
   const {category: slug} = await params;
-  const [category, articles, publishedArticleLinks] = await Promise.all([
+  const [category, articles, publishedArticleLinks, latestArticles] = await Promise.all([
     getSanityCategory(slug),
     getSanityArticlesInCategory(slug),
     getPublishedSanityArticleLinks(),
+    getLatestSanityArticles(slug),
   ]);
 
   if (!category) notFound();
 
   const featuredArticle = articles[0];
   const remainingArticles = articles.slice(1);
-  const focusArticles = articles.slice(1, 3);
+  const focusArticles = articles.slice(1, 6);
   const categoryTitle = (category.navigationTitle ?? category.title)
     .toLocaleLowerCase("sq-AL")
     .replace(/^./u, (character) => character.toLocaleUpperCase("sq-AL"));
   const bottomContent = categoryBottomContent[slug];
+  const latestNewsTitle =
+    bottomContent?.title.replace(/^Më shumë nga /u, "Lajmet e fundit nga ") ??
+    `Lajmet e fundit nga ${categoryTitle}`;
 
   return (
     <main className="min-h-screen bg-[var(--background)] text-[var(--foreground)]">
-      <section className="mx-auto max-w-[1400px] px-6 pt-10 md:px-10 md:pt-14">
-        <div className="border-b-2 border-black pb-6 dark:border-white">
+      <section className="mx-auto max-w-[1400px] px-6 pt-6 md:px-10 md:pt-8">
+        <div className="border-b-2 border-black pb-3 dark:border-white">
           <nav
             aria-label="Breadcrumb"
             className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-lime-700"
@@ -269,22 +199,17 @@ async function SanityCategoryContent({params}: Props) {
               <li aria-current="page">{categoryTitle}</li>
             </ol>
           </nav>
-          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-            <h1 className="text-5xl font-bold tracking-tight md:text-7xl">
+          <div>
+            <h1 className="text-4xl font-bold tracking-tight md:text-5xl">
               {categoryTitle}
               <span className="text-lime-600">.</span>
             </h1>
-            {category.description && (
-              <p className="max-w-md text-sm leading-6 text-gray-600 md:text-right">
-                {category.description}
-              </p>
-            )}
           </div>
         </div>
       </section>
 
       {featuredArticle && (
-        <section className="mx-auto grid max-w-[1400px] gap-8 px-6 py-10 md:grid-cols-[1.5fr_1fr] md:px-10 md:py-14">
+        <section className="mx-auto grid max-w-[1400px] gap-8 px-6 pt-4 pb-6 md:grid-cols-[1.5fr_1fr] md:px-10 md:pt-6 md:pb-8">
           <Link
             href={`/${featuredArticle.categorySlug}/${featuredArticle.slug}`}
             className="group relative block min-h-[300px] overflow-hidden bg-gray-100 md:min-h-[500px]"
@@ -316,52 +241,36 @@ async function SanityCategoryContent({params}: Props) {
             </div>
           </Link>
 
-          {focusArticles.length > 0 ? (
-            <aside className="border-t border-black/10 pt-6 dark:border-white/20 md:border-l md:border-t-0 md:pl-8 md:pt-0">
+          {focusArticles.length > 0 && (
+            <aside>
               <p className="mb-6 text-xs font-bold uppercase tracking-[0.2em] text-gray-500">
                 Në fokus
               </p>
               {focusArticles.map((article) => (
-                <article
-                  key={article._id}
-                  className="mb-8 border-b border-black/10 pb-8 last:mb-0 dark:border-white/20"
-                >
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-lime-700">
-                    {article.categoryLabel}
-                  </span>
-                  <Link href={`/${article.categorySlug}/${article.slug}`}>
-                    <h3 className="mt-2 text-xl font-bold leading-snug transition-colors hover:text-lime-700 md:text-2xl">
+                <article key={article._id} className="mb-5 last:mb-0">
+                  <Link
+                    href={`/${article.categorySlug}/${article.slug}`}
+                    className="transition-colors hover:text-lime-700"
+                  >
+                    <h3 className="text-lg font-bold leading-snug md:text-xl">
                       {article.title}
                     </h3>
                   </Link>
-                  <p className="mt-4 text-sm leading-6 text-gray-600">
-                    {article.description}
-                  </p>
-                  <p className="mt-5 text-xs text-gray-400">
-                    {new Intl.DateTimeFormat("sq-AL", {
-                      day: "numeric",
-                      month: "long",
-                      year: "numeric",
-                      timeZone: "UTC",
-                    }).format(new Date(article.publishedAt))}
+                  <p className="mt-2 text-xs text-gray-500">
+                    {formatDate(article.publishedAt)} · {article.readingTime}
                   </p>
                 </article>
               ))}
             </aside>
-          ) : (
-            <aside className="border-t border-black/10 pt-6 dark:border-white/20 md:border-l md:border-t-0 md:pl-8 md:pt-0" />
           )}
         </section>
       )}
 
-      <section className="mx-auto max-w-[1400px] px-6 py-10 md:px-10 md:py-14">
-        <div className="mb-8 flex items-end justify-between border-b border-black/10 pb-5 dark:border-white/20">
+      <section className="mx-auto max-w-[1400px] px-6 pt-6 pb-10 md:px-10 md:pt-8 md:pb-14">
+        <div className="mb-4 flex items-end justify-between border-b border-black/10 pb-2 dark:border-white/20">
           <div>
-            <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-gray-500">
-              {categoryTitle.toLocaleUpperCase("sq-AL")}
-            </p>
-            <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
-              Të rejat e fundit
+            <h2 className="text-2xl font-bold tracking-tight md:text-3xl">
+              {latestNewsTitle}
             </h2>
           </div>
           <span className="hidden text-xs font-semibold uppercase tracking-wider text-gray-400 sm:block">
@@ -380,18 +289,25 @@ async function SanityCategoryContent({params}: Props) {
                   style={{backgroundImage: `url('${article.imageUrl ?? ""}')`}}
                 />
               </Link>
-              <div className="pt-5">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-lime-700">
-                  {article.categoryLabel}
-                </p>
+              <div className="pt-4">
+                <div className="mb-2 flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-wider">
+                  <span className="text-lime-700">
+                    {article.categoryLabel}
+                  </span>
+                  <span className="text-gray-300">/</span>
+                  <time className="text-gray-500" dateTime={article.publishedAt}>
+                    {formatDate(article.publishedAt)}
+                  </time>
+                  <span className="text-gray-300">·</span>
+                  <span className="normal-case font-normal tracking-normal text-gray-500">
+                    {article.readingTime}
+                  </span>
+                </div>
                 <Link href={`/${article.categorySlug}/${article.slug}`}>
-                  <h3 className="mt-3 text-xl font-bold leading-snug transition-colors group-hover:text-lime-700 md:text-2xl">
+                  <h3 className="text-base font-bold leading-snug transition-colors group-hover:text-lime-700 md:text-lg">
                     {article.title}
                   </h3>
                 </Link>
-                <p className="mt-3 text-sm leading-6 text-gray-600">
-                  {article.description}
-                </p>
               </div>
             </article>
           ))}
@@ -399,8 +315,8 @@ async function SanityCategoryContent({params}: Props) {
       </section>
 
       {bottomContent && (
-        <section className="mx-auto max-w-[1400px] px-6 py-10 md:px-10">
-          <div className="grid gap-10 border-t border-black pt-8 dark:border-white md:grid-cols-[1fr_300px]">
+        <section className="mx-auto max-w-[1400px] px-6 pt-6 pb-10 md:px-10 md:pt-8">
+          <div className="grid gap-10 border-t border-black pt-6 dark:border-white md:grid-cols-[1fr_300px]">
             <div>
               <h2 className="mb-6 text-2xl font-bold">{bottomContent.title}</h2>
               {articles.map((article) => (
@@ -415,16 +331,37 @@ async function SanityCategoryContent({params}: Props) {
               ))}
             </div>
 
-            <aside className="h-fit bg-[var(--surface)] p-7">
-              <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-lime-700">
-                KOLOSEUM
-              </p>
-              <h3 className="text-2xl font-bold leading-tight">
-                {bottomContent.sidebarTitle}
-              </h3>
-              <p className="mt-4 text-sm leading-6 text-gray-600">
-                {bottomContent.sidebarDescription}
-              </p>
+            <aside className="h-fit">
+              <section className="relative border-t border-neutral-300 pt-3 dark:border-white/20 before:absolute before:left-0 before:top-[-1px] before:h-0.5 before:w-20 before:bg-lime-600">
+                <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-neutral-950 dark:text-white">
+                  Lajmet e fundit
+                </h2>
+                <ul className="space-y-4">
+                  {latestArticles.map((latestArticle) => (
+                    <li key={latestArticle._id}>
+                      <Link
+                        href={`/${latestArticle.categorySlug}/${latestArticle.slug}`}
+                        className="group grid grid-cols-[5.5rem_minmax(0,1fr)] items-start gap-3"
+                      >
+                        <span className="relative aspect-[7/4] overflow-hidden bg-neutral-100 dark:bg-neutral-800">
+                          {latestArticle.imageUrl && (
+                            <Image
+                              src={latestArticle.imageUrl}
+                              alt={latestArticle.imageAlt ?? latestArticle.title}
+                              fill
+                              sizes="88px"
+                              className="object-cover transition-transform duration-300 group-hover:scale-105"
+                            />
+                          )}
+                        </span>
+                        <span className="text-sm font-semibold leading-5 text-neutral-950 transition-colors group-hover:text-lime-700 dark:text-white dark:group-hover:text-lime-400">
+                          {latestArticle.title}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
             </aside>
           </div>
         </section>

@@ -13,7 +13,7 @@ const categories = [
 
 export default function Footer() {
   return (
-    <footer className="mt-20 bg-[#607D8B] text-white">
+    <footer className="mt-12 bg-[#607D8B] text-white">
       <div className="mx-auto grid max-w-6xl gap-12 px-6 py-16 sm:grid-cols-2 lg:grid-cols-3">
 
         {/* BRANDING — FIRST COLUMN */}

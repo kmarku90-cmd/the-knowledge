@@ -209,8 +209,8 @@ export default async function ArticlePage({
           __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
         }}
       />
-      <article className="mx-auto grid max-w-[1400px] gap-y-6 pb-10 md:pb-12 lg:grid-cols-[minmax(0,4fr)_minmax(200px,1fr)] lg:gap-x-3 lg:px-6">
-        <header className="mx-auto w-full max-w-[56rem] px-5 pt-8 pb-4 md:px-6 md:pt-8 md:pb-6 lg:col-start-1 lg:row-start-1 lg:max-w-none">
+      <article className="mx-auto grid max-w-[1400px] gap-y-2 pb-10 md:pb-12 lg:grid-cols-[minmax(0,4fr)_minmax(200px,1fr)] lg:gap-x-3 lg:px-6">
+        <header className="mx-auto w-full max-w-[56rem] px-5 pt-8 pb-0 md:px-6 md:pt-8 md:pb-2 lg:col-start-1 lg:row-start-1 lg:max-w-none">
           <Link
             href={`/${category}`}
             className="text-sm text-neutral-500 underline underline-offset-4 transition-colors hover:text-lime-700"
@@ -233,7 +233,7 @@ export default async function ArticlePage({
             {article.description}
           </p>
           {articleImage && (
-            <figure className="mt-8 overflow-hidden rounded-xl">
+            <figure className="mt-4 overflow-hidden rounded-xl">
               <img
                 src={articleImage}
                 alt={articleImageAlt}
@@ -243,7 +243,7 @@ export default async function ArticlePage({
           )}
         </header>
 
-        <div className="mx-auto w-full max-w-[56rem] space-y-12 px-5 md:px-6 lg:col-start-1 lg:row-start-2 lg:max-w-none">
+        <div className="mx-auto w-full max-w-[56rem] space-y-8 px-5 md:px-6 lg:col-start-1 lg:row-start-2 lg:max-w-none">
           {sanityArticle ? (
             <div className="space-y-5">
               <PortableText
@@ -299,7 +299,7 @@ export default async function ArticlePage({
               </section>
             ))
           )}
-        <div className="mt-16 pt-8">
+        <div className="mt-8 pt-4">
           <Link
             href="/lajme"
             className="text-sm font-medium text-neutral-700 underline underline-offset-4 transition-colors hover:text-lime-700 dark:text-neutral-300 dark:hover:text-lime-400"
@@ -309,7 +309,7 @@ export default async function ArticlePage({
         </div>
 
         {relatedArticles.length > 0 && (
-          <section className="mt-20 pt-10">
+          <section className="mt-8 pt-6">
             <h2 className="text-xl font-bold tracking-tight text-neutral-950 dark:text-white">
               POSTIME TË NGJASHME
             </h2>

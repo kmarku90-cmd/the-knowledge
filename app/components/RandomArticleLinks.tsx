@@ -48,7 +48,7 @@ export default async function RandomArticleLinks({
   if (recommendations.length === 0) return null;
 
   return (
-    <section className="mx-auto max-w-[1400px] px-6 pb-16 pt-6 md:px-10">
+    <section className="mx-auto max-w-[1400px] px-6 pb-8 pt-6 md:px-10">
       <div className="mb-7 pt-3">
         <h2 className="text-sm font-bold uppercase tracking-[0.16em]">
           Më shumë për të lexuar

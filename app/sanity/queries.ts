@@ -144,7 +144,7 @@ export async function getPublishedSanityArticleLinks() {
 
 export async function getLatestSanityArticles(
   currentCategorySlug: string,
-  currentSlug: string,
+  currentSlug?: string,
 ) {
   'use cache'
   cacheLife('minutes')
@@ -156,7 +156,7 @@ export async function getLatestSanityArticles(
       defined(title) &&
       defined(slug.current) &&
       defined(category->slug.current) &&
-      (category->slug.current != $currentCategorySlug || slug.current != $currentSlug) &&
+      (!defined($currentSlug) || category->slug.current != $currentCategorySlug || slug.current != $currentSlug) &&
       (!defined(publishedAt) || dateTime(publishedAt) <= dateTime(now()))
     ] | order(publishedAt desc, _updatedAt desc)[0...5] {
       _id,
@@ -166,7 +166,7 @@ export async function getLatestSanityArticles(
       "imageUrl": mainImage.asset->url,
       "imageAlt": coalesce(mainImage.alt, title)
     }`,
-    {currentCategorySlug, currentSlug},
+    {currentCategorySlug, currentSlug: currentSlug ?? null},
     {perspective: 'published'},
   )
 }
