@@ -64,7 +64,8 @@ async function SearchResults({
   searchParams,
 }: SearchPageProps) {
   const params = await searchParams;
-  const query = Array.isArray(params.q) ? params.q[0] ?? "" : params.q ?? "";
+  const rawQuery = Array.isArray(params.q) ? params.q[0] ?? "" : params.q ?? "";
+  const query = rawQuery.slice(0, 120);
   const normalizedQuery = normalize(query);
   const sanityArticles = await getPublishedSanityArticles();
   const searchableArticles: SearchableArticle[] = [

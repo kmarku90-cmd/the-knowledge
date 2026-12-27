@@ -28,17 +28,31 @@ const categoryPagePaths = [
   "/turizem",
 ];
 
+const MAX_WEBHOOK_BODY_BYTES = 1_048_576; // 1 MB
+
 export async function POST(request: Request) {
   const secret = process.env.SANITY_REVALIDATE_SECRET;
 
   if (!secret) {
     return NextResponse.json(
-      {error: "SANITY_REVALIDATE_SECRET is not configured"},
+      {error: "Webhook endpoint is not configured"},
       {status: 503},
     );
   }
 
+  const contentLengthHeader = request.headers.get("content-length");
+  if (contentLengthHeader) {
+    const contentLength = Number(contentLengthHeader);
+    if (Number.isFinite(contentLength) && contentLength > MAX_WEBHOOK_BODY_BYTES) {
+      return NextResponse.json({error: "Payload too large"}, {status: 413});
+    }
+  }
+
   const rawBody = await request.text();
+  if (Buffer.byteLength(rawBody, "utf8") > MAX_WEBHOOK_BODY_BYTES) {
+    return NextResponse.json({error: "Payload too large"}, {status: 413});
+  }
+
   const signature = request.headers.get(SIGNATURE_HEADER_NAME);
 
   if (!signature || !(await isValidSignature(rawBody, signature, secret))) {

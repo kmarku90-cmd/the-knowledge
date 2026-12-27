@@ -125,15 +125,16 @@ export default async function ArticlePage({
     const managedRedirect = await getSanityRedirect(`/${category}/${slug}`);
 
     if (managedRedirect) {
-      const destination = managedRedirect.destination;
+      const destination = managedRedirect.destination.trim();
+      const hasControlChars = /[\r\n\t]/.test(destination);
       const isInternalPath =
         destination.startsWith("/") &&
         !destination.startsWith("//") &&
         !destination.includes("\\");
       const isHttpUrl = /^https?:\/\//i.test(destination);
 
-      if (!isInternalPath && !isHttpUrl) {
-        throw new Error(`Invalid Sanity redirect destination for /${category}/${slug}`);
+      if (hasControlChars || (!isInternalPath && !isHttpUrl)) {
+        notFound();
       }
 
       if (managedRedirect.status === "permanent") {
