@@ -112,7 +112,7 @@ export default async function Home() {
     getPublishedSanityArticles(),
   ]);
   const featuredArticle = homePage?.featuredArticle;
-  const latestPublishedArticle = publishedArticles[0];
+  const latestFlashArticles = publishedArticles.slice(0, 3);
   const featuredArticles = featuredArticle
     ? [
         featuredArticle,
@@ -173,17 +173,35 @@ export default async function Home() {
             <span className="flash-news-dot" aria-hidden="true" />
             <span>LAJMI I FUNDIT</span>
           </span>
-          {latestPublishedArticle ? (
+          {latestFlashArticles.length > 0 ? (
             <div className="flash-news-ticker min-w-0 flex-1 overflow-hidden">
-              <Link
-                href={`/${latestPublishedArticle.categorySlug}/${latestPublishedArticle.slug}`}
-                className="flash-news-track block whitespace-nowrap text-sm text-black transition-colors hover:text-neutral-700 dark:text-white dark:hover:text-neutral-300"
-              >
-                <span>{latestPublishedArticle.title}</span>
-                <span className="flash-news-repeat" aria-hidden="true">
-                  {latestPublishedArticle.title}
-                </span>
-              </Link>
+              <div className="flash-news-track text-sm text-black dark:text-white">
+                {[false, true].map((isRepeat) => (
+                  <div
+                    key={isRepeat ? "repeat" : "primary"}
+                    aria-hidden={isRepeat || undefined}
+                    className={`flash-news-group ${
+                      isRepeat ? "flash-news-repeat" : ""
+                    }`}
+                  >
+                    {latestFlashArticles.map((article) => (
+                      <div key={article._id} className="flex shrink-0 items-center gap-6">
+                        <Link
+                          href={`/${article.categorySlug}/${article.slug}`}
+                          tabIndex={isRepeat ? -1 : undefined}
+                          className="whitespace-nowrap transition-colors hover:text-neutral-600 dark:hover:text-neutral-300"
+                        >
+                          {article.title}
+                        </Link>
+                        <span
+                          aria-hidden="true"
+                          className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#a94852]/70"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
             </div>
           ) : (
             <p className="text-sm text-gray-600">

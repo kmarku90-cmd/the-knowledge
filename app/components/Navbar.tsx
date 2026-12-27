@@ -253,7 +253,7 @@ export default function Navbar() {
                 key={category.href}
                 href={category.href}
                 onClick={() => setMenuOpen(false)}
-                className="shrink-0 text-[11px] font-bold tracking-wide text-white transition hover:text-lime-400"
+                className="shrink-0 text-[11px] font-bold tracking-wide text-white transition hover:opacity-70"
               >
                 {category.name}
               </Link>
@@ -349,7 +349,7 @@ export default function Navbar() {
               })
             }
             aria-label="Kategoritë e mëparshme"
-            className="absolute left-0 top-0 z-10 flex h-full w-10 items-center justify-center bg-neutral-950 text-white transition hover:text-lime-400"
+            className="absolute left-0 top-0 z-10 flex h-full w-10 items-center justify-center bg-neutral-950 text-white transition hover:opacity-70"
           >
             <span className="text-2xl">‹</span>
           </button>
@@ -364,7 +364,7 @@ export default function Navbar() {
               <Link
                 key={category.href}
                 href={category.href}
-                className="shrink-0 text-[11px] font-bold tracking-wide text-white transition hover:text-lime-400 lg:text-xs"
+                className="shrink-0 text-[11px] font-bold tracking-wide text-white transition hover:opacity-70 lg:text-xs"
               >
                 {category.name}
               </Link>
@@ -381,7 +381,7 @@ export default function Navbar() {
               })
             }
             aria-label="Kategoritë e ardhshme"
-            className="absolute right-0 top-0 z-10 flex h-full w-10 items-center justify-center bg-neutral-950 text-white transition hover:text-lime-400"
+            className="absolute right-0 top-0 z-10 flex h-full w-10 items-center justify-center bg-neutral-950 text-white transition hover:opacity-70"
           >
             <span className="text-2xl">›</span>
           </button>

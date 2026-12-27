@@ -111,8 +111,16 @@ header > div:first-child button[type="submit"] {
   color: #ffffff !important;
 }
 
+.flash-news-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 1.5rem;
+  padding-right: 1.5rem;
+}
+
 .flash-news-repeat {
-  display: inline;
+  display: flex;
 }
 
 .flash-news-dot {
@@ -147,13 +155,11 @@ header > div:first-child button[type="submit"] {
 }
 
 @keyframes flash-news {
-  0%,
-  12% {
+  0% {
     transform: translateX(0);
   }
-  88%,
   100% {
-    transform: translateX(calc(-50% - 1.5rem));
+    transform: translateX(-50%);
   }
 }
 
@@ -161,11 +167,19 @@ header > div:first-child button[type="submit"] {
   display: flex;
   width: max-content;
   align-items: center;
-  gap: 3rem;
-  animation: flash-news 10s ease-in-out infinite;
+  animation: flash-news 28s linear infinite;
+}
+
+.flash-news-ticker:hover .flash-news-track,
+.flash-news-ticker:focus-within .flash-news-track {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .flash-news-ticker {
+    overflow-x: auto;
+  }
+
   .flash-news-track {
     animation: none;
   }

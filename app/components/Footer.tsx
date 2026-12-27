@@ -35,14 +35,17 @@ export default function Footer() {
             këndvështrimet që kanë rëndësi në Shqipëri, rajon dhe botë.
           </p>
 
-          <p className="mt-6 text-xs font-bold tracking-widest text-black">
+          <p
+            className="mt-6 text-xs font-bold tracking-widest text-[#c8f169]"
+            style={{ color: "var(--accent)" }}
+          >
             LAJME. PERSPEKTIVË. INFORMACION.
           </p>
         </div>
 
         {/* MAIN CATEGORIES — SECOND COLUMN */}
         <div>
-          <h3 className="mb-6 text-sm font-bold uppercase tracking-widest text-black">
+          <h3 className="mb-6 text-sm font-bold uppercase tracking-widest text-white">
             Kategoritë kryesore
           </h3>
 
@@ -51,7 +54,7 @@ export default function Footer() {
               <Link
                 key={category.href}
                 href={category.href}
-                className="hover:text-lime-400 transition-colors"
+                className="transition hover:opacity-70"
               >
                 {category.name}
               </Link>
@@ -61,24 +64,24 @@ export default function Footer() {
 
         {/* INFORMATION — THIRD COLUMN */}
         <div>
-          <h3 className="mb-6 text-sm font-bold uppercase tracking-widest text-black">
+          <h3 className="mb-6 text-sm font-bold uppercase tracking-widest text-white">
             Informacion
           </h3>
 
           <div className="flex flex-col gap-4 text-sm text-white">
-            <Link href="/rreth-nesh" className="hover:text-lime-400 transition-colors">
+            <Link href="/rreth-nesh" className="transition hover:opacity-70">
               Rreth nesh
             </Link>
 
-            <Link href="/kontakt" className="hover:text-lime-400 transition-colors">
+            <Link href="/kontakt" className="transition hover:opacity-70">
               Kontakt
             </Link>
 
-            <Link href="/privatesia" className="hover:text-lime-400 transition-colors">
+            <Link href="/privatesia" className="transition hover:opacity-70">
               Politika e privatësisë
             </Link>
 
-            <Link href="/lajme" className="hover:text-lime-400 transition-colors">
+            <Link href="/lajme" className="transition hover:opacity-70">
               Të gjitha lajmet
             </Link>
           </div>
