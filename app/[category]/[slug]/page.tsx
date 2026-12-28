@@ -241,11 +241,20 @@ export default async function ArticlePage({
             {article.title}
           </h1>
 
-          <p className="mt-4 flex flex-wrap items-center gap-2 text-sm text-neutral-500 dark:text-neutral-400">
-            <span className="font-semibold uppercase tracking-[0.12em] text-lime-700 dark:text-lime-400">
-              {categoryLabel}
-            </span>
-            <span>{date} · {readingTime}</span>
+          <p className="mt-2.5 text-sm text-neutral-500 dark:text-neutral-400">
+            {sanityArticle?.author?.name && (
+              <>
+                Nga{" "}
+                <Link
+                  href={`/redaksia#${sanityArticle.author.slug}`}
+                  className="font-semibold text-neutral-700 transition-colors hover:text-lime-700 dark:text-neutral-300 dark:hover:text-lime-400"
+                >
+                  {sanityArticle.author.name}
+                </Link>
+                {" · "}
+              </>
+            )}
+            {date} · {readingTime}
           </p>
 
           <p className="mt-7 text-lg leading-8 text-neutral-600 dark:text-neutral-300 md:mt-8 md:text-xl md:leading-relaxed">

@@ -29,6 +29,14 @@ const mainLinks = [
   { name: "Kontakt", href: "/kontakt" },
 ];
 
+/** Extra links shown only in the mobile menu. */
+const infoLinks = [
+  { name: "Redaksia", href: "/redaksia" },
+  { name: "Politika editoriale", href: "/politika-editoriale" },
+  { name: "Politika e privatësisë", href: "/privatesia" },
+  { name: "Termat dhe kushtet", href: "/termat-dhe-kushtet" },
+];
+
 function ThemeToggle({
   darkMode,
   onToggle,
@@ -307,7 +315,7 @@ export default function Navbar() {
 
               {/* MAIN LINKS */}
               <nav className="flex flex-col">
-                {mainLinks.map((link) => (
+                {[...mainLinks, ...infoLinks].map((link) => (
                   <Link
                     key={link.href}
                     href={link.href}
@@ -317,13 +325,6 @@ export default function Navbar() {
                     {link.name}
                   </Link>
                 ))}
-                <Link
-                  href="/privatesia"
-                  onClick={() => setMenuOpen(false)}
-                  className="border-b border-neutral-200 py-4 text-sm font-semibold text-neutral-900 transition hover:text-lime-600 dark:border-neutral-800 dark:text-white dark:hover:text-lime-400"
-                >
-                  Politika e privatësisë
-                </Link>
               </nav>
 
               {/* MOBILE THEME TOGGLE */}

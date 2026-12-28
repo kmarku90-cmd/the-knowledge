@@ -28,8 +28,11 @@ ${[
   link('Kreu', '/', 'lajmet kryesore'),
   link('Lajme', '/lajme', 'të gjitha lajmet, nga më të rejat'),
   link('Rreth nesh', '/rreth-nesh', 'kush jemi dhe parimet editoriale'),
+  link('Redaksia', '/redaksia'),
+  link('Politika editoriale', '/politika-editoriale', 'verifikimi, burimet dhe korrigjimet'),
   link('Kontakt', '/kontakt'),
   link('Politika e Privatësisë', '/privatesia'),
+  link('Termat dhe Kushtet', '/termat-dhe-kushtet'),
 ].join('\n')}
 
 ## Kategoritë

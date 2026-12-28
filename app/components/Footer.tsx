@@ -8,13 +8,25 @@ const categories = [
   { name: "KOSOVË", href: "/kosove" },
   { name: "BOTË", href: "/bote" },
   { name: "AKTUALITET", href: "/aktualitet" },
+  { name: "RAJONI", href: "/rajoni" },
+  { name: "SPORT", href: "/sport" },
+];
+
+const otherCategories = [
   { name: "TEKNOLOGJI", href: "/teknologji" },
+  { name: "SHKENCË", href: "/shkence" },
+  { name: "SHËNDET", href: "/shendet" },
+  { name: "KULTURË", href: "/kulture" },
+  { name: "HISTORI", href: "/histori" },
+  { name: "SHOWBIZ", href: "/showbiz" },
+  { name: "TURIZËM", href: "/turizem" },
+  { name: "EDUKIM", href: "/edukim" },
 ];
 
 export default function Footer() {
   return (
     <footer className="mt-12 bg-[#607D8B] text-white">
-      <div className="mx-auto grid max-w-6xl gap-12 px-6 py-16 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mx-auto grid max-w-6xl gap-12 px-6 py-16 sm:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1fr_1fr] lg:gap-x-6 xl:grid-cols-[1.5fr_1fr_1fr_1fr] xl:gap-x-12">
 
         {/* BRANDING — FIRST COLUMN */}
         <div>
@@ -42,17 +54,17 @@ export default function Footer() {
             className="mt-6 text-xs font-bold tracking-widest text-[#c8f169]"
             style={{ color: "var(--accent)" }}
           >
-            LAJME. PERSPEKTIVË. INFORMACION.
+            LAJME. INFORMACION. BESUESHMËRI.
           </p>
         </div>
 
         {/* MAIN CATEGORIES — SECOND COLUMN */}
         <div>
           <h3 className="mb-6 text-sm font-bold uppercase tracking-widest text-white">
-            Kategoritë kryesore
+            Kategori kryesore
           </h3>
 
-          <div className="flex flex-col gap-4 text-sm text-white">
+          <div className="flex flex-col gap-2.5 text-sm text-white">
             {categories.map((category) => (
               <Link
                 key={category.href}
@@ -65,15 +77,42 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* INFORMATION — THIRD COLUMN */}
+        {/* OTHER CATEGORIES — THIRD COLUMN */}
+        <div>
+          <h3 className="mb-6 text-sm font-bold uppercase tracking-widest text-white">
+            Kategori të tjera
+          </h3>
+
+          <div className="flex flex-col gap-2.5 text-sm text-white">
+            {otherCategories.map((category) => (
+              <Link
+                key={category.href}
+                href={category.href}
+                className="transition hover:opacity-70"
+              >
+                {category.name}
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        {/* INFORMATION — FOURTH COLUMN */}
         <div>
           <h3 className="mb-6 text-sm font-bold uppercase tracking-widest text-white">
             Informacion
           </h3>
 
-          <div className="flex flex-col gap-4 text-sm text-white">
+          <div className="flex flex-col gap-2.5 text-sm text-white">
             <Link href="/rreth-nesh" className="transition hover:opacity-70">
               Rreth nesh
+            </Link>
+
+            <Link href="/redaksia" className="transition hover:opacity-70">
+              Redaksia
+            </Link>
+
+            <Link href="/politika-editoriale" className="transition hover:opacity-70">
+              Politika editoriale
             </Link>
 
             <Link href="/kontakt" className="transition hover:opacity-70">
@@ -82,6 +121,10 @@ export default function Footer() {
 
             <Link href="/privatesia" className="transition hover:opacity-70">
               Politika e privatësisë
+            </Link>
+
+            <Link href="/termat-dhe-kushtet" className="transition hover:opacity-70">
+              Termat dhe kushtet
             </Link>
 
             <Link href="/lajme" className="transition hover:opacity-70">
@@ -96,11 +139,11 @@ export default function Footer() {
       <div className="border-t border-neutral-800 bg-neutral-950">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-6">
           <p className="text-xs text-white">
-            © 2026 Koloseum. Të gjitha të drejtat e rezervuara.
+            © 2027 Koloseum. Të gjitha të drejtat e rezervuara.
           </p>
 
           <p className="text-xs font-medium text-neutral-500">
-            Njohuri pa kufij.
+            Informim i besueshëm, çdo ditë.
           </p>
         </div>
       </div>

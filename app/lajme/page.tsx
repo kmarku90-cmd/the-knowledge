@@ -2,15 +2,23 @@ import type {Metadata} from "next";
 import Link from "next/link";
 import {notFound} from "next/navigation";
 import {Suspense} from "react";
+import NewsFilter from "../components/NewsFilter";
 import Pagination from "../components/Pagination";
 import {getPublishedSanityArticles} from "../sanity/queries";
+import {
+  filterNews,
+  getNewsHref,
+  hasNewsFilter,
+  parseNewsFilter,
+  type NewsSearchParams,
+} from "./news-filter";
 
 export const instant = false;
 
 const ARTICLES_PER_PAGE = 20;
 
 type LajmePageProps = {
-  searchParams: Promise<{faqja?: string | string[]}>;
+  searchParams: Promise<NewsSearchParams>;
 };
 
 /** Returns the page number, or null when the value is not a valid page. */
@@ -21,21 +29,21 @@ function parsePage(value: string | string[] | undefined) {
     : null;
 }
 
-function getPageHref(page: number) {
-  return page === 1 ? "/lajme" : `/lajme?faqja=${page}`;
-}
-
 export async function generateMetadata({
   searchParams,
 }: LajmePageProps): Promise<Metadata> {
-  const page = parsePage((await searchParams).faqja) ?? 1;
+  const params = await searchParams;
+  const page = parsePage(params.faqja) ?? 1;
+  const filter = parseNewsFilter(params);
   const pageLabel = page > 1 ? ` – Faqja ${page}` : "";
 
   return {
     title: `Lajme të fundit nga Shqipëria dhe bota${pageLabel} | Koloseum`,
     description:
       "Koloseum sjell lajmet e fundit nga Shqipëria, Kosova dhe bota. Ndiqni politikën, ekonominë, aktualitetin, sportin dhe zhvillimet kryesore çdo ditë.",
-    alternates: {canonical: getPageHref(page)},
+    alternates: {canonical: getNewsHref(filter, page)},
+    // Filtered lists repeat the main list, so keep them out of search results.
+    ...(hasNewsFilter(filter) && {robots: {index: false, follow: true}}),
   };
 }
 
@@ -48,16 +56,28 @@ function formatDate(value: string) {
 }
 
 async function ArticleList({searchParams}: LajmePageProps) {
-  const page = parsePage((await searchParams).faqja);
+  const params = await searchParams;
+  const page = parsePage(params.faqja);
   if (page === null) notFound();
 
-  const articles = (await getPublishedSanityArticles()).sort((first, second) => {
+  const filter = parseNewsFilter(params);
+  const allArticles = (await getPublishedSanityArticles()).sort((first, second) => {
     const publishedAtOrder =
       new Date(second.publishedAt).getTime() - new Date(first.publishedAt).getTime();
 
     return publishedAtOrder ||
       new Date(second._updatedAt).getTime() - new Date(first._updatedAt).getTime();
   });
+
+  const articles = filterNews(allArticles, filter);
+  const years = Array.from(
+    new Set([
+      ...allArticles.map((article) => new Date(article.publishedAt).getUTCFullYear()),
+      ...(filter.year ? [filter.year] : []),
+    ]),
+  )
+    .filter(Number.isFinite)
+    .sort((first, second) => second - first);
 
   const totalPages = Math.max(1, Math.ceil(articles.length / ARTICLES_PER_PAGE));
   if (page > totalPages) notFound();
@@ -74,11 +94,19 @@ async function ArticleList({searchParams}: LajmePageProps) {
         <p className="text-sm text-neutral-400">{articles.length} artikuj</p>
       </div>
 
+      <NewsFilter selected={filter} years={years} />
+
+      {articles.length === 0 && (
+        <p className="py-10 text-neutral-600">
+          Nuk u gjet asnjë lajm. Provoni një datë ose fjalë tjetër.
+        </p>
+      )}
+
       <div className="divide-y divide-neutral-200">
         {pageArticles.map((article, index) => (
           <article
             key={article._id}
-            className="grid gap-6 py-10 first:pt-6 md:grid-cols-[80px_1fr_1fr] md:items-center"
+            className="grid gap-6 py-6 md:grid-cols-[80px_1fr_1fr] md:items-center"
           >
             <span className="hidden text-sm text-lime-700 dark:text-lime-400 md:block">
               {String(firstIndex + index + 1).padStart(2, "0")}
@@ -99,7 +127,7 @@ async function ArticleList({searchParams}: LajmePageProps) {
 
               <Link
                 href={`/${article.categorySlug}/${article.slug}`}
-                className="mt-4 block text-2xl font-semibold leading-snug tracking-tight transition hover:text-neutral-500 md:text-3xl"
+                className="mt-2 block text-2xl font-semibold leading-snug tracking-tight transition hover:text-neutral-500 md:text-3xl"
               >
                 {article.title}
               </Link>
@@ -117,7 +145,7 @@ async function ArticleList({searchParams}: LajmePageProps) {
       <Pagination
         currentPage={page}
         totalPages={totalPages}
-        getHref={getPageHref}
+        getHref={(target) => getNewsHref(filter, target)}
       />
     </>
   );

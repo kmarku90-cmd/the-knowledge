@@ -16,8 +16,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "",
     "/lajme",
     "/rreth-nesh",
+    "/redaksia",
+    "/politika-editoriale",
     "/kontakt",
     "/privatesia",
+    "/termat-dhe-kushtet",
   ];
   const existingCategories = [
     "aktualitet",

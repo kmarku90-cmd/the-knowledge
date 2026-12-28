@@ -35,6 +35,15 @@ export type SanityLatestArticle = Pick<
   '_id' | 'title' | 'slug' | 'categorySlug' | 'imageUrl' | 'imageAlt'
 >
 
+export type SanityAuthor = {
+  _id: string
+  name: string
+  slug: string
+  jobTitle?: string
+  bio?: string
+  portraitUrl?: string
+}
+
 export type SanityRedirect = {
   source: string
   destination: string
@@ -209,6 +218,26 @@ export async function getSanityHomePage() {
     ...homePage,
     featuredArticle: homePage.featuredArticle ? withReadingTime(homePage.featuredArticle) : undefined,
   }
+}
+
+export async function getSanityAuthors() {
+  'use cache'
+  cacheLife('minutes')
+  // Author changes expire this tag through the Sanity webhook.
+  cacheTag('sanity-articles')
+
+  return sanityClient.fetch<SanityAuthor[]>(
+    groq`*[_type == "author" && defined(name) && defined(slug.current)] | order(_createdAt asc){
+      _id,
+      name,
+      "slug": slug.current,
+      jobTitle,
+      bio,
+      "portraitUrl": portrait.asset->url
+    }`,
+    {},
+    {perspective: 'published'},
+  )
 }
 
 export async function getPublishedSanityCategories() {

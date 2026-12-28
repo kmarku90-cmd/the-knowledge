@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import {getPublishedSanityArticles} from "../sanity/queries";
+import {normalizeSearchText as normalize} from "../search-text";
 
 export const metadata = {
   robots: {
@@ -51,14 +52,6 @@ const articles: SearchableArticle[] = [
     slug: "rama-konfirmon-kater-kryebashkiaket-e-gjirokastres-per-9-majin",
   },
 ];
-
-function normalize(value: string) {
-  return value
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLocaleLowerCase("sq")
-    .trim();
-}
 
 async function SearchResults({
   searchParams,
