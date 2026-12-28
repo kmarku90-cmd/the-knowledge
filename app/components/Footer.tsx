@@ -25,7 +25,7 @@ const otherCategories = [
 
 export default function Footer() {
   return (
-    <footer className="mt-12 bg-[#607D8B] text-white">
+    <footer className="mt-12 bg-[#5D7A88] text-white">
       <div className="mx-auto grid max-w-6xl gap-12 px-6 py-16 sm:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1fr_1fr] lg:gap-x-6 xl:grid-cols-[1.5fr_1fr_1fr_1fr] xl:gap-x-12">
 
         {/* BRANDING — FIRST COLUMN */}
@@ -50,10 +50,7 @@ export default function Footer() {
             këndvështrimet që kanë rëndësi në Shqipëri, rajon dhe botë.
           </p>
 
-          <p
-            className="mt-6 text-xs font-bold tracking-widest text-[#c8f169]"
-            style={{ color: "var(--accent)" }}
-          >
+          <p className="mt-6 text-xs font-bold tracking-widest text-white dark:text-[var(--accent)]!">
             LAJME. INFORMACION. BESUESHMËRI.
           </p>
         </div>
@@ -142,7 +139,7 @@ export default function Footer() {
             © 2027 Koloseum. Të gjitha të drejtat e rezervuara.
           </p>
 
-          <p className="text-xs font-medium text-neutral-500">
+          <p className="text-xs font-medium text-neutral-400">
             Informim i besueshëm, çdo ditë.
           </p>
         </div>

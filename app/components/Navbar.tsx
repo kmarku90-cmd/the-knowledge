@@ -140,7 +140,7 @@ export default function Navbar() {
       {/* MAIN HEADER */}
       <header className="sticky top-0 z-50">
         {/* LOGO, DESKTOP SEARCH AND MAIN LINKS */}
-       <div className="border-b border-[#526d7b] bg-[#607D8B]">
+       <div className="border-b border-[#526d7b] bg-[#5D7A88]">
           <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-2 md:gap-6 md:px-6 md:py-2">
 
             {/* MOBILE THEME TOGGLE */}
@@ -328,7 +328,7 @@ export default function Navbar() {
               </nav>
 
               {/* MOBILE THEME TOGGLE */}
-              <div className="mt-5 border-t border-neutral-200 pt-5 dark:border-neutral-800">
+              <div className="mt-5">
                 <div className="flex w-full items-center justify-between text-sm font-semibold text-neutral-900 dark:text-white">
                   <span>Pamja</span>
                   <ThemeToggle darkMode={darkMode} onToggle={toggleTheme} mobile />

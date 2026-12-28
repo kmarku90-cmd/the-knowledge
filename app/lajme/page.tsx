@@ -91,7 +91,7 @@ async function ArticleList({searchParams}: LajmePageProps) {
         <p className="text-xs font-semibold uppercase tracking-[0.25em] text-neutral-500">
           Publikimet më të reja
         </p>
-        <p className="text-sm text-neutral-400">{articles.length} artikuj</p>
+        <p className="text-sm text-neutral-500">{articles.length} artikuj</p>
       </div>
 
       <NewsFilter selected={filter} years={years} />
@@ -120,7 +120,7 @@ async function ArticleList({searchParams}: LajmePageProps) {
                 <p className="text-xs font-semibold tracking-[0.2em] text-neutral-500">
                   {article.categoryLabel}
                 </p>
-                <span className="text-xs text-neutral-400">
+                <span className="text-xs text-neutral-500">
                   {formatDate(article.publishedAt)} · {article.readingTime}
                 </span>
               </div>
