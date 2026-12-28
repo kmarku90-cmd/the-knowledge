@@ -1,5 +1,6 @@
 
 import Link from "next/link";
+import Breadcrumbs from "../components/Breadcrumbs";
 
 export const metadata = {
   title: "Kontakt – Kontaktoni redaksinë e Koloseum",
@@ -9,13 +10,11 @@ export const metadata = {
 
 export default function Contact() {
   return (
-    <main className="min-h-screen bg-white px-6 py-12 text-neutral-900">
+    <main className="min-h-screen bg-white px-6 pt-4 pb-12 text-neutral-900 md:pt-5">
       <div className="mx-auto max-w-5xl">
-        <Link href="/" className="text-sm underline">
-          ← Kthehu në faqen kryesore
-        </Link>
+        <Breadcrumbs current="Kontakt" />
 
-        <section className="mt-24 max-w-2xl">
+        <section className="mt-8 max-w-2xl">
           <p className="text-sm uppercase tracking-widest text-neutral-500">
             Na kontaktoni
           </p>
@@ -31,12 +30,9 @@ export default function Contact() {
 
           <div className="mt-12 border-t border-neutral-200 pt-8">
             <p className="text-sm text-neutral-500">Email</p>
-            <a
-              href="mailto:koloseumofficial@gmail.com"
-              className="mt-2 inline-block text-lg underline"
-            >
+            <p className="mt-2 text-lg">
               koloseumofficial@gmail.com
-            </a>
+            </p>
           </div>
 
           <div className="mt-10">

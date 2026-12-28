@@ -1,4 +1,5 @@
 
+import {sanityImageProps} from "../../sanity/image";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound, permanentRedirect, redirect as temporaryRedirect } from "next/navigation";
@@ -96,6 +97,8 @@ export async function generateMetadata({
     },
   };
 }
+
+const heroImageWidths = [480, 640, 800, 1080, 1400, 1800];
 
 export function generateStaticParams() {
   return articles
@@ -210,16 +213,31 @@ export default async function ArticlePage({
           __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
         }}
       />
-      <article className="mx-auto grid max-w-[1400px] gap-y-2 pb-10 md:pb-12 lg:grid-cols-[minmax(0,4fr)_minmax(200px,1fr)] lg:gap-x-3 lg:px-6">
-        <header className="mx-auto w-full max-w-[56rem] px-5 pt-8 pb-0 md:px-6 md:pt-8 md:pb-2 lg:col-start-1 lg:row-start-1 lg:max-w-none">
-          <Link
-            href={`/${category}`}
-            className="text-sm text-neutral-500 underline underline-offset-4 transition-colors hover:text-lime-700"
+      <article className="mx-auto grid max-w-[1400px] gap-y-2 lg:grid-cols-[minmax(0,4fr)_minmax(200px,1fr)] lg:gap-x-3 lg:px-6">
+        <header className="mx-auto w-full max-w-[56rem] px-5 pt-4 pb-0 md:px-6 md:pt-5 md:pb-2 lg:col-start-1 lg:row-start-1 lg:max-w-none">
+          <nav
+            aria-label="Breadcrumb"
+            className="text-xs font-bold uppercase tracking-[0.2em] text-lime-700"
           >
-            ← Kthehu te {categoryLabel}
-          </Link>
+            <ol className="flex flex-wrap items-center gap-2">
+              <li>
+                <Link href="/" className="transition-colors hover:text-black dark:hover:text-white">
+                  Kreu
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li>
+                <Link
+                  href={`/${category}`}
+                  className="transition-colors hover:text-black dark:hover:text-white"
+                >
+                  {categoryLabel}
+                </Link>
+              </li>
+            </ol>
+          </nav>
 
-          <h1 className="mt-6 text-[25px] font-semibold leading-[1.2] tracking-tight text-neutral-950 dark:text-[#ededed] md:mt-8 lg:text-[40px]">
+          <h1 className="mt-3 text-[25px] font-semibold leading-[1.2] tracking-tight text-neutral-950 dark:text-[#ededed] md:mt-4 lg:text-[40px]">
             {article.title}
           </h1>
 
@@ -236,7 +254,9 @@ export default async function ArticlePage({
           {articleImage && (
             <figure className="mt-4 overflow-hidden rounded-xl">
               <img
-                src={articleImage}
+                {...sanityImageProps(articleImage, heroImageWidths)}
+                sizes="(min-width: 1400px) 1070px, (min-width: 1024px) 78vw, (min-width: 896px) 848px, 100vw"
+                fetchPriority="high"
                 alt={articleImageAlt}
                 className="h-auto w-full object-cover"
               />
@@ -342,7 +362,7 @@ export default async function ArticlePage({
           </section>
         )}
         </div>
-        <aside className="mx-auto w-full max-w-3xl px-5 md:px-6 lg:col-start-2 lg:row-start-2 lg:mx-0 lg:max-w-none lg:px-0">
+        <aside className="mx-auto mt-6 w-full max-w-3xl px-5 md:px-6 lg:col-start-2 lg:row-start-2 lg:mx-0 lg:mt-0 lg:max-w-none lg:px-0">
           <section className="relative border-t border-neutral-300 pt-3 dark:border-white/20 before:absolute before:left-0 before:top-[-1px] before:h-0.5 before:w-20 before:bg-lime-600">
             <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-neutral-950 dark:text-white">
               Lajmet e fundit

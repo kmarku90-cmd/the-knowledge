@@ -20,8 +20,11 @@ export default function Footer() {
         <div>
           <div className="mb-5">
             <img
-              src="/Koloseum%20ikone.png"
+              src="/koloseum-ikone.webp"
               alt="Koloseum"
+              width={256}
+              height={256}
+              loading="lazy"
               className="h-32 w-auto object-contain"
             />
           </div>

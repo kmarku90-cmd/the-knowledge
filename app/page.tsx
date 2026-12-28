@@ -4,6 +4,8 @@ import {Suspense} from "react";
 import FeaturedArticleCarousel, {
   type FeaturedArticleSlide,
 } from "./components/FeaturedArticleCarousel";
+import NewsSlider from "./components/NewsSlider";
+import NewsSlides from "./components/NewsSlides";
 import RandomArticleLinks from "./components/RandomArticleLinks";
 import {
   getPublishedSanityArticles,
@@ -13,6 +15,8 @@ import {
 } from "./sanity/queries";
 
 export const instant = false;
+
+const ARTICLES_PER_SLIDER = 9;
 
 export async function generateMetadata(): Promise<Metadata> {
   const homePage = await getSanityHomePage();
@@ -37,75 +41,28 @@ function formatDate(value: string) {
   }).format(new Date(value));
 }
 
-function CategoryNewsRow({
+function NewsRow({
   heading,
-  ctaCategory,
-  categorySlug,
+  cta,
   articles,
 }: {
   heading: string;
-  ctaCategory: string;
-  categorySlug: string;
+  cta?: {href: string; label: string};
   articles: SanityArticle[];
 }) {
-  const latestArticles = articles.slice(0, 3);
-
-  if (latestArticles.length === 0) return null;
+  if (articles.length === 0) return null;
 
   return (
-    <section className="mx-auto max-w-[1400px] px-6 py-8 md:px-10">
-      <div className="mb-4 flex items-end justify-between border-b border-black/10 pb-2 dark:border-white/20">
-        <div>
-          <h2 className="text-2xl font-bold tracking-tight md:text-3xl">
-            Lajmet e fundit nga {heading}
-          </h2>
-        </div>
-        <Link
-          href={`/${categorySlug}`}
-          className="hidden text-sm font-bold transition-colors hover:text-lime-600 sm:block"
-        >
-          SHIKO LAJMET {ctaCategory} →
-        </Link>
-      </div>
-
-      <div className="grid gap-8 md:grid-cols-3">
-        {latestArticles.map((article) => (
-          <article key={article._id} className="group">
-            <Link
-              href={`/${article.categorySlug}/${article.slug}`}
-              className="block overflow-hidden bg-gray-100"
-            >
-              <div
-                className="aspect-[4/3] bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-                style={{backgroundImage: `url('${article.imageUrl ?? ""}')`}}
-              />
-            </Link>
-            <div className="pt-4">
-              <div className="mb-2 flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-wider">
-                <span className="text-lime-700">{article.categoryLabel}</span>
-                <span className="text-gray-300">/</span>
-                <span className="text-gray-500">{formatDate(article.publishedAt)}</span>
-                <span className="text-gray-300">·</span>
-                <span className="normal-case font-normal tracking-normal text-gray-500">
-                  {article.readingTime}
-                </span>
-              </div>
-              <Link href={`/${article.categorySlug}/${article.slug}`}>
-                <h3 className="text-base font-bold leading-snug transition-colors group-hover:text-lime-700 md:text-lg">
-                  {article.title}
-                </h3>
-              </Link>
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
+    <NewsSlider heading={heading} cta={cta}>
+      <NewsSlides articles={articles.slice(0, ARTICLES_PER_SLIDER)} />
+    </NewsSlider>
   );
 }
 
 export default async function Home() {
-  const [homePage, politicsArticles, kosovoArticles, sportArticles, publishedArticles] = await Promise.all([
+  const [homePage, currentAffairsArticles, politicsArticles, kosovoArticles, sportArticles, publishedArticles] = await Promise.all([
     getSanityHomePage(),
+    getSanityArticlesInCategory("aktualitet"),
     getSanityArticlesInCategory("politike"),
     getSanityArticlesInCategory("kosove"),
     getSanityArticlesInCategory("sport"),
@@ -153,10 +110,13 @@ export default async function Home() {
   );
   const articles = publishedArticles
     .filter((article) => !featuredArticleIds.has(article._id))
-    .slice(0, 3);
+    .slice(0, ARTICLES_PER_SLIDER);
+  // Only the slides visible before scrolling count as displayed; excluding every
+  // slide could leave too few recommendations.
   const alreadyDisplayedIds = [
     ...featuredArticleIds,
-    ...articles.map((article) => article._id),
+    ...articles.slice(0, 3).map((article) => article._id),
+    ...currentAffairsArticles.slice(0, 3).map((article) => article._id),
     ...politicsArticles.slice(0, 3).map((article) => article._id),
     ...kosovoArticles.slice(0, 3).map((article) => article._id),
     ...sportArticles.slice(0, 3).map((article) => article._id),
@@ -215,82 +175,25 @@ export default async function Home() {
         <FeaturedArticleCarousel articles={featuredSlides} />
       )}
 
-      <section className="mx-auto max-w-[1400px] px-6 py-8 md:px-10">
-        <div className="mb-4 flex items-end justify-between border-b border-black/10 pb-2 dark:border-white/20">
-          <div>
-            <h2 className="text-2xl font-bold tracking-tight md:text-3xl">
-              Lajmet e fundit
-            </h2>
-          </div>
-
-          <Link
-            href="/lajme"
-            className="hidden text-sm font-bold transition-colors hover:text-lime-600 sm:block"
-          >
-            TË GJITHA LAJMET →
-          </Link>
-        </div>
-
-        <div className="grid gap-8 md:grid-cols-3">
-          {articles.map((article) => (
-            <article key={article._id} className="group">
-              <Link
-                href={`/${article.categorySlug}/${article.slug}`}
-                className="block overflow-hidden bg-gray-100"
-              >
-                <div
-                  className="aspect-[4/3] bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-                  style={{backgroundImage: `url('${article.imageUrl ?? ""}')`}}
-                />
-              </Link>
-
-              <div className="pt-4">
-                <div className="mb-2 flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-wider">
-                  <span className="text-lime-700">{article.categoryLabel}</span>
-                  <span className="text-gray-300">/</span>
-                  <span className="text-gray-500">
-                    {formatDate(article.publishedAt)}
-                  </span>
-                  <span className="text-gray-300">·</span>
-                  <span className="normal-case font-normal tracking-normal text-gray-500">
-                    {article.readingTime}
-                  </span>
-                </div>
-
-                <Link href={`/${article.categorySlug}/${article.slug}`}>
-                  <h3 className="text-base font-bold leading-snug transition-colors group-hover:text-lime-700 md:text-lg">
-                    {article.title}
-                  </h3>
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <Link
-          href="/lajme"
-          className="mt-8 inline-block text-sm font-bold sm:hidden"
-        >
-          TË GJITHA LAJMET →
-        </Link>
-      </section>
-
-      <CategoryNewsRow
-        heading="Politika"
-        ctaCategory="POLITIKË"
-        categorySlug="politike"
+      <NewsRow
+        heading="Lajmet e fundit"
+        cta={{href: "/lajme", label: "TË GJITHA LAJMET"}}
+        articles={articles}
+      />
+      <NewsRow
+        heading="Lajmet e fundit nga Aktualiteti"
+        articles={currentAffairsArticles}
+      />
+      <NewsRow
+        heading="Lajmet e fundit nga Politika"
         articles={politicsArticles}
       />
-      <CategoryNewsRow
-        heading="Kosova"
-        ctaCategory="KOSOVA"
-        categorySlug="kosove"
+      <NewsRow
+        heading="Lajmet e fundit nga Kosova"
         articles={kosovoArticles}
       />
-      <CategoryNewsRow
-        heading="Sporti"
-        ctaCategory="SPORT"
-        categorySlug="sport"
+      <NewsRow
+        heading="Lajmet e fundit nga Sporti"
         articles={sportArticles}
       />
 
@@ -309,7 +212,7 @@ export default async function Home() {
             href="/rreth-nesh"
             className="w-fit border-b-2 border-black pb-2 text-sm font-bold transition-all hover:pr-2"
           >
-            MËSONI MË SHUMË →
+            MËSONI MË SHUMË
           </Link>
         </div>
       </section>

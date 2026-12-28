@@ -147,8 +147,10 @@ export default function Navbar() {
               className="shrink-0 max-md:absolute max-md:left-1/2 max-md:-translate-x-1/2"
             >
               <img
-                src={darkMode ? "/Koloseum%20Black.png" : "/Koloseum%20White.png"}
+                src={darkMode ? "/koloseum-black.webp" : "/koloseum-white.webp"}
                 alt="Koloseum"
+                width={340}
+                height={101}
                 className="h-9 w-auto max-w-[145px] object-contain md:h-10 md:max-w-[170px]"
               />
             </Link>

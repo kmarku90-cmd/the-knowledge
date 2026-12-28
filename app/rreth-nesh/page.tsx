@@ -1,5 +1,6 @@
 
 import Link from "next/link";
+import Breadcrumbs from "../components/Breadcrumbs";
 
 export const metadata = {
   title: "Rreth Nesh – Mësoni më shumë për Koloseum",
@@ -9,13 +10,11 @@ export const metadata = {
 
 export default function About() {
   return (
-    <main className="min-h-screen bg-white px-6 py-12 text-neutral-900">
+    <main className="min-h-screen bg-white px-6 pt-4 pb-12 text-neutral-900 md:pt-5">
       <div className="mx-auto max-w-5xl">
-        <Link href="/" className="text-sm underline">
-          ← Kthehu në faqen kryesore
-        </Link>
+        <Breadcrumbs current="Rreth nesh" />
 
-        <section className="mt-24 max-w-3xl">
+        <section className="mt-8 max-w-3xl">
           <p className="text-sm uppercase tracking-widest text-neutral-500">
             Kush jemi
           </p>

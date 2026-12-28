@@ -9,6 +9,9 @@ import {
   getSanityArticlesInCategory,
   getSanityCategory,
 } from "../sanity/queries";
+import NewsSlider from "../components/NewsSlider";
+import NewsSlides from "../components/NewsSlides";
+import {sanityImageProps} from "../sanity/image";
 import RandomArticleLinks from "../components/RandomArticleLinks";
 
 type Props = {params: Promise<{category: string}>};
@@ -23,6 +26,10 @@ function formatDate(value: string) {
 }
 
 export const instant = false;
+
+// Three desktop pages of six.
+const MAX_SLIDER_ARTICLES = 18;
+const MAX_BOTTOM_LIST_ARTICLES = 5;
 
 const categoryMetadataFallbacks: Record<string, {title: string; description: string}> = {
   aktualitet: {
@@ -151,7 +158,7 @@ export default function SanityCategoryPage({params}: Props) {
 
 function CategoryLoading() {
   return (
-    <main className="min-h-[60vh] bg-[var(--background)] text-[var(--foreground)]">
+    <main className="min-h-screen bg-[var(--background)] text-[var(--foreground)]">
       <section className="mx-auto max-w-[1400px] px-6 py-16 md:px-10">
         <p className="text-sm text-neutral-500">Po ngarkohen artikujt…</p>
       </section>
@@ -171,7 +178,7 @@ async function SanityCategoryContent({params}: Props) {
   if (!category) notFound();
 
   const featuredArticle = articles[0];
-  const remainingArticles = articles.slice(1);
+  const sliderArticles = articles.slice(1, 1 + MAX_SLIDER_ARTICLES);
   const focusArticles = articles.slice(1, 6);
   const categoryTitle = (category.navigationTitle ?? category.title)
     .toLocaleLowerCase("sq-AL")
@@ -183,7 +190,7 @@ async function SanityCategoryContent({params}: Props) {
 
   return (
     <main className="min-h-screen bg-[var(--background)] text-[var(--foreground)]">
-      <section className="mx-auto max-w-[1400px] px-6 pt-6 md:px-10 md:pt-8">
+      <section className="mx-auto max-w-[1400px] px-6 pt-4 md:px-10 md:pt-5">
         <div className="border-b-2 border-black pb-3 dark:border-white">
           <nav
             aria-label="Breadcrumb"
@@ -209,21 +216,21 @@ async function SanityCategoryContent({params}: Props) {
       </section>
 
       {featuredArticle && (
-        <section className="mx-auto grid max-w-[1400px] gap-8 px-6 pt-4 pb-6 md:grid-cols-[1.5fr_1fr] md:px-10 md:pt-6 md:pb-8">
+        <section className="mx-auto grid max-w-[1400px] gap-8 px-6 pt-3 pb-6 md:grid-cols-[1.5fr_1fr] md:px-10 md:pb-8">
           <Link
             href={`/${featuredArticle.categorySlug}/${featuredArticle.slug}`}
             className="group relative block min-h-[300px] overflow-hidden bg-gray-100 md:min-h-[500px]"
             aria-label={`Artikulli i fundit: ${featuredArticle.title}`}
           >
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-              style={
-                featuredArticle.imageUrl
-                  ? {backgroundImage: `url('${featuredArticle.imageUrl}')`}
-                  : undefined
-              }
-            />
+            {featuredArticle.imageUrl && (
+              <img
+                {...sanityImageProps(featuredArticle.imageUrl)}
+                sizes="(min-width: 1400px) 780px, (min-width: 768px) 60vw, 100vw"
+                alt=""
+                fetchPriority="high"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+            )}
             <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
             <div className="absolute bottom-0 left-0 p-6 text-white md:p-10">
               <span className="mb-4 inline-block bg-[#c8f169] px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-black">
@@ -266,60 +273,18 @@ async function SanityCategoryContent({params}: Props) {
         </section>
       )}
 
-      <section className="mx-auto max-w-[1400px] px-6 pt-6 pb-10 md:px-10 md:pt-8 md:pb-14">
-        <div className="mb-4 flex items-end justify-between border-b border-black/10 pb-2 dark:border-white/20">
-          <div>
-            <h2 className="text-2xl font-bold tracking-tight md:text-3xl">
-              {latestNewsTitle}
-            </h2>
-          </div>
-          <span className="hidden text-xs font-semibold uppercase tracking-wider text-gray-400 sm:block">
-            LAJME &amp; ZHVILLIME
-          </span>
-        </div>
-        <div className="grid gap-8 md:grid-cols-3">
-          {remainingArticles.map((article) => (
-            <article key={article._id} className="group">
-              <Link
-                href={`/${article.categorySlug}/${article.slug}`}
-                className="block overflow-hidden bg-gray-100"
-              >
-                <div
-                  className="aspect-[4/3] bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-                  style={{backgroundImage: `url('${article.imageUrl ?? ""}')`}}
-                />
-              </Link>
-              <div className="pt-4">
-                <div className="mb-2 flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-wider">
-                  <span className="text-lime-700">
-                    {article.categoryLabel}
-                  </span>
-                  <span className="text-gray-300">/</span>
-                  <time className="text-gray-500" dateTime={article.publishedAt}>
-                    {formatDate(article.publishedAt)}
-                  </time>
-                  <span className="text-gray-300">·</span>
-                  <span className="normal-case font-normal tracking-normal text-gray-500">
-                    {article.readingTime}
-                  </span>
-                </div>
-                <Link href={`/${article.categorySlug}/${article.slug}`}>
-                  <h3 className="text-base font-bold leading-snug transition-colors group-hover:text-lime-700 md:text-lg">
-                    {article.title}
-                  </h3>
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
+      {sliderArticles.length > 0 && (
+        <NewsSlider heading={latestNewsTitle} label="Lajme & zhvillime" twoRows>
+          <NewsSlides articles={sliderArticles} twoRows />
+        </NewsSlider>
+      )}
 
       {bottomContent && (
         <section className="mx-auto max-w-[1400px] px-6 pt-6 pb-10 md:px-10 md:pt-8">
           <div className="grid gap-10 border-t border-black pt-6 dark:border-white md:grid-cols-[1fr_300px]">
             <div>
               <h2 className="mb-6 text-2xl font-bold">{bottomContent.title}</h2>
-              {articles.map((article) => (
+              {articles.slice(0, MAX_BOTTOM_LIST_ARTICLES).map((article) => (
                 <Link
                   href={`/${article.categorySlug}/${article.slug}`}
                   key={article._id}

@@ -9,6 +9,7 @@ import {
   type PointerEvent,
   type TransitionEvent,
 } from "react";
+import {sanityImageProps} from "../sanity/image";
 import type {SanityArticle} from "../sanity/queries";
 
 export type FeaturedArticleSlide = Pick<
@@ -45,12 +46,6 @@ type GestureState = {
   velocityX: number;
   axis: "none" | "x" | "y";
   offset: number;
-};
-
-type TextTransition = {
-  outgoing: FeaturedArticleSlide;
-  dir: 1 | -1;
-  started: boolean;
 };
 
 function SlideDetails({
@@ -130,10 +125,7 @@ export default function FeaturedArticleCarousel({
   const count = articles.length;
   const hasMultiple = count > 1;
   const [activeIndex, setActiveIndex] = useState(0);
-  const [textTransition, setTextTransition] = useState<TextTransition | null>(
-    null,
-  );
-
+  const [isPageLoaded, setIsPageLoaded] = useState(false);
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const widthRef = useRef(0);
@@ -142,9 +134,6 @@ export default function FeaturedArticleCarousel({
   const isAnimatingRef = useRef(false);
   const suppressClickUntilRef = useRef(0);
   const dragRafRef = useRef<number | null>(null);
-  const textRaf1Ref = useRef<number | null>(null);
-  const textRaf2Ref = useRef<number | null>(null);
-  const textTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const trackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const dotRafRef = useRef<number | null>(null);
   const gestureRef = useRef<GestureState>({
@@ -188,16 +177,10 @@ export default function FeaturedArticleCarousel({
 
   function clearTimersAndRafs() {
     if (dragRafRef.current !== null) cancelAnimationFrame(dragRafRef.current);
-    if (textRaf1Ref.current !== null) cancelAnimationFrame(textRaf1Ref.current);
-    if (textRaf2Ref.current !== null) cancelAnimationFrame(textRaf2Ref.current);
     if (dotRafRef.current !== null) cancelAnimationFrame(dotRafRef.current);
-    if (textTimerRef.current !== null) clearTimeout(textTimerRef.current);
     if (trackTimerRef.current !== null) clearTimeout(trackTimerRef.current);
     dragRafRef.current = null;
-    textRaf1Ref.current = null;
-    textRaf2Ref.current = null;
     dotRafRef.current = null;
-    textTimerRef.current = null;
     trackTimerRef.current = null;
   }
 
@@ -219,6 +202,20 @@ export default function FeaturedArticleCarousel({
       clearTimersAndRafs();
     };
   }, [count]);
+
+  // Neighboring slides wait for the page to load, so they don't compete with
+  // the visible photo for bandwidth.
+  useEffect(() => {
+    const handleLoad = () => setIsPageLoaded(true);
+
+    if (document.readyState === "complete") {
+      const timer = setTimeout(handleLoad, 0);
+      return () => clearTimeout(timer);
+    }
+
+    window.addEventListener("load", handleLoad, {once: true});
+    return () => window.removeEventListener("load", handleLoad);
+  }, []);
 
   if (!article) return null;
 
@@ -259,53 +256,20 @@ export default function FeaturedArticleCarousel({
     normalizeIfOnClone();
   }
 
-  function triggerTextTransition(outgoingArticle: FeaturedArticleSlide, dir: 1 | -1) {
-    if (textRaf1Ref.current !== null) cancelAnimationFrame(textRaf1Ref.current);
-    if (textRaf2Ref.current !== null) cancelAnimationFrame(textRaf2Ref.current);
-    if (textTimerRef.current !== null) clearTimeout(textTimerRef.current);
-
-    setTextTransition({outgoing: outgoingArticle, dir, started: false});
-
-    // Double rAF guarantees the browser paints the initial offset before transitioning.
-    textRaf1Ref.current = requestAnimationFrame(() => {
-      textRaf1Ref.current = null;
-      textRaf2Ref.current = requestAnimationFrame(() => {
-        textRaf2Ref.current = null;
-        setTextTransition((prev) =>
-          prev && prev.outgoing._id === outgoingArticle._id
-            ? {...prev, started: true}
-            : prev,
-        );
-      });
-    });
-
-    textTimerRef.current = setTimeout(() => {
-      textTimerRef.current = null;
-      setTextTransition(null);
-    }, 360);
-  }
-
   function goToSlide(
     targetTrackIndex: number,
     targetActiveIndex: number,
-    dir: 1 | -1,
     durationMs: number,
   ) {
-    const outgoingArticle = articles[activeIndexRef.current];
-    const indexChanged = targetActiveIndex !== activeIndexRef.current;
-
     trackIndexRef.current = targetTrackIndex;
     activeIndexRef.current = targetActiveIndex;
+    setActiveIndex(targetActiveIndex);
 
     if (prefersReducedMotion()) {
       isAnimatingRef.current = false;
       const realTrackIndex = hasMultiple ? targetActiveIndex + 1 : 0;
       trackIndexRef.current = realTrackIndex;
       applyTransform(realTrackIndex, 0, null);
-      if (indexChanged) {
-        setTextTransition(null);
-        setActiveIndex(targetActiveIndex);
-      }
       return;
     }
 
@@ -314,17 +278,11 @@ export default function FeaturedArticleCarousel({
 
     if (trackTimerRef.current !== null) clearTimeout(trackTimerRef.current);
     trackTimerRef.current = setTimeout(finishTrackTransition, durationMs + 120);
-
-    if (indexChanged) {
-      if (outgoingArticle) triggerTextTransition(outgoingArticle, dir);
-      setActiveIndex(targetActiveIndex);
-    }
   }
 
   function handleDotClick(targetActiveIndex: number) {
     if (!hasMultiple || targetActiveIndex === activeIndexRef.current) return;
 
-    const dir: 1 | -1 = targetActiveIndex > activeIndexRef.current ? 1 : -1;
     const targetTrackIndex = targetActiveIndex + 1;
 
     if (trackIndexRef.current === 0 || trackIndexRef.current === count + 1) {
@@ -332,12 +290,12 @@ export default function FeaturedArticleCarousel({
       if (dotRafRef.current !== null) cancelAnimationFrame(dotRafRef.current);
       dotRafRef.current = requestAnimationFrame(() => {
         dotRafRef.current = null;
-        goToSlide(targetTrackIndex, targetActiveIndex, dir, 320);
+        goToSlide(targetTrackIndex, targetActiveIndex, 320);
       });
       return;
     }
 
-    goToSlide(targetTrackIndex, targetActiveIndex, dir, 320);
+    goToSlide(targetTrackIndex, targetActiveIndex, 320);
   }
 
   function handlePointerDown(event: PointerEvent<HTMLAnchorElement>) {
@@ -468,7 +426,7 @@ export default function FeaturedArticleCarousel({
       Math.max(200, Math.min(340, (remainingPx / Math.max(width, 1)) * 320 + 60)),
     );
 
-    goToSlide(nextTrackIndex, nextActiveIndex, dir, durationMs);
+    goToSlide(nextTrackIndex, nextActiveIndex, durationMs);
   }
 
   function handleTrackTransitionEnd(event: TransitionEvent<HTMLDivElement>) {
@@ -490,20 +448,6 @@ export default function FeaturedArticleCarousel({
     event.stopPropagation();
     suppressClickUntilRef.current = 0;
   }
-
-  const isTransitioning = textTransition !== null;
-  const activeTranslateClass =
-    textTransition && !textTransition.started
-      ? textTransition.dir === 1
-        ? "opacity-0 translate-x-3"
-        : "opacity-0 -translate-x-3"
-      : "opacity-100 translate-x-0";
-  const outgoingTranslateClass =
-    textTransition && textTransition.started
-      ? textTransition.dir === 1
-        ? "opacity-0 -translate-x-3"
-        : "opacity-0 translate-x-3"
-      : "opacity-100 translate-x-0";
 
   return (
     <section className="mx-auto grid max-w-[1400px] gap-3 px-6 pt-2 pb-8 md:grid-cols-2 md:gap-10 md:px-10 md:pt-3 md:pb-10">
@@ -536,6 +480,7 @@ export default function FeaturedArticleCarousel({
           >
             {slides.map((slide, index) => {
               const currentTrackIndex = hasMultiple ? safeActiveIndex + 1 : 0;
+              const isCurrent = index === currentTrackIndex;
               const isNear =
                 slide.isClone || Math.abs(index - currentTrackIndex) <= 2;
 
@@ -547,12 +492,13 @@ export default function FeaturedArticleCarousel({
                 >
                   {slide.data.imageUrl ? (
                     <img
-                      src={slide.data.imageUrl}
+                      {...sanityImageProps(slide.data.imageUrl)}
+                      sizes="(min-width: 1400px) 640px, (min-width: 768px) 50vw, 100vw"
                       alt=""
                       draggable={false}
                       decoding="async"
-                      loading={isNear ? "eager" : "lazy"}
-                      fetchPriority={index === currentTrackIndex ? "high" : "auto"}
+                      loading={isCurrent || (isPageLoaded && isNear) ? "eager" : "lazy"}
+                      fetchPriority={isCurrent ? "high" : "low"}
                       className="h-full w-full object-cover object-center transition-transform duration-500 ease-out [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-105"
                     />
                   ) : (
@@ -593,31 +539,26 @@ export default function FeaturedArticleCarousel({
         )}
       </div>
 
-      <div className="relative grid min-h-[140px] md:min-h-0">
-        {textTransition && (
-          <div
-            aria-hidden="true"
-            className={`pointer-events-none col-start-1 row-start-1 will-change-[opacity,transform] motion-reduce:hidden ${
-              textTransition.started
-                ? "transition-[opacity,transform] duration-300 ease-out"
-                : ""
-            } ${outgoingTranslateClass}`}
-          >
-            <SlideDetails article={textTransition.outgoing} isHeading={false} />
-          </div>
-        )}
+      {/* Every slide's text shares one grid cell, so the tallest sets a constant
+          height. The old text fades out before the new text fades in. */}
+      <div aria-live="polite" className="grid min-h-[140px] md:min-h-0">
+        {articles.map((slide, index) => {
+          const isActive = index === safeActiveIndex;
 
-        <div
-          aria-live="polite"
-          aria-atomic="true"
-          className={`col-start-1 row-start-1 will-change-[opacity,transform] motion-reduce:transition-none ${
-            isTransitioning && textTransition.started
-              ? "transition-[opacity,transform] duration-300 ease-out"
-              : ""
-          } ${activeTranslateClass}`}
-        >
-          <SlideDetails article={article} isHeading />
-        </div>
+          return (
+            <div
+              key={slide._id}
+              aria-hidden={!isActive}
+              className={`col-start-1 row-start-1 min-w-0 transition-[opacity,visibility] motion-reduce:transition-none ${
+                isActive
+                  ? "visible opacity-100 delay-120 duration-300 ease-out"
+                  : "invisible opacity-0 duration-120 ease-in"
+              }`}
+            >
+              <SlideDetails article={slide} isHeading={isActive} />
+            </div>
+          );
+        })}
       </div>
     </section>
   );

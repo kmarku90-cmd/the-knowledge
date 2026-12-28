@@ -1,15 +1,43 @@
 import type {Metadata} from "next";
 import Link from "next/link";
+import {notFound} from "next/navigation";
+import {Suspense} from "react";
+import Pagination from "../components/Pagination";
 import {getPublishedSanityArticles} from "../sanity/queries";
 
 export const instant = false;
 
-export const metadata: Metadata = {
-  title: "Lajme të fundit nga Shqipëria dhe bota | Koloseum",
-  description:
-    "Koloseum sjell lajmet e fundit nga Shqipëria, Kosova dhe bota. Ndiqni politikën, ekonominë, aktualitetin, sportin dhe zhvillimet kryesore çdo ditë.",
-  alternates: {canonical: "/lajme"},
+const ARTICLES_PER_PAGE = 20;
+
+type LajmePageProps = {
+  searchParams: Promise<{faqja?: string | string[]}>;
 };
+
+/** Returns the page number, or null when the value is not a valid page. */
+function parsePage(value: string | string[] | undefined) {
+  if (value === undefined) return 1;
+  return typeof value === "string" && /^[1-9]\d{0,5}$/.test(value)
+    ? Number(value)
+    : null;
+}
+
+function getPageHref(page: number) {
+  return page === 1 ? "/lajme" : `/lajme?faqja=${page}`;
+}
+
+export async function generateMetadata({
+  searchParams,
+}: LajmePageProps): Promise<Metadata> {
+  const page = parsePage((await searchParams).faqja) ?? 1;
+  const pageLabel = page > 1 ? ` – Faqja ${page}` : "";
+
+  return {
+    title: `Lajme të fundit nga Shqipëria dhe bota${pageLabel} | Koloseum`,
+    description:
+      "Koloseum sjell lajmet e fundit nga Shqipëria, Kosova dhe bota. Ndiqni politikën, ekonominë, aktualitetin, sportin dhe zhvillimet kryesore çdo ditë.",
+    alternates: {canonical: getPageHref(page)},
+  };
+}
 
 function formatDate(value: string) {
   return new Intl.DateTimeFormat("sq-AL", {
@@ -19,7 +47,10 @@ function formatDate(value: string) {
   }).format(new Date(value));
 }
 
-export default async function LajmePage() {
+async function ArticleList({searchParams}: LajmePageProps) {
+  const page = parsePage((await searchParams).faqja);
+  if (page === null) notFound();
+
   const articles = (await getPublishedSanityArticles()).sort((first, second) => {
     const publishedAtOrder =
       new Date(second.publishedAt).getTime() - new Date(first.publishedAt).getTime();
@@ -28,76 +59,105 @@ export default async function LajmePage() {
       new Date(second._updatedAt).getTime() - new Date(first._updatedAt).getTime();
   });
 
+  const totalPages = Math.max(1, Math.ceil(articles.length / ARTICLES_PER_PAGE));
+  if (page > totalPages) notFound();
+
+  const firstIndex = (page - 1) * ARTICLES_PER_PAGE;
+  const pageArticles = articles.slice(firstIndex, firstIndex + ARTICLES_PER_PAGE);
+
+  return (
+    <>
+      <div className="mb-4 flex items-center justify-between">
+        <p className="text-xs font-semibold uppercase tracking-[0.25em] text-neutral-500">
+          Publikimet më të reja
+        </p>
+        <p className="text-sm text-neutral-400">{articles.length} artikuj</p>
+      </div>
+
+      <div className="divide-y divide-neutral-200">
+        {pageArticles.map((article, index) => (
+          <article
+            key={article._id}
+            className="grid gap-6 py-10 first:pt-6 md:grid-cols-[80px_1fr_1fr] md:items-center"
+          >
+            <span className="hidden text-sm text-lime-700 dark:text-lime-400 md:block">
+              {String(firstIndex + index + 1).padStart(2, "0")}
+            </span>
+
+            <div>
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="text-xs text-lime-700 dark:text-lime-400 md:hidden">
+                  {String(firstIndex + index + 1).padStart(2, "0")}
+                </span>
+                <p className="text-xs font-semibold tracking-[0.2em] text-neutral-500">
+                  {article.categoryLabel}
+                </p>
+                <span className="text-xs text-neutral-400">
+                  {formatDate(article.publishedAt)} · {article.readingTime}
+                </span>
+              </div>
+
+              <Link
+                href={`/${article.categorySlug}/${article.slug}`}
+                className="mt-4 block text-2xl font-semibold leading-snug tracking-tight transition hover:text-neutral-500 md:text-3xl"
+              >
+                {article.title}
+              </Link>
+            </div>
+
+            <div className="md:pl-12">
+              <p className="leading-relaxed text-neutral-600">
+                {article.description}
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <Pagination
+        currentPage={page}
+        totalPages={totalPages}
+        getHref={getPageHref}
+      />
+    </>
+  );
+}
+
+export default function LajmePage({searchParams}: LajmePageProps) {
   return (
     <main className="min-h-screen bg-white text-neutral-950">
-      <section className="mx-auto max-w-6xl px-6 pb-16 pt-20 md:pt-28">
-        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-neutral-500">
-          KOLOSEUM
-        </p>
+      <section className="mx-auto max-w-6xl px-6 pt-4 md:pt-5">
+        <div className="border-b-2 border-black pb-3 dark:border-white">
+          <nav
+            aria-label="Breadcrumb"
+            className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-lime-700"
+          >
+            <ol className="flex items-center gap-2">
+              <li>
+                <Link href="/" className="transition-colors hover:text-black dark:hover:text-white">
+                  Kreu
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page">Lajme</li>
+            </ol>
+          </nav>
 
-        <h1 className="mt-6 text-6xl font-semibold tracking-tight md:text-8xl">
-          Lajmet<span className="text-neutral-400">.</span>
-        </h1>
-
-        <p className="mt-8 max-w-xl text-lg leading-relaxed text-neutral-600">
-          Ide, analiza dhe këndvështrime mbi teknologjinë, ekonominë,
-          jetën, shkencën dhe zhvillimet që na rrethojnë.
-        </p>
-      </section>
-
-      <section className="border-t border-neutral-200">
-        <div className="mx-auto max-w-6xl px-6 py-16">
-          <div className="mb-12 flex items-center justify-between">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-neutral-500">
-              Publikimet më të fundit
-            </p>
-            <p className="text-sm text-neutral-400">{articles.length} artikuj</p>
-          </div>
-
-          <div className="divide-y divide-neutral-200 border-y border-neutral-200">
-            {articles.map((article, index) => (
-              <article
-                key={article._id}
-                className="grid gap-6 py-10 md:grid-cols-[80px_1fr_1fr] md:items-center"
-              >
-                <span className="text-sm text-neutral-400">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-
-                <div>
-                  <div className="flex flex-wrap items-center gap-3">
-                    <p className="text-xs font-semibold tracking-[0.2em] text-neutral-500">
-                      {article.categoryLabel}
-                    </p>
-                    <span className="text-xs text-neutral-400">
-                      {formatDate(article.publishedAt)}
-                    </span>
-                  </div>
-
-                  <Link
-                    href={`/${article.categorySlug}/${article.slug}`}
-                    className="mt-4 block text-2xl font-semibold leading-snug tracking-tight transition hover:text-neutral-500 md:text-3xl"
-                  >
-                    {article.title}
-                  </Link>
-                </div>
-
-                <div className="md:pl-12">
-                  <p className="leading-relaxed text-neutral-600">
-                    {article.description}
-                  </p>
-
-                  <p className="mt-6 text-xs text-neutral-400">
-                    {article.readingTime}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
+          <h1 className="text-4xl font-bold tracking-tight md:text-5xl">
+            Lajmet e fundit<span className="text-lime-600">.</span>
+          </h1>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 py-16">
+      <section>
+        <div className="mx-auto max-w-6xl px-6 pb-8 pt-3">
+          <Suspense fallback={<div className="min-h-screen" />}>
+            <ArticleList searchParams={searchParams} />
+          </Suspense>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6">
         <Link
           href="/"
           className="text-sm font-medium underline underline-offset-4"
