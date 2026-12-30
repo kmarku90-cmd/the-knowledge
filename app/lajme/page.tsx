@@ -174,7 +174,7 @@ export default function LajmePage({searchParams}: LajmePageProps) {
           </nav>
 
           <h1 className="text-4xl font-bold tracking-tight md:text-5xl">
-            Lajmet e fundit<span className="text-lime-600">.</span>
+            Lajmet e fundit
           </h1>
         </div>
       </section>
