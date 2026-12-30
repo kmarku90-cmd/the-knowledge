@@ -5,6 +5,7 @@ import Image from "next/image";
 import {notFound} from "next/navigation";
 import {
   getLatestSanityArticles,
+  getPublishedSanityCategories,
   getPublishedSanityArticleLinks,
   getSanityArticlesInCategory,
   getSanityCategory,
@@ -133,6 +134,13 @@ const categoryBottomContent: Record<string, {title: string}> = {
   turizem: {title: "Më shumë nga Turizmi"},
 };
 
+// Prerenders each category, so its metadata is in <head> and its lead image is in
+// the first HTML. Categories added later still render on their first visit.
+export async function generateStaticParams() {
+  const categories = await getPublishedSanityCategories();
+  return categories.map(({slug}) => ({category: slug}));
+}
+
 export async function generateMetadata({params}: Props): Promise<Metadata> {
   const {category: slug} = await params;
   const category = await getSanityCategory(slug);
@@ -209,7 +217,6 @@ async function SanityCategoryContent({params}: Props) {
           <div>
             <h1 className="text-4xl font-bold tracking-tight md:text-5xl">
               {categoryTitle}
-              <span className="text-lime-600">.</span>
             </h1>
           </div>
         </div>
@@ -239,12 +246,6 @@ async function SanityCategoryContent({params}: Props) {
               <h2 className="max-w-2xl text-3xl font-bold leading-tight md:text-5xl">
                 {featuredArticle.title}
               </h2>
-              <p className="mt-4 hidden max-w-xl text-sm leading-6 text-white/80 md:block">
-                {featuredArticle.description}
-              </p>
-              <p className="mt-5 text-xs font-semibold uppercase tracking-wider">
-                Lexo artikullin →
-              </p>
             </div>
           </Link>
 
@@ -274,7 +275,7 @@ async function SanityCategoryContent({params}: Props) {
       )}
 
       {sliderArticles.length > 0 && (
-        <NewsSlider heading={latestNewsTitle} label="Lajme & zhvillime" twoRows>
+        <NewsSlider heading={latestNewsTitle} twoRows>
           <NewsSlides articles={sliderArticles} twoRows />
         </NewsSlider>
       )}

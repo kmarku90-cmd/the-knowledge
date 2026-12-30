@@ -6,7 +6,6 @@ import {useEffect, useId, useRef, useState, type ReactNode} from "react";
 type NewsSliderProps = {
   heading: string;
   cta?: {href: string; label: string};
-  label?: string;
   /** Shows two rows of three from the md breakpoint up. */
   twoRows?: boolean;
   /** One <li> per slide. */
@@ -19,7 +18,6 @@ const arrowClass =
 export default function NewsSlider({
   heading,
   cta,
-  label,
   twoRows = false,
   children,
 }: NewsSliderProps) {
@@ -70,12 +68,6 @@ export default function NewsSlider({
         </h2>
 
         <div className="hidden shrink-0 items-center gap-5 sm:flex">
-          {label && (
-            <span className="text-xs font-semibold uppercase tracking-wider text-gray-400">
-              {label}
-            </span>
-          )}
-
           {cta && (
             <Link
               href={cta.href}

@@ -67,8 +67,11 @@ function NewsSlide({
         <div className="pt-4">
           <div className="mb-2 flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-wider">
             <span className="text-lime-700">{article.categoryLabel}</span>
-            <span className="text-gray-300">/</span>
-            <time className="text-gray-500" dateTime={article.publishedAt}>
+            <span className="text-gray-300">·</span>
+            <time
+              className="normal-case font-normal tracking-normal text-gray-500"
+              dateTime={article.publishedAt}
+            >
               {formatDate(article.publishedAt)}
             </time>
             <span className="text-gray-300">·</span>

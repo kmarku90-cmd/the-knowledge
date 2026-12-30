@@ -46,9 +46,9 @@ export default function Privacy() {
               <p className="mt-3">
                 Mund të mbledhim informacion që ju e jepni
                 vullnetarisht, si emri ose adresa juaj e email-it
-                dhe përmbajtja e mesazhit kur na kontaktoni. Faqja ngarkon
-                Vercel Web Analytics dhe Vercel Speed Insights. Kur këto
-                shërbime janë aktive për faqen, ato përpunojnë të dhëna
+                dhe përmbajtja e mesazhit kur na kontaktoni. Faqja përdor
+                shërbime për statistikat e vizitave dhe matjen e
+                performancës. Kur janë aktive, ato përpunojnë të dhëna
                 teknike rreth vizitave dhe performancës, si faqja e hapur,
                 burimi i vizitës, lloji i pajisjes dhe shfletuesit, si dhe
                 matjet e performancës së faqes.
@@ -72,11 +72,11 @@ export default function Privacy() {
                 4. Cookies
               </h2>
               <p className="mt-3">
-                Vercel Web Analytics nuk përdor cookies të palëve të treta;
-                sipas dokumentacionit të Vercel, identifikimi për statistikat
-                e vizitorëve bazohet në një hash afatshkurtër të kërkesës.
-                Speed Insights përdor një identifikues pseudonim që ndryshon
-                çdo 24 orë për matjet e performancës. Tema e faqes ruhet në
+                Shërbimi i statistikave nuk përdor cookies të palëve të treta;
+                sipas dokumentacionit të ofruesit, identifikimi i vizitorëve
+                bazohet në një hash afatshkurtër të kërkesës. Për matjet e
+                performancës përdoret një identifikues pseudonim që ndryshon
+                çdo 24 orë. Tema e faqes ruhet në
                 hapësirën lokale të shfletuesit (localStorage), jo në cookie.
                 Mund të menaxhoni ose fshini të dhënat lokale përmes
                 cilësimeve të shfletuesit tuaj.
@@ -88,30 +88,10 @@ export default function Privacy() {
                 5. Shërbimet e palëve të treta
               </h2>
               <p className="mt-3">
-                Faqja përdor shërbimet e Vercel për analitikën e vizitave dhe
-                matjen e performancës. Të dhënat e dërguara te Vercel
-                përpunohen sipas dokumentacionit dhe politikës së privatësisë
-                së Vercel. Lexoni
-                {" "}
-                <a
-                  href="https://vercel.com/docs/analytics/privacy-policy"
-                  className="underline"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  politikën e Vercel Web Analytics
-                </a>
-                {" "}dhe
-                {" "}
-                <a
-                  href="https://vercel.com/docs/speed-insights/privacy-policy"
-                  className="underline"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  politikën e Vercel Speed Insights
-                </a>
-                .
+                Faqja përdor shërbime të palëve të treta për analitikën e
+                vizitave dhe matjen e performancës. Të dhënat e dërguara te
+                ofruesit e këtyre shërbimeve përpunohen sipas politikave të
+                tyre të privatësisë.
               </p>
             </section>
 

@@ -72,7 +72,7 @@ function SlideDetails({
         {isHeading ? (
           <Link
             href={`/${article.categorySlug}/${article.slug}`}
-            className="transition-colors hover:text-lime-700 dark:hover:text-lime-400"
+            className="transition-colors hover:text-neutral-500 dark:hover:text-neutral-400"
           >
             {article.title}
           </Link>

@@ -49,6 +49,7 @@ export async function generateMetadata({
 
 function formatDate(value: string) {
   return new Intl.DateTimeFormat("sq-AL", {
+    day: "numeric",
     month: "long",
     year: "numeric",
     timeZone: "UTC",
@@ -120,6 +121,7 @@ async function ArticleList({searchParams}: LajmePageProps) {
                 <p className="text-xs font-semibold tracking-[0.2em] text-neutral-500">
                   {article.categoryLabel}
                 </p>
+                <span aria-hidden="true" className="text-xs text-neutral-500">·</span>
                 <span className="text-xs text-neutral-500">
                   {formatDate(article.publishedAt)} · {article.readingTime}
                 </span>
