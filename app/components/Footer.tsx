@@ -129,7 +129,7 @@ export default function Footer() {
 
           <p className="text-xs font-medium text-neutral-400">
             <Link href="/privatesia" className="transition hover:text-white">
-              Privatesia
+              Politika e Privatësisë
             </Link>{" "}
             |{" "}
             <Link
