@@ -2,14 +2,14 @@
 import {sanityImageProps} from "../../sanity/image";
 import Link from "next/link";
 import Image from "next/image";
-import { notFound, permanentRedirect, redirect as temporaryRedirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { PortableText } from "@portabletext/react";
 import {
   getLatestSanityArticles,
   getSanityArticle,
   getSanityArticlesInCategory,
-  getSanityRedirect,
 } from "../../sanity/queries";
+import { resolveSanityRedirect } from "../../sanity/redirect";
 
 const articles = [
   {
@@ -125,28 +125,7 @@ export default async function ArticlePage({
   );
 
   if (!sanityArticle && !editorialArticle) {
-    const managedRedirect = await getSanityRedirect(`/${category}/${slug}`);
-
-    if (managedRedirect) {
-      const destination = managedRedirect.destination.trim();
-      const hasControlChars = /[\r\n\t]/.test(destination);
-      const isInternalPath =
-        destination.startsWith("/") &&
-        !destination.startsWith("//") &&
-        !destination.includes("\\");
-      const isHttpUrl = /^https?:\/\//i.test(destination);
-
-      if (hasControlChars || (!isInternalPath && !isHttpUrl)) {
-        notFound();
-      }
-
-      if (managedRedirect.status === "permanent") {
-        permanentRedirect(destination);
-      }
-
-      temporaryRedirect(destination);
-    }
-
+    await resolveSanityRedirect(`/${category}/${slug}`);
     notFound();
   }
 

@@ -290,16 +290,18 @@ export async function getSanityCategory(slug: string) {
 
 export async function getSanityRedirect(source: string) {
   'use cache'
+  const normalized = source.length > 1 ? source.replace(/\/+$/, '') : source
+  const sourceWithSlash = normalized === '/' ? '/' : `${normalized}/`
   cacheLife('max')
-  cacheTag('sanity-redirects', `sanity-redirect:${source}`)
+  cacheTag('sanity-redirects', `sanity-redirect:${normalized}`)
 
   return sanityClient.fetch<SanityRedirect | null>(
     groq`*[
       _type == "redirect" &&
-      source == $source &&
+      source in [$source, $sourceWithSlash] &&
       enabled == true
     ][0]{source, destination, status}`,
-    {source},
+    {source: normalized, sourceWithSlash},
     {perspective: 'published'},
   )
 }

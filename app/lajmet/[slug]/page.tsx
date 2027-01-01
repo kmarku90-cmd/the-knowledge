@@ -1,6 +1,7 @@
 
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { resolveSanityRedirect } from "../../sanity/redirect";
 
 const articles: {
   slug: string;
@@ -51,6 +52,7 @@ export default async function ArticlePage({
   const article = articles.find((item) => item.slug === slug);
 
   if (!article) {
+    await resolveSanityRedirect(`/lajmet/${slug}`);
     notFound();
   }
   const relatedArticles = articles

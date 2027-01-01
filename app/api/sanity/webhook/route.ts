@@ -79,6 +79,8 @@ export async function POST(request: Request) {
   revalidatePath("/sitemap.xml");
   revalidatePath("/[category]", "page");
   revalidatePath("/[category]/[slug]", "page");
+  revalidatePath("/lajmet/[slug]", "page");
+  revalidatePath("/[...slug]", "page");
   for (const path of categoryPagePaths) {
     revalidatePath(path);
   }

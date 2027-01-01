@@ -10,6 +10,7 @@ import {
   getSanityArticlesInCategory,
   getSanityCategory,
 } from "../sanity/queries";
+import {resolveSanityRedirect} from "../sanity/redirect";
 import NewsSlider from "../components/NewsSlider";
 import NewsSlides from "../components/NewsSlides";
 import {sanityImageProps} from "../sanity/image";
@@ -183,7 +184,10 @@ async function SanityCategoryContent({params}: Props) {
     getLatestSanityArticles(slug),
   ]);
 
-  if (!category) notFound();
+  if (!category) {
+    await resolveSanityRedirect(`/${slug}`);
+    notFound();
+  }
 
   const featuredArticle = articles[0];
   const sliderArticles = articles.slice(1, 1 + MAX_SLIDER_ARTICLES);
