@@ -10,11 +10,11 @@ export default function Breadcrumbs({current}: {current: string}) {
       <ol className="flex flex-wrap items-center gap-2">
         <li>
           <Link href="/" className="transition-colors hover:text-black dark:hover:text-white">
-            Kreu
+            KREU
           </Link>
         </li>
         <li aria-hidden="true">/</li>
-        <li aria-current="page">{current}</li>
+        <li aria-current="page">{current.toLocaleUpperCase("sq-AL")}</li>
       </ol>
     </nav>
   );

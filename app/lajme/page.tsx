@@ -165,11 +165,11 @@ export default function LajmePage({searchParams}: LajmePageProps) {
             <ol className="flex items-center gap-2">
               <li>
                 <Link href="/" className="transition-colors hover:text-black dark:hover:text-white">
-                  Kreu
+                  KREU
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
-              <li aria-current="page">Lajme</li>
+              <li aria-current="page">LAJME</li>
             </ol>
           </nav>
 

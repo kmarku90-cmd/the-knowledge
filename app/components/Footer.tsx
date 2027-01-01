@@ -49,16 +49,12 @@ export default function Footer() {
             Një portal informativ që sjell lajmet, zhvillimet dhe
             këndvështrimet që kanë rëndësi në Shqipëri, rajon dhe botë.
           </p>
-
-          <p className="mt-6 text-xs font-bold tracking-widest text-white dark:text-[var(--accent)]!">
-            LAJME. INFORMACION. BESUESHMËRI.
-          </p>
         </div>
 
         {/* MAIN CATEGORIES — SECOND COLUMN */}
         <div>
           <h3 className="mb-6 text-sm font-bold uppercase tracking-widest text-white">
-            Kategori kryesore
+            Lajme kryesore
           </h3>
 
           <div className="flex flex-col gap-2.5 text-sm text-white">
@@ -77,7 +73,7 @@ export default function Footer() {
         {/* OTHER CATEGORIES — THIRD COLUMN */}
         <div>
           <h3 className="mb-6 text-sm font-bold uppercase tracking-widest text-white">
-            Kategori të tjera
+            Lajme te tjera
           </h3>
 
           <div className="flex flex-col gap-2.5 text-sm text-white">
@@ -116,14 +112,6 @@ export default function Footer() {
               Kontakt
             </Link>
 
-            <Link href="/privatesia" className="transition hover:opacity-70">
-              Politika e privatësisë
-            </Link>
-
-            <Link href="/termat-dhe-kushtet" className="transition hover:opacity-70">
-              Termat dhe kushtet
-            </Link>
-
             <Link href="/lajme" className="transition hover:opacity-70">
               Të gjitha lajmet
             </Link>
@@ -140,7 +128,20 @@ export default function Footer() {
           </p>
 
           <p className="text-xs font-medium text-neutral-400">
-            Informim i besueshëm, çdo ditë.
+            <Link href="/privatesia" className="transition hover:text-white">
+              Privatesia
+            </Link>{" "}
+            |{" "}
+            <Link
+              href="/termat-dhe-kushtet"
+              className="transition hover:text-white"
+            >
+              Termat dhe kushtet
+            </Link>{" "}
+            |{" "}
+            <Link href="/sitemap" className="transition hover:text-white">
+              Sitemap
+            </Link>
           </p>
         </div>
       </div>

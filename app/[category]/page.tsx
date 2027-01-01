@@ -211,7 +211,13 @@ async function SanityCategoryContent({params}: Props) {
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
-              <li aria-current="page">{categoryTitle}</li>
+              <li>
+                <Link href="/lajme" className="transition-colors hover:text-black dark:hover:text-white">
+                  LAJME
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page">{categoryTitle.toLocaleUpperCase("sq-AL")}</li>
             </ol>
           </nav>
           <div>

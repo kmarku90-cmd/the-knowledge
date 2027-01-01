@@ -86,7 +86,9 @@ export default async function CategoryPage({
             <ol className="flex items-center gap-2">
               <li><Link href="/" className="transition-colors hover:text-black dark:hover:text-white">KREU</Link></li>
               <li aria-hidden="true">/</li>
-              <li aria-current="page">{title}</li>
+              <li><Link href="/lajme" className="transition-colors hover:text-black dark:hover:text-white">LAJME</Link></li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page">{title.toLocaleUpperCase("sq-AL")}</li>
             </ol>
           </nav>
 

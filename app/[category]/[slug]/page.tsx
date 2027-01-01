@@ -222,7 +222,16 @@ export default async function ArticlePage({
             <ol className="flex flex-wrap items-center gap-2">
               <li>
                 <Link href="/" className="transition-colors hover:text-black dark:hover:text-white">
-                  Kreu
+                  KREU
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li>
+                <Link
+                  href="/lajme"
+                  className="transition-colors hover:text-black dark:hover:text-white"
+                >
+                  LAJME
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
@@ -231,7 +240,7 @@ export default async function ArticlePage({
                   href={`/${category}`}
                   className="transition-colors hover:text-black dark:hover:text-white"
                 >
-                  {categoryLabel}
+                  {categoryLabel.toLocaleUpperCase("sq-AL")}
                 </Link>
               </li>
             </ol>
